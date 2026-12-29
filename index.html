@@ -73,6 +73,9 @@ td input{min-height:36px;padding:4px 6px;text-align:right;width:68px;margin:0;fo
 .hsel{margin-left:0}body.boat nav a.ma,body:not(.boat) nav a.mb{display:none}
 .stp{display:none;gap:8px;margin-top:6px}.stp button{flex:1;font-size:26px;min-height:52px;padding:0;background:var(--sea2);color:var(--ink)}
 body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-weight:600}body.boat #s-bordo .note{display:none}
+[hidden]{display:none!important}
+.clk{font:700 clamp(72px,16vw,132px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin:6px 0}.clk.pre{color:var(--red)}
+#gFig{min-height:420px}.trk{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.trk.est{stroke-dasharray:8 6}
 .tcard{background:var(--sea2);border-radius:16px;padding:16px}.tcard h4{margin:0;font:700 22px "Barlow Condensed",sans-serif}.tcard .kv b{font-size:clamp(30px,5vw,44px)}
 .warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff1ee,#3a1712);color:var(--ink);font-size:15px;border-left:4px solid var(--red)}
 #toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
@@ -87,7 +90,7 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
 <header>
   <div class="top"><h1 id="hName">Emma</h1><span class="sub" id="hSub">Race Lab · allenamenti sul certificato ORC</span><div class="mode"><button type="button" data-mode="barca">In barca</button><button type="button" data-mode="analisi">Analisi post regata</button></div><select id="hCfg" hidden></select></div>
   <nav id="nav">
-    <a href="#bordo" class="mb">Strumento</a><a href="#target" class="mb">Target</a><a href="#virata" class="mb">Virata</a><a href="#percorso" class="mb">Percorso</a><a href="#previsione" class="ma">Previsione</a><a href="#allenamenti" class="ma">Allenamenti</a><a href="#valutazioni" class="ma">Valutazioni</a><a href="#piano" class="ma">Piano regata</a><a href="#regata" class="ma">Tempi compensati</a><a href="#flotta" class="ma">Flotta</a><a href="#equipaggio" class="ma">Equipaggio</a><a href="#certificato" class="ma">Certificato ORC</a><a href="#glossario" class="ma">Glossario</a><a href="#dati" class="ma">Dati</a>
+    <a href="#bordo" class="mb">Strumento</a><a href="#target" class="mb">Target</a><a href="#virata" class="mb">Virata</a><a href="#percorso" class="mb">Percorso</a><a href="#gara" class="mb">Regata</a><a href="#previsione" class="ma">Previsione</a><a href="#allenamenti" class="ma">Allenamenti</a><a href="#valutazioni" class="ma">Valutazioni</a><a href="#tracce" class="ma">Tracce</a><a href="#piano" class="ma">Piano regata</a><a href="#regata" class="ma">Tempi compensati</a><a href="#flotta" class="ma">Flotta</a><a href="#equipaggio" class="ma">Equipaggio</a><a href="#certificato" class="ma">Certificato ORC</a><a href="#glossario" class="ma">Glossario</a><a href="#dati" class="ma">Dati</a>
   </nav>
 </header>
 
@@ -147,6 +150,37 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
   <p id="prH" style="margin:0 0 10px"></p>
   <div id="prL"></div>
   <div class="row"><a href="#previsione" class="pill" style="padding:10px 16px">Cambia percorso o vento in Analisi</a></div>
+</div></section>
+
+<section id="s-gara" class="band"><div class="wrap grid">
+  <div>
+    <h2>Cronometro di regata</h2>
+    <div class="res" style="margin-top:0;text-align:center"><div class="note" id="gPh">Pronto</div><div class="clk" id="gClk">0:00</div><div class="note" id="gInfo">Avvia il countdown al segnale di avviso, oppure premi «Via ora».</div></div>
+    <div class="row" id="gBtns"></div>
+    <h3>Annota rotta, vento e velocità</h3>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr))">
+      <div><label>Rotta (°)<input id="gHdg" type="number" step="1" min="0" max="359"></label><div class="stp"><button data-inc="gHdg" data-s="-5" aria-label="Rotta meno">−</button><button data-inc="gHdg" data-s="5" aria-label="Rotta più">+</button></div></div>
+      <div><label>Velocità (nodi)<input id="gBsp" type="number" step="0.1"></label><div class="stp"><button data-inc="gBsp" data-s="-0.1" aria-label="Velocità meno">−</button><button data-inc="gBsp" data-s="0.1" aria-label="Velocità più">+</button></div></div>
+      <div><label>Vento reale TWS (nodi)<input id="gTws" type="number" step="0.5"></label><div class="stp"><button data-inc="gTws" data-s="-1" aria-label="Vento meno">−</button><button data-inc="gTws" data-s="1" aria-label="Vento più">+</button></div></div>
+      <div><label>Direzione vento TWD (°)<input id="gTwd" type="number" step="1" min="0" max="359"></label><div class="stp"><button data-inc="gTwd" data-s="-5" aria-label="Direzione vento meno">−</button><button data-inc="gTwd" data-s="5" aria-label="Direzione vento più">+</button></div></div>
+    </div>
+    <div class="kv" id="gCalc"></div>
+    <button id="gAdd" style="width:100%;margin-top:14px;min-height:64px;font-size:22px">Annota</button>
+    <div class="row"><button class="ghost" data-ev="Virata">Virata</button><button class="ghost" data-ev="Strambata">Strambata</button><button class="ghost" data-ev="Boa">Boa</button><button class="ghost" data-ev="Nota">Nota</button></div>
+    <div class="row"><button class="ghost" id="gGps">Attiva GPS del telefono</button><span class="note" id="gGpsI"></span></div>
+    <p class="note">Ogni annotazione salva ora, rotta, velocità e vento. Con il GPS attivo la traccia è registrata da sola ogni 5 secondi; senza GPS il percorso è ricostruito da rotta, velocità e tempo (stima).</p>
+  </div>
+  <div>
+    <div class="fig s" id="gFig"><svg id="gMap" role="img" aria-label="Traccia della prova"></svg></div>
+    <div id="gLog"></div>
+  </div>
+</div></section>
+
+<section id="s-tracce" class="band"><div class="wrap">
+  <h2>Tracce delle prove</h2>
+  <p class="note">Le prove registrate con il cronometro di regata (modalità In barca). Percorso, lati tra le boe e ogni annotazione confrontata con il certificato.</p>
+  <div id="trSel"></div>
+  <div id="trBody"></div>
 </div></section>
 
 <section id="s-previsione" class="band"><div class="wrap">
@@ -576,15 +610,15 @@ let armed=0;$('dReset').onclick=e=>{if(!armed){armed=1;e.target.textContent='Con
  S=migrate(JSON.parse(JSON.stringify(SAMPLE)));save();renderAll();calc();comp();armed=0;e.target.textContent="Ripristina dati d'esempio";toast('Dati d\'esempio ripristinati')};
 
 /* ---- navigazione ---- */
-const BOAT=['bordo','target','virata','percorso'];
-const VIEWS=['bordo','target','virata','percorso','previsione','allenamenti','valutazioni','piano','regata','flotta','equipaggio','certificato','glossario','dati'];
+const BOAT=['bordo','target','virata','percorso','gara'];
+const VIEWS=['bordo','target','virata','percorso','gara','tracce','previsione','allenamenti','valutazioni','piano','regata','flotta','equipaggio','certificato','glossario','dati'];
 let lastV={barca:'bordo',analisi:'valutazioni'};try{const m=localStorage.getItem('emmaMode');if(m==='analisi'&&!location.hash)location.hash='valutazioni'}catch(e){}
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{location.hash=lastV[b.dataset.mode]});
 function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bordo',m=BOAT.includes(v)?'barca':'analisi';lastV[m]=v;
  document.body.classList.toggle('boat',m==='barca');document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));try{localStorage.setItem('emmaMode',m)}catch(e){}
  if(m==='barca')renderBoat();
  VIEWS.forEach(x=>$('s-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
- requestAnimationFrame(()=>{drawPolar();drawTrend();drawX();drawEvT()})}
+ requestAnimationFrame(()=>{gDraw();trDraw();drawPolar();drawTrend();drawX();drawEvT()})}
 window.addEventListener('hashchange',route);
 /* ---- flotta ---- */
 let flEdit=null;const FF=$('flF');
@@ -790,6 +824,9 @@ const GL=[
 ['Sbandamento','Heel','Inclinazione laterale della barca, in gradi.'],
 ['B&G','Strumentazione','Marca degli strumenti di bordo di Emma (vento, log, GPS).'],
 ['Log','Solcometro','Strumento che misura la velocità nell\'acqua (STW).'],
+['Countdown','Sequenza di partenza','Conto alla rovescia dal segnale di avviso (5 minuti) o preparatorio (4 minuti). «Sync al minuto» riallinea il cronometro al segnale del comitato.'],
+['GPX','Formato traccia','File con il percorso GPS: si apre in Google Earth, Navionics, OpenCPN e nelle app di analisi regata.'],
+['Traccia stimata','Stima','Senza GPS il percorso è ricostruito da rotta, velocità e tempo tra due annotazioni: non tiene conto di corrente e scarroccio.'],
 ['Mure','Lato del vento','Mure a dritta o a sinistra: il lato da cui il vento entra in barca. Cambio di mure = virata o strambata.']]],
 ['Vele',[
 ['J1 MFS','Vela di prua','L\'unica vela di prua di Emma: 26,05 m², LP 3,73 m. È quella del certificato.'],
@@ -875,9 +912,132 @@ function vToForm(){const L=S.manDraft||[],V=L.filter(x=>x.k==='v'),St=L.filter(x
  if(V.length){F.tacks.value=V.length;F.tackLoss.value=av(V)}if(St.length){F.gybes.value=St.length;F.gybeLoss.value=av(St)}}
 $('vAdd').onclick=()=>{const m=vCalc();if(!isFinite(m)||!(+$('vSec').value>0)){toast('Inserisci VMG e durata');return}(S.manDraft=S.manDraft||[]).push({k:$('vK').value,m:+m.toFixed(1)});save();vRender();vToForm();toast(($('vK').value==='s'?'Strambata':'Virata')+' annotata: '+f(m,0)+' m')};
 $('vClr').onclick=()=>{S.manDraft=[];save();vRender();toast('Manovre annotate svuotate')};
-function renderAll(){vCalc();vRender();renderBoat();renderDraft();renderEval();renderPredList();renderCfgSel();renderPredIn();renderActIn();renderPred();renderFleet();renderCrew();renderCert();renderList();renderWeak();renderPlan();renderCheck();renderBrief();drawTrend();drawPolar()}
-const roE=new ResizeObserver(()=>drawEvT());roE.observe($('evT'));const roX=new ResizeObserver(()=>drawX());roX.observe($('xov'));const roP=new ResizeObserver(drawPolar);roP.observe($('pol'));const roT=new ResizeObserver(drawTrend);roT.observe($('trend'));
-resetForm();renderAll();calc();comp();route();save();
+
+/* ---- regata: cronometro e traccia ---- */
+const nrm=a=>((a%360)+360)%360,relW=(h,w)=>((w-h+540)%360)-180;
+function gTwa(e){if(e.hdg==null||e.twd==null||e.hdg===''||e.twd==='')return{twa:NaN,m:''};const r=relW(e.hdg,e.twd);return{twa:Math.abs(r),m:r>0?'dritta':r<0?'sinistra':''}}
+function gPct(e){const{twa}=gTwa(e);if(!isFinite(twa))return NaN;const tg=target(e.tws,twa);return e.bsp>0&&tg>0?e.bsp/tg*100:NaN}
+const GIN=['gHdg','gBsp','gTws','gTwd'];
+function gVals(){const v=id=>$(id).value===''?null:+$(id).value;return{hdg:v('gHdg')==null?null:nrm(v('gHdg')),bsp:v('gBsp'),tws:v('gTws'),twd:v('gTwd')==null?null:nrm(v('gTwd'))}}
+function gCalc(){const e=gVals();S.gIn=e;save();const{twa,m}=gTwa(e),tg=target(e.tws,twa),pc=e.bsp>0&&tg>0?e.bsp/tg*100:NaN;
+ $('gCalc').innerHTML=`<div>TWA<b>${f(twa,0)}°</b></div><div>Mure<b>${m||'–'}</b></div><div>Target<b>${f(tg)} kn</b></div><div>Polare<b class="${isFinite(pc)?cls(pc):''}">${f(pc,0)}%</b></div>`+(isFinite(twa)&&e.bsp>0?runWarn(e.tws,twa,e.bsp,pc).slice(0,1).map(t=>`<p class="warn" style="grid-column:1/-1">${t}</p>`).join(''):'')}
+GIN.forEach(id=>$(id).addEventListener('input',gCalc));
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inc="gHdg"],[data-inc="gTwd"]');if(!b)return;e.stopImmediatePropagation();const i=$(b.dataset.inc);i.value=nrm((+i.value||0)+ +b.dataset.s);gCalc()},true);
+let gAud=null;function beep(ms=150,hz=880){try{gAud=gAud||new(window.AudioContext||window.webkitAudioContext)();const o=gAud.createOscillator(),g=gAud.createGain();o.frequency.value=hz;o.connect(g);g.connect(gAud.destination);g.gain.value=.25;o.start();o.stop(gAud.currentTime+ms/1000)}catch(e){}try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+let gWake=null;async function wake(on){try{if(on&&!gWake&&navigator.wakeLock){gWake=await navigator.wakeLock.request('screen');gWake.addEventListener('release',()=>gWake=null)}else if(!on&&gWake){gWake.release();gWake=null}}catch(e){}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.live)wake(true)});
+const gL=()=>S.live;
+function gT(){const l=gL();if(!l)return null;const n=Date.now();if(l.t0)return(n-l.t0)/1000;if(l.cd)return(n-l.cd)/1000;return null}
+let gLastBeep=null;
+function gTick(){const l=gL();if(l&&!l.t0&&l.cd&&Date.now()>=l.cd){l.t0=l.cd;l.log.push({t:l.t0,ev:'Partenza',...gVals(),...gPos()});save();beep(900,660);gRender()}
+ const t=gT();const clk=$('gClk');
+ if(t==null){clk.textContent='0:00';clk.classList.remove('pre');return}
+ if(t<0){const r=Math.ceil(-t);clk.textContent='−'+Math.floor(r/60)+':'+String(r%60).padStart(2,'0');clk.classList.add('pre');
+  if(gLastBeep!==r&&(r%60===0||r<=10)){gLastBeep=r;beep(r%60===0?500:120)}}
+ else{clk.textContent=ft(t).replace(/^0:/,'');clk.classList.remove('pre')}
+ if(l&&l.t0){const d=gDist(l);$('gInfo').textContent=`${l.log.length} annotazioni · ${f(d.mn,2)} mn${d.est?' (stima)':''}`}}
+setInterval(gTick,250);
+function gBtns(){const l=gL(),b=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`;
+ $('gPh').textContent=!l?'Pronto':!l.t0?'Countdown alla partenza':'Prova in corso';
+ $('gBtns').innerHTML=!l?b('gCd5','Countdown 5:00')+b('gCd4','Countdown 4:00','ghost')+b('gGo','Via ora','ghost')
+  :!l.t0?b('gSync','Sync al minuto')+b('gGo','Via ora','ghost')+b('gStop','Annulla','ghost')
+  :b('gEnd','Fine prova','red')+b('gStop','Annulla prova','ghost');
+ const on=(id,fn)=>{if($(id))$(id).onclick=fn};
+ on('gCd5',()=>gStart(300));on('gCd4',()=>gStart(240));on('gGo',()=>{const l=gL()||gNew();l.t0=Date.now();l.cd=null;l.log.push({t:l.t0,ev:'Partenza',...gVals(),...gPos()});save();beep(900,660);gRender()});
+ on('gSync',()=>{const l=gL(),r=l.cd-Date.now();l.cd=Date.now()+Math.max(1,Math.round(r/60000))*60000;gLastBeep=null;save();beep(300);toast('Countdown allineato al minuto')});
+ on('gStop',()=>{if(!confirm('Annullare la prova? Le annotazioni andranno perse.'))return;S.live=null;save();gGpsOff();wake(false);gRender()});
+ on('gEnd',gEnd)}
+function gNew(){S.live={id:Date.now(),t0:null,cd:null,log:[],trk:[]};wake(true);beep(80);return S.live}
+function gStart(sec){const l=gNew();l.cd=Date.now()+sec*1000;gLastBeep=null;save();gRender();toast('Countdown avviato')}
+function gPos(){const p=gLastFix;return p&&Date.now()-p.t<15000?{lat:p.lat,lon:p.lon}:{}}
+function gAdd(ev){const l=gL();if(!l){toast('Avvia prima il cronometro');return}const e={t:Date.now(),ev:ev||'',...gVals(),...gPos()};
+ if(ev==='Nota'){const n=prompt('Nota');if(n==null)return;e.txt=n}
+ l.log.push(e);save();beep(60);gRender();toast((ev||'Annotazione')+' · '+mmss(gT()))}
+$('gAdd').onclick=()=>gAdd('');document.querySelectorAll('[data-ev]').forEach(b=>b.onclick=()=>gAdd(b.dataset.ev));
+function gEnd(){const l=gL();if(!confirm('Chiudere la prova e salvarla nelle Tracce?'))return;l.t1=Date.now();l.log.push({t:l.t1,ev:'Arrivo',...gVals(),...gPos()});
+ const d=new Date(l.t0);l.date=d.toISOString().slice(0,10);l.name='Prova '+d.toLocaleDateString('it-IT')+' '+d.toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'});
+ (S.races=S.races||[]).unshift(l);S.live=null;S.trOn=l.id;save();gGpsOff();wake(false);beep(900,660);gRender();renderTracce();toast('Prova salvata: Analisi → Tracce')}
+/* GPS */
+let gWatch=null,gLastFix=null;
+function gGpsOff(){if(gWatch!=null)navigator.geolocation.clearWatch(gWatch);gWatch=null;$('gGps').textContent='Attiva GPS del telefono';$('gGpsI').textContent=''}
+function gGpsOn(){if(!navigator.geolocation){$('gGpsI').textContent='GPS non disponibile su questo dispositivo.';return}
+ $('gGpsI').textContent='In attesa del segnale…';
+ gWatch=navigator.geolocation.watchPosition(p=>{const c=p.coords,fx={t:Date.now(),lat:c.latitude,lon:c.longitude,sog:c.speed!=null?c.speed/0.5144:null,cog:c.heading!=null&&!isNaN(c.heading)?c.heading:null,acc:c.accuracy};gLastFix=fx;
+  const l=gL();if(l){const lt=l.trk[l.trk.length-1];if(!lt||fx.t-lt.t>=5000){l.trk.push({t:fx.t,lat:+fx.lat.toFixed(6),lon:+fx.lon.toFixed(6),sog:fx.sog!=null?+fx.sog.toFixed(2):null,cog:fx.cog!=null?Math.round(fx.cog):null});save();gDraw()}}
+  $('gGpsI').innerHTML=`GPS: SOG <b>${f(fx.sog,1)}</b> kn · COG <b>${fx.cog!=null?Math.round(fx.cog)+'°':'–'}</b> · ±${Math.round(fx.acc)} m <button class="ghost" id="gCopy" style="min-height:36px;padding:4px 10px">Copia in rotta e velocità</button>`;
+  $('gCopy').onclick=()=>{if(fx.cog!=null)$('gHdg').value=Math.round(fx.cog);if(fx.sog!=null)$('gBsp').value=fx.sog.toFixed(1);gCalc()}},
+  err=>{if(err.code!==1){$('gGpsI').textContent='GPS: segnale assente, in attesa…';return}gGpsOff();$('gGpsI').textContent=err.code===1?'Permesso GPS negato: abilitalo nelle impostazioni del browser. Nell\'anteprima di Claude il GPS può essere bloccato: usa l\'app installata.':'GPS non disponibile: '+err.message},
+  {enableHighAccuracy:true,maximumAge:2000,timeout:30000});
+ $('gGps').textContent='Spegni GPS'}
+$('gGps').onclick=()=>{if(gWatch!=null){gGpsOff();S.gpsOn=false}else{gGpsOn();S.gpsOn=true}save()};
+/* geometria della traccia */
+function gGeo(r){const tEnd=r.t1||Date.now(),trk=(r.trk||[]).filter(p=>p.lat!=null);
+ if(trk.length>=2){const la0=trk[0].lat,lo0=trk[0].lon,k=Math.cos(rad(la0));const xy=p=>[(p.lon-lo0)*111320*k,(p.lat-la0)*110540];
+  const pts=trk.map(p=>({t:p.t,xy:xy(p)}));const at=t=>{let b=pts[0];for(const p of pts){if(Math.abs(p.t-t)<Math.abs(b.t-t))b=p}return b.xy};
+  return{est:false,pts:pts.map(p=>p.xy),at:(e)=>e.lat!=null?xy(e):at(e.t)}}
+ const L2=(r.log||[]).filter(e=>e.t>=(r.t0||0));const pts=[[0,0]],pos=[];let x=0,y=0;
+ L2.forEach((e,i)=>{pos.push([x,y]);const nx=L2[i+1]?L2[i+1].t:tEnd,dt=(nx-e.t)/1000;if(e.hdg!=null&&e.bsp>0&&dt>0){x+=Math.sin(rad(e.hdg))*e.bsp*.5144*dt;y+=Math.cos(rad(e.hdg))*e.bsp*.5144*dt;pts.push([x,y])}});
+ return{est:true,pts,at:e=>{const i=L2.indexOf(e);return i>=0?pos[i]:null}}}
+function gDist(r){const g=gGeo(r);let m=0;for(let i=1;i<g.pts.length;i++)m+=Math.hypot(g.pts[i][0]-g.pts[i-1][0],g.pts[i][1]-g.pts[i-1][1]);return{mn:m/1852,est:g.est}}
+function drawTrack(svg,r){const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;if(!r||(!(r.trk||[]).length&&(r.log||[]).length<2)){svg.innerHTML=`<text x="${W/2}" y="${H/2}" text-anchor="middle" fill="var(--mut)" font-size="15">${r?'Annota almeno due volte (o attiva il GPS) per vedere il percorso':'Nessuna prova in corso'}</text>`;return}
+ const g=gGeo(r),P=g.pts;let x0=Math.min(...P.map(p=>p[0])),x1=Math.max(...P.map(p=>p[0])),y0=Math.min(...P.map(p=>p[1])),y1=Math.max(...P.map(p=>p[1]));
+ const span=Math.max(x1-x0,y1-y0,200),pad=34,sc=Math.min((W-2*pad)/Math.max(x1-x0,span*.2),(H-2*pad)/Math.max(y1-y0,span*.2));
+ const cx=(x0+x1)/2,cy=(y0+y1)/2,X=x=>W/2+(x-cx)*sc,Y=y=>H/2-(y-cy)*sc;
+ let h=`<path class="trk${g.est?' est':''}" d="${P.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('')}"/>`;
+ const col={Partenza:'var(--teal)',Arrivo:'var(--ink)',Boa:'var(--gold)',Virata:'var(--red)',Strambata:'var(--red)',Nota:'var(--mut)'};
+ (r.log||[]).forEach(e=>{const q=g.at(e);if(!q)return;const c=col[e.ev]||'var(--teal)';const px=X(q[0]),py=Y(q[1]);
+  h+=e.ev==='Boa'?`<rect x="${px-7}" y="${py-7}" width="14" height="14" transform="rotate(45 ${px} ${py})" fill="${c}"/>`:e.ev?`<circle cx="${px}" cy="${py}" r="${e.ev==='Virata'||e.ev==='Strambata'?5:7}" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`:`<circle cx="${px}" cy="${py}" r="3.5" fill="var(--bg)" stroke="var(--teal)" stroke-width="2"/>`;
+  if(e.ev==='Boa'||e.ev==='Partenza'||e.ev==='Arrivo')h+=`<text x="${px+10}" y="${e.ev==='Arrivo'?py+20:py-8}" font-size="13" font-weight="600" fill="var(--ink)">${e.ev}</text>`});
+ const tw=(r.log||[]).filter(e=>e.twd!=null).map(e=>e.twd);if(tw.length){const sx=tw.reduce((a,b)=>a+Math.sin(rad(b)),0),cy2=tw.reduce((a,b)=>a+Math.cos(rad(b)),0),d=nrm(Math.atan2(sx,cy2)*180/Math.PI);
+  const ax=W-44,ay=44,dx=Math.sin(rad(d)),dy=-Math.cos(rad(d));h+=`<circle cx="${ax}" cy="${ay}" r="30" fill="var(--sea2)"/><line x1="${ax+dx*24}" y1="${ay+dy*24}" x2="${ax-dx*18}" y2="${ay-dy*18}" stroke="var(--ink)" stroke-width="3"/><path d="M${ax-dx*24} ${ay-dy*24} l${(-dy*7+dx*10).toFixed(1)} ${(dx*7+dy*10).toFixed(1)} l${(dy*14).toFixed(1)} ${(-dx*14).toFixed(1)}z" fill="var(--ink)"/><text x="${ax}" y="${ay+46}" text-anchor="middle" font-size="12" fill="var(--mut)">vento ${Math.round(d)}°</text>`}
+ h+=`<text x="14" y="22" font-size="13" font-weight="700" fill="var(--mut)">N ↑</text>`;
+ const sm=[50,100,200,500,1000,2000,5000].find(m=>m*sc>=60)||5000;h+=`<line x1="14" y1="${H-16}" x2="${14+sm*sc}" y2="${H-16}" stroke="var(--ink)" stroke-width="3"/><text x="14" y="${H-24}" font-size="12" fill="var(--mut)">${sm>=1000?f(sm/1852,1)+' mn':sm+' m'}</text>`;
+ if(g.est)h+=`<text x="${W-14}" y="${H-12}" text-anchor="end" font-size="12" fill="var(--mut)">percorso stimato da rotta e velocità</text>`;
+ svg.innerHTML=h}
+function gDraw(){drawTrack($("gMap"),gL())}
+function entRow(e,t0,i){const{twa,m}=gTwa(e),pc=gPct(e);return`<tr><td>${ft((e.t-t0)/1000).replace(/^0:/,'')}</td><td>${e.ev?`<b>${e.ev}</b>`:''}${e.txt?' '+esc(e.txt):''}</td><td>${e.hdg!=null?Math.round(e.hdg)+'°':'–'}</td><td>${f(e.bsp,1)}</td><td>${f(e.tws,1)}</td><td>${e.twd!=null?Math.round(e.twd)+'°':'–'}</td><td>${f(twa,0)}°${m?' '+m[0].toUpperCase():''}</td><td class="${isFinite(pc)?cls(pc):''}">${f(pc,0)}%</td>${i!=null?`<td><button class="ghost" data-gdel="${i}" style="min-height:34px;padding:2px 10px" aria-label="Elimina">×</button></td>`:''}</tr>`}
+const TH='<tr><th>Tempo</th><th>Evento</th><th>Rotta</th><th>Vel.</th><th>TWS</th><th>TWD</th><th>TWA</th><th>Polare</th>';
+function gRender(){gBtns();gTick();gCalc();const l=gL();if(!l){$('gLog').innerHTML='';$('gInfo').textContent='Avvia il countdown al segnale di avviso, oppure premi «Via ora».'}
+ else{const t0=l.t0||l.cd,rows=l.log.map((e,i)=>[e,i]).reverse().slice(0,12);$('gLog').innerHTML=rows.length?`<h3>Ultime annotazioni</h3><div class="scroll"><table>${TH}<th></th></tr>${rows.map(([e,i])=>entRow(e,t0,i)).join('')}</table></div>`:'<p class="note">Nessuna annotazione ancora.</p>';
+  document.querySelectorAll('[data-gdel]').forEach(b=>b.onclick=()=>{l.log.splice(+b.dataset.gdel,1);save();gRender()});
+  if(!l.t0)$('gInfo').textContent='Partenza alle '+new Date(l.cd).toLocaleTimeString('it-IT')}
+ gDraw()}
+/* ---- analisi delle tracce ---- */
+function legsOf(r){const lg=[];let st=r.log.find(e=>e.ev==='Partenza')||r.log[0];if(!st)return lg;const g=gGeo(r);
+ const marks=r.log.filter(e=>(e.ev==='Boa'||e.ev==='Arrivo')&&e.t>st.t);
+ marks.forEach(mk=>{const es=r.log.filter(e=>e.t>=st.t&&e.t<mk.t),pcs=es.map(gPct).filter(isFinite),bs=es.map(e=>e.bsp).filter(v=>v>0);
+  const a=g.at(st),b=g.at(mk),dm=a&&b?Math.hypot(b[0]-a[0],b[1]-a[1])/1852:NaN;
+  if(mk.t-st.t>=5000)lg.push({from:st,to:mk,t:(mk.t-st.t)/1000,dm,man:es.filter(e=>e.ev==='Virata'||e.ev==='Strambata').length,bsp:bs.length?bs.reduce((x,y)=>x+y,0)/bs.length:NaN,pc:pcs.length?pcs.reduce((x,y)=>x+y,0)/pcs.length:NaN});st=mk});return lg}
+function renderTracce(){const R2=S.races||[];if(!R2.length){$('trSel').innerHTML='';$('trBody').innerHTML='<p class="note">Nessuna prova registrata. In barca apri <b>Regata</b>, avvia il cronometro e annota rotta, vento e velocità.</p>';return}
+ if(!R2.find(r=>r.id===S.trOn))S.trOn=R2[0].id;
+ $('trSel').innerHTML=`<label style="max-width:420px">Prova<select id="trPick">${R2.map(r=>`<option value="${r.id}" ${r.id===S.trOn?'selected':''}>${esc(r.name)}</option>`).join('')}</select></label>`;
+ $('trPick').onchange=()=>{S.trOn=+$('trPick').value;save();renderTracce();trDraw()};
+ const r=R2.find(x=>x.id===S.trOn),d=gDist(r),dur=(r.t1-r.t0)/1000,pcs=r.log.map(gPct).filter(isFinite),lg=legsOf(r);
+ const cnt=k=>r.log.filter(e=>e.ev===k).length,tws=r.log.map(e=>e.tws).filter(v=>v>0);
+ $('trBody').innerHTML=`<div class="grid" style="margin-top:14px"><div>
+  <div class="kv"><div>Durata<b>${ft(dur)}</b></div><div>Distanza${d.est?' (stima)':' (GPS)'}<b>${f(d.mn,2)} mn</b></div><div>Velocità media<b>${f(d.mn/(dur/3600),2)} kn</b></div><div>Polare media<b class="${pcs.length?cls(pcs.reduce((a,b)=>a+b,0)/pcs.length):''}">${pcs.length?f(pcs.reduce((a,b)=>a+b,0)/pcs.length,0)+'%':'–'}</b></div><div>Vento medio<b>${tws.length?f(tws.reduce((a,b)=>a+b,0)/tws.length,1)+' kn':'–'}</b></div><div>Virate / strambate<b>${cnt('Virata')} / ${cnt('Strambata')}</b></div></div>
+  ${lg.length?`<h3>Lati</h3><div class="scroll"><table><tr><th>Lato</th><th>Tempo</th><th>Distanza</th><th>Vel. media</th><th>Polare</th><th>Manovre</th></tr>${lg.map((x,i)=>`<tr><td>${i+1} → ${x.to.ev}</td><td>${mmss(x.t)}</td><td>${f(x.dm,2)} mn</td><td>${f(x.bsp,1)} kn</td><td class="${isFinite(x.pc)?cls(x.pc):''}">${f(x.pc,0)}%</td><td>${x.man}</td></tr>`).join('')}</table></div><p class="note">I lati sono divisi dagli eventi «Boa». Distanza in linea retta tra le boe.</p>`:'<p class="note">Premi «Boa» a ogni giro di boa per avere i tempi lato per lato.</p>'}
+  <div class="row"><button id="trSes">Salva come allenamento</button><button class="ghost" id="trGpx">Esporta GPX</button><button class="ghost" id="trDel">Elimina prova</button></div>
+  <label style="margin-top:12px">Nome<input id="trName" value="${esc(r.name)}"></label>
+ </div><div><div class="fig" id="trFig"><svg id="trMap" role="img" aria-label="Percorso della prova"></svg></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>Partenza</span><span><i style="background:var(--gold)"></i>Boa</span><span><i style="background:var(--red)"></i>Virata / strambata</span><span><i style="background:var(--ink)"></i>Arrivo</span></div></div></div>
+ <h3>Tutte le annotazioni</h3><div class="scroll"><table>${TH}</tr>${r.log.map(e=>entRow(e,r.t0)).join('')}</table></div>`;
+ $('trName').onchange=()=>{r.name=$('trName').value||r.name;save();renderTracce()};
+ $('trDel').onclick=()=>{if(!confirm('Eliminare questa prova?'))return;S.races=R2.filter(x=>x!==r);save();renderTracce()};
+ $('trSes').onclick=()=>{const runs=r.log.filter((e,i,a)=>!i||['hdg','bsp','tws','twd'].some(k=>e[k]!==a[i-1][k])).map(e=>[gTwa(e).twa,e.bsp,e.tws]).filter(x=>isFinite(x[0])&&x[1]>0&&x[2]>0).map(x=>[Math.round(x[0]),+(+x[1]).toFixed(2),+(+x[2]).toFixed(1)]);
+  const o={id:Date.now(),date:r.date,type:'Regata',sail:'g',wsrc:'Strumenti',rel:'media',dur:+(dur/3600).toFixed(2),tws:tws.length?+(tws.reduce((a,b)=>a+b,0)/tws.length).toFixed(1):null,runs,tacks:cnt('Virata')||null,gybes:cnt('Strambata')||null,notes:r.name+': '+f(d.mn,2)+' mn in '+ft(dur)+(lg.length?', '+lg.length+' lati':'')+'.',src:'Cronometro regata'};
+  S.sessions.unshift(o);save();renderAll();toast('Aggiunta agli allenamenti con '+runs.length+' prove')};
+ $('trGpx').onclick=()=>{const g=gGeo(r);let body='';
+  if(!g.est)body=`<trk><name>${esc(r.name)}</name><trkseg>${r.trk.map(p=>`<trkpt lat="${p.lat}" lon="${p.lon}"><time>${new Date(p.t).toISOString()}</time></trkpt>`).join('')}</trkseg></trk>`;
+  const wp=r.log.filter(e=>e.lat!=null).map(e=>`<wpt lat="${e.lat}" lon="${e.lon}"><time>${new Date(e.t).toISOString()}</time><name>${esc(e.ev||'Annotazione')}</name><desc>Rotta ${e.hdg??'–'} · ${e.bsp??'–'} kn · TWS ${e.tws??'–'} · TWD ${e.twd??'–'}</desc></wpt>`).join('');
+  if(!body&&!wp){toast('Nessun dato GPS in questa prova: il GPX richiede il GPS');return}
+  const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Emma Race Lab" xmlns="http://www.topografix.com/GPX/1/1">${wp}${body}</gpx>`;
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=r.name.replace(/[^\w-]+/g,'_')+'.gpx';a.click()}}
+function trDraw(){const r=(S.races||[]).find(x=>x.id===S.trOn);if($('trMap'))drawTrack($('trMap'),r)}
+function renderAll(){gRender();renderTracce();vCalc();vRender();renderBoat();renderDraft();renderEval();renderPredList();renderCfgSel();renderPredIn();renderActIn();renderPred();renderFleet();renderCrew();renderCert();renderList();renderWeak();renderPlan();renderCheck();renderBrief();drawTrend();drawPolar()}
+new ResizeObserver(gDraw).observe($('gMap'));new ResizeObserver(()=>trDraw()).observe($('trBody'));const roE=new ResizeObserver(()=>drawEvT());roE.observe($('evT'));const roX=new ResizeObserver(()=>drawX());roX.observe($('xov'));const roP=new ResizeObserver(drawPolar);roP.observe($('pol'));const roT=new ResizeObserver(drawTrend);roT.observe($('trend'));
+{const g=S.gIn||{};$('gHdg').value=g.hdg??'';$('gBsp').value=g.bsp??$('cBsp').value;$('gTws').value=g.tws??$('cTws').value;$('gTwd').value=g.twd??''}
+resetForm();renderAll();calc();comp();route();save();if(S.live){wake(true);if(S.gpsOn)gGpsOn()}
 }
 if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
