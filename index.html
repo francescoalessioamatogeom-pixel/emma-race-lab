@@ -1109,7 +1109,7 @@ function gaugeSVG(p){const lo=70,hi=110,cx=150,cy=150,r=118,A=v=>Math.PI*(1-(Mat
  [lo,T.mid,T.ok,hi].forEach(v=>{const[x,y]=pt(v,r+26);h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${v}</text>`});
  const[x0,y0]=pt(100,r-16),[x1,y1]=pt(100,r+14);h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
  if(isFinite(p)){const[nx,ny]=pt(p,r-6);h+=`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/>`}
- return`<svg class="gauge" viewBox="0 0 300 170" role="img" aria-label="Indicatore percentuale polare">${h}</svg>`}
+ return`<svg class="gauge" viewBox="-22 0 344 170" role="img" aria-label="Indicatore percentuale polare">${h}</svg>`}
 function verdict(p,twa,bsp,tg){if(!isFinite(p))return'';const T=SET(),up=twa<90,d=tg-bsp;
  if(p>103)return`<div class="verd ok"><div>▲ Sopra target<small>${up?'Hai velocità in più: stringi un po\' il vento':'Hai velocità in più: poggia un po\' verso la boa'}</small></div></div>`;
  if(p>=T.ok)return`<div class="verd ok"><div>✓ In target<small>Tieni angolo e regolazioni</small></div></div>`;
