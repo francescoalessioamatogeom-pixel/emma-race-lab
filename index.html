@@ -74,6 +74,35 @@ td input{min-height:36px;padding:4px 6px;text-align:right;width:68px;margin:0;fo
 .stp{display:none;gap:8px;margin-top:6px}.stp button{flex:1;font-size:26px;min-height:52px;padding:0;background:var(--sea2);color:var(--ink)}
 body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-weight:600}body.boat #s-bordo .note{display:none}
 [hidden]{display:none!important}
+/* icone, barra in basso, indicatore */
+nav a{display:flex;align-items:center;gap:8px}
+.ico{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.gear{display:grid;place-items:center;width:48px;min-height:48px;padding:0;border-radius:12px;background:rgba(255,255,255,.14);color:#fff;text-decoration:none}
+.gear .ico{width:26px;height:26px}.gear[aria-current=page]{background:#fff;color:#0b2230}
+.gauge{display:block;width:100%;max-width:360px;margin:0 auto}
+.gauge text{font:700 15px "Barlow Condensed",sans-serif;fill:var(--mut)}
+.verd{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 0;padding:10px 14px;border-radius:12px;font:700 clamp(22px,4vw,28px)/1.15 "Barlow Condensed",sans-serif;text-align:center;max-width:420px}
+.verd.ok{background:light-dark(#dff3f7,#0d3b49);color:var(--teal)}.verd.mid{background:light-dark(#fbf0d9,#3a2c0c);color:var(--gold)}.verd.low{background:light-dark(#fde4df,#3a1712);color:var(--red)}
+.verd small{display:block;font:500 15px Barlow,sans-serif;color:var(--ink);opacity:.85;margin-top:2px}
+.gcal{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:16px;align-items:center;margin-top:12px}
+@media(max-width:420px){.gcal{grid-template-columns:1fr}.gcal svg{max-width:220px;margin:0 auto}}
+.sw{display:flex;gap:6px;flex-wrap:wrap}.sw button{background:var(--sea2);color:var(--ink);min-height:48px}.sw button[aria-pressed=true]{background:var(--sea);color:#fff}
+.setc{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:14px}.setc h3{margin-top:0;display:flex;gap:10px;align-items:center}
+.setr{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;padding:12px 0;border-top:1px solid var(--line)}.setr:first-of-type{border-top:0}
+.setr>span{font-weight:600;flex:1 1 180px}.setr>span small{display:block;font-weight:400;color:var(--mut);font-size:14px}
+.tog{appearance:none;width:56px;height:32px;min-height:32px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;margin:0;flex:none;transition:background .2s}
+.tog::after{content:"";position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
+body .tog,body.boat input.tog{width:56px;height:32px;min-height:32px;font-size:0;padding:0}.tog:checked{background:var(--teal)}.tog:checked::after{left:27px}
+@media(max-width:700px){
+ body.boat nav{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:30;background:var(--sea);justify-content:space-around;gap:2px;padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -4px 14px rgba(0,0,0,.25)}
+ body.boat nav a{flex:1 1 0;flex-direction:column;gap:3px;padding:7px 2px;border-radius:12px;font-size:12.5px;line-height:1.1}
+ body.boat nav a .ico{width:27px;height:27px}
+ body.boat{padding-bottom:calc(86px + env(safe-area-inset-bottom))}body.boat header{padding-bottom:16px}
+ body.boat #toast{bottom:calc(96px + env(safe-area-inset-bottom))}
+}
+body.bs-l.boat input{font-size:32px;min-height:68px}body.bs-l.boat .stp button{min-height:64px;font-size:32px}body.bs-l .big{font-size:clamp(84px,14vw,136px)}body.bs-l .clk{font-size:clamp(96px,22vw,160px)}body.bs-l .verd{font-size:clamp(28px,6vw,34px)}
+body.bs-xl.boat input{font-size:40px;min-height:80px}body.bs-xl.boat .stp button{min-height:76px;font-size:38px}body.bs-xl .big{font-size:clamp(100px,18vw,160px)}body.bs-xl .clk{font-size:clamp(110px,26vw,190px)}body.bs-xl .verd{font-size:clamp(32px,7vw,40px)}body.bs-xl.boat label{font-size:18px}
+
 .clk{font:700 clamp(72px,16vw,132px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);margin:6px 0}.clk.pre{color:var(--red)}
 #gFig{min-height:420px}.trk{fill:none;stroke:var(--teal);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.trk.est{stroke-dasharray:8 6}
 .tcard{background:var(--sea2);border-radius:16px;padding:16px}.tcard h4{margin:0;font:700 22px "Barlow Condensed",sans-serif}.tcard .kv b{font-size:clamp(30px,5vw,44px)}
@@ -88,9 +117,9 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
 </head>
 <body>
 <header>
-  <div class="top"><h1 id="hName">Emma</h1><span class="sub" id="hSub">Race Lab · allenamenti sul certificato ORC</span><div class="mode"><button type="button" data-mode="barca">In barca</button><button type="button" data-mode="analisi">Analisi post regata</button></div><select id="hCfg" hidden></select></div>
+  <div class="top"><h1 id="hName">Emma</h1><span class="sub" id="hSub">Race Lab · allenamenti sul certificato ORC</span><div class="mode"><button type="button" data-mode="barca">In barca</button><button type="button" data-mode="analisi">Analisi post regata</button></div><select id="hCfg" hidden></select><a href="#impostazioni" class="gear" id="gearB" aria-label="Impostazioni" title="Impostazioni"></a></div>
   <nav id="nav">
-    <a href="#bordo" class="mb">Strumento</a><a href="#target" class="mb">Target</a><a href="#virata" class="mb">Virata</a><a href="#percorso" class="mb">Percorso</a><a href="#gara" class="mb">Regata</a><a href="#previsione" class="ma">Previsione</a><a href="#allenamenti" class="ma">Allenamenti</a><a href="#valutazioni" class="ma">Valutazioni</a><a href="#tracce" class="ma">Tracce</a><a href="#piano" class="ma">Piano regata</a><a href="#regata" class="ma">Tempi compensati</a><a href="#flotta" class="ma">Flotta</a><a href="#equipaggio" class="ma">Equipaggio</a><a href="#certificato" class="ma">Certificato ORC</a><a href="#glossario" class="ma">Glossario</a><a href="#dati" class="ma">Dati</a>
+    <a href="#bordo" class="mb">Strumento</a><a href="#target" class="mb">Target</a><a href="#virata" class="mb">Virata</a><a href="#percorso" class="mb">Percorso</a><a href="#gara" class="mb">Regata</a><a href="#previsione" class="ma">Previsione</a><a href="#allenamenti" class="ma">Allenamenti</a><a href="#valutazioni" class="ma">Valutazioni</a><a href="#tracce" class="ma">Tracce</a><a href="#piano" class="ma">Piano regata</a><a href="#regata" class="ma">Tempi compensati</a><a href="#flotta" class="ma">Flotta</a><a href="#equipaggio" class="ma">Equipaggio</a><a href="#certificato" class="ma">Certificato ORC</a><a href="#glossario" class="ma">Glossario</a>
   </nav>
 </header>
 
@@ -103,11 +132,11 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
       <div>
       <label>TWA (°)<input id="cTwa" type="number" step="1" value="42"></label><div class="stp"><button data-inc="cTwa" data-s="-2" aria-label="TWA meno">−</button><button data-inc="cTwa" data-s="2" aria-label="TWA più">+</button></div></div>
       <div>
-      <label>BSP (nodi)<input id="cBsp" type="number" step="0.01" value="5.2"></label><div class="stp"><button data-inc="cBsp" data-s="-0.1" aria-label="BSP meno">−</button><button data-inc="cBsp" data-s="0.1" aria-label="BSP più">+</button></div></div>
+      <label>BSP (nodi)<input id="cBsp" type="number" step="0.01" value="4.6"></label><div class="stp"><button data-inc="cBsp" data-s="-0.1" aria-label="BSP meno">−</button><button data-inc="cBsp" data-s="0.1" aria-label="BSP più">+</button></div></div>
     </div>
     <div class="res">
-      <div class="note">Percentuale sulla polare ORC</div>
-      <div class="big" id="cPct">–</div>
+      <div class="note" style="text-align:center">Percentuale sulla polare ORC</div>
+      <div id="cGauge"></div><div class="big" id="cPct" style="text-align:center;margin-top:-14px">–</div><div id="cVerd" style="margin-top:8px"></div>
       <div class="kv" id="cKv"></div><div id="cWarn"></div>
     </div>
     <div class="row"><button id="cLog">Annota questa prova</button><span class="note" id="drN" style="display:inline"></span><button class="ghost" id="drClr">Svuota prove annotate</button></div>
@@ -164,7 +193,7 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
       <div><label>Vento reale TWS (nodi)<input id="gTws" type="number" step="0.5"></label><div class="stp"><button data-inc="gTws" data-s="-1" aria-label="Vento meno">−</button><button data-inc="gTws" data-s="1" aria-label="Vento più">+</button></div></div>
       <div><label>Direzione vento TWD (°)<input id="gTwd" type="number" step="1" min="0" max="359"></label><div class="stp"><button data-inc="gTwd" data-s="-5" aria-label="Direzione vento meno">−</button><button data-inc="gTwd" data-s="5" aria-label="Direzione vento più">+</button></div></div>
     </div>
-    <div class="kv" id="gCalc"></div>
+    <div class="gcal"><div id="gComp"></div><div><div class="kv" id="gCalc"></div><div id="gVerd" style="margin-top:10px"></div></div></div>
     <button id="gAdd" style="width:100%;margin-top:14px;min-height:64px;font-size:22px">Annota</button>
     <div class="row"><button class="ghost" data-ev="Virata">Virata</button><button class="ghost" data-ev="Strambata">Strambata</button><button class="ghost" data-ev="Boa">Boa</button><button class="ghost" data-ev="Nota">Nota</button></div>
     <div class="row"><button class="ghost" id="gGps">Attiva GPS del telefono</button><span class="note" id="gGpsI"></span></div>
@@ -340,12 +369,35 @@ body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-
   <div id="gList"></div>
 </div></section>
 
-<section id="s-dati" class="band"><div class="wrap">
-  <h2>Backup dei dati</h2>
+<section id="s-impostazioni" class="band"><div class="wrap" style="max-width:860px">
+  <h2>Impostazioni</h2>
+  <p class="note">Valgono su questo dispositivo e si salvano da sole.</p>
+  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M3 17h18l-2 4H5z"/><path d="M11 3v13M11 4l7 11h-7M10 6L5 15h5"/></svg>Barca</h3>
+    <div class="cols"><label>Nome barca<input data-sb="name"></label><label>Numero velico<input data-sb="sail"></label><label>Modello<input data-sb="model"></label></div>
+    <p class="note">Rating e polare si cambiano nella scheda Certificato ORC (Analisi).</p></div>
+  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/></svg>Aspetto</h3>
+    <div class="setr"><span>Tema<small>Scuro è più leggibile di notte, chiaro sotto il sole.</small></span><div class="sw" data-set="theme"><button data-v="auto">Automatico</button><button data-v="light">Chiaro</button><button data-v="dark">Scuro</button></div></div>
+    <div class="setr"><span>Numeri in barca<small>Grandezza di cronometro, campi e tasti + / −.</small></span><div class="sw" data-set="bsize"><button data-v="n">Normali</button><button data-v="l">Grandi</button><button data-v="xl">Enormi</button></div></div>
+    <div class="setr"><span>All'apertura<small>Quale modalità mostrare quando apri l'app.</small></span><div class="sw" data-set="start"><button data-v="last">Ultima usata</button><button data-v="barca">In barca</button><button data-v="analisi">Analisi</button></div></div>
+  </div>
+  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg>Soglie della polare</h3>
+    <div class="cols"><label>Verde (in target) da % <input id="sOk" type="number" step="0.5" min="80" max="105"></label><label>Giallo (quasi) da %<input id="sMid" type="number" step="0.5" min="70" max="104"></label></div>
+    <p class="note" id="sThrN"></p></div>
+  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 5V2"/></svg>Cronometro di regata</h3>
+    <div class="setr"><span>Countdown predefinito<small>Il tasto principale della scheda Regata.</small></span><div class="sw" data-set="cd"><button data-v="5">5 min</button><button data-v="4">4 min</button><button data-v="3">3 min</button><button data-v="1">1 min</button></div></div>
+    <div class="setr"><span>Bip<small>Ogni minuto e negli ultimi 10 secondi.</small></span><input type="checkbox" class="tog" data-tog="beep" aria-label="Bip"></div>
+    <div class="setr"><span>Vibrazione<small>Solo sui telefoni che la supportano (non iPhone).</small></span><input type="checkbox" class="tog" data-tog="vib" aria-label="Vibrazione"></div>
+    <div class="setr"><span>Schermo sempre acceso<small>Durante countdown e prova.</small></span><input type="checkbox" class="tog" data-tog="wake" aria-label="Schermo sempre acceso"></div>
+    <div class="setr"><span>Punto GPS ogni<small>Più spesso = traccia più precisa, più batteria.</small></span><div class="sw" data-set="gpsInt"><button data-v="2">2 s</button><button data-v="5">5 s</button><button data-v="10">10 s</button><button data-v="30">30 s</button></div></div>
+  </div>
+  <div class="setc">
+  <h3><svg class="ico" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Backup dei dati</h3>
   <p class="note">I dati restano in questo browser. Copia il backup per conservarlo o spostarlo su un altro dispositivo, poi incollalo qui per ripristinarlo.</p>
   <div class="row"><button id="dCopy">Copia backup</button><button class="ghost" id="dLoad">Ripristina da testo</button><button class="red" id="dReset">Ripristina dati d'esempio</button></div>
   <textarea id="dTxt" style="margin-top:12px;min-height:200px"></textarea>
+</div>
 </div></section>
+
 <section id="s-flotta" class="band"><div class="wrap">
   <h2>Emma contro la flotta</h2>
   <p class="note">Quanto tempo Emma riceve (+) o dà (−) a ogni barca del raggruppamento, secondo i certificati ORC Club (APH, Bolina/Poppa). Le barche precaricate sono esempi: sostituiscile con i certificati reali dei tuoi avversari, pubblicati sul sito ORC.</p>
@@ -457,7 +509,8 @@ function target(tws,twa,p){if(!(tws>0))return NaN;if(tws<TWS[0])return target(TW
 function row(k,tws,p=C().polar){if(tws<TWS[0]&&(k==='beatV'||k==='runV'))return tws>0?row(k,TWS[0],p)*tws/TWS[0]:NaN;const[i,t]=twsIdx(tws),r=p[k];return r[i]*(1-t)+r[i+1]*t}
 const sector=a=>a<70?'bol':a<=125?'tra':'pop';
 const SEC={bol:'Bolina',tra:'Traverso/lasco',pop:'Poppa'};
-const cls=p=>p>=98?'p-ok':p>=94?'p-mid':'p-low';
+const DSET={theme:'auto',bsize:'n',start:'last',ok:98,mid:94,cd:5,beep:true,vib:true,wake:true,gpsInt:5},SET=()=>Object.assign({},DSET,S.set||{});
+const cls=p=>p>=SET().ok?'p-ok':p>=SET().mid?'p-mid':'p-low';
 function sesStats(s){const by={bol:[],tra:[],pop:[]},all=[];
  (s.runs||[]).forEach(r=>{const tw=r[2]||s.tws,tg=target(tw,r[0],CERT().polar);if(!tg)return;const p=r[1]/tg*100;by[sector(Math.abs(r[0]))].push(p);all.push(p)});
  const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
@@ -473,6 +526,7 @@ function calc(){const tws=+$('cTws').value,twa=Math.abs(+$('cTwa').value),bsp=+$
  const tg=target(tws,twa),pct=bsp/tg*100,vmg=bsp*Math.cos(rad(twa)),up=twa<90;
  const oa=row(up?'beatA':'gybeA',tws),ov=row(up?'beatV':'runV',tws);
  $('cPct').innerHTML=isFinite(pct)&&bsp>0?`<span class="${cls(pct)}">${f(pct,1)}</span><small>%</small>`:'–';
+ $('cGauge').innerHTML=gaugeSVG(isFinite(pct)&&bsp>0?pct:NaN);$('cVerd').innerHTML=bsp>0&&tws>=3?verdict(pct,twa,bsp,tg):'';
  const ww=[windWarn(tws),...runWarn(tws,twa,bsp,pct)].filter(Boolean);$('cWarn').innerHTML=ww.map(t=>`<p class="warn">${t}</p>`).join('');
  $('cKv').innerHTML=[['Target BSP',f(tg)+' kn'],['Scarto',(bsp-tg>=0?'+':'')+f(bsp-tg)+' kn'],['VMG attuale',f(Math.abs(vmg))+' kn'],
   [up?'Target VMG bolina':'Target VMG poppa',f(ov)+' kn'],[up?'Angolo ottimo bolina':'Angolo ottimo poppa',f(oa,1)+'°'],['Andatura',SEC[sector(twa)]]]
@@ -487,7 +541,7 @@ function drawPolar(){const s=$('pol'),W=s.clientWidth,H=s.clientHeight;if(!W)ret
  TWS.forEach((t,i)=>{h+=`<path d="${curve(a=>spdI(i,a))}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`});
  h+=`<path d="${curve(a=>target(tws,a))}" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round"/>`;
  S.sessions.forEach(se=>(se.runs||[]).forEach(r=>{const tw=r[2]||se.tws;if(Math.abs(tw-tws)>2)return;const[x,y]=P(Math.abs(r[0]),r[1]);const p=r[1]/target(tw,r[0],CERT().polar)*100;
-  h+=`<circle cx="${x}" cy="${y}" r="5" fill="${p>=98?'var(--teal)':p>=94?'var(--gold)':'var(--red)'}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(fdate(se.date))}: ${r[0]}° ${r[1]} kn (${f(p,1)}%)</title></circle>`}));
+  h+=`<circle cx="${x}" cy="${y}" r="5" fill="${p>=SET().ok?'var(--teal)':p>=SET().mid?'var(--gold)':'var(--red)'}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(fdate(se.date))}: ${r[0]}° ${r[1]} kn (${f(p,1)}%)</title></circle>`}));
  const twa=Math.abs(+$('cTwa').value),bsp=+$('cBsp').value;
  if(twa&&bsp){const[x,y]=P(twa,bsp);h+=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="var(--red)"/>`}
  h+=`<text x="${cx}" y="${pad-14}" style="font-weight:600;fill:var(--ink)">TWS ${f(tws,1)} nodi</text>`;s.innerHTML=h}
@@ -505,7 +559,7 @@ F.onsubmit=e=>{e.preventDefault();const g=n=>F[n].value,num=n=>F[n].value===''?n
  const runs=g('runs').split('\n').map(l=>l.trim().replace(/,/g,'.').split(/[\s;]+/).map(Number)).filter(r=>r.length>=2&&r[0]&&r[1]).map(r=>r.slice(0,3));
  const o={id:editId||Date.now(),date:g('date'),type:g('type'),sail:g('sail'),wsrc:g('wsrc'),rel:g('rel'),dur:num('dur'),tws:num('tws')||10,sea:g('sea'),crew:num('crew'),runs,tacks:num('tacks'),tackLoss:num('tackLoss'),gybes:num('gybes'),gybeLoss:num('gybeLoss'),start:num('start'),notes:g('notes')};
  if(editId)S.sessions=S.sessions.map(s=>s.id===editId?o:s);else S.sessions.push(o);
- S.sessions.sort((a,b)=>a.date<b.date?-1:1);if(!editId){S.draft='';S.manDraft=[]}save();resetForm();renderAll();renderDraft();vRender();toast('Allenamento salvato')};
+ S.sessions.sort((a,b)=>a.date<b.date?-1:1);if(!editId){S.draft='';S.manDraft=[]}save();applySet();resetForm();renderAll();renderDraft();vRender();toast('Allenamento salvato')};
 $('fCancel').onclick=resetForm;
 function edit(id){const s=S.sessions.find(x=>x.id===id);if(!s)return;editId=id;
  ['date','type','sail','wsrc','rel','dur','tws','sea','crew','tacks','tackLoss','gybes','gybeLoss','start','notes'].forEach(k=>F[k].value=s[k]??'');
@@ -605,16 +659,16 @@ $('pBtn').onclick=()=>{let ok=[];$('paste').value.split('\n').forEach(l=>{const 
 
 /* ---- dati ---- */
 $('dCopy').onclick=async()=>{const t=JSON.stringify(S);$('dTxt').value=t;try{await navigator.clipboard.writeText(t);toast('Backup copiato')}catch(e){$('dTxt').select();toast('Seleziona e copia il testo qui sotto')}};
-$('dLoad').onclick=()=>{try{const o=JSON.parse($('dTxt').value);if(!o.polar||!o.boat)throw 0;S=migrate(Object.assign({done:{},checks:{},sessions:[],race:{},fleet:[],crewList:[]},o));save();renderAll();calc();comp();toast('Dati ripristinati')}catch(e){toast('Testo di backup non valido')}};
+$('dLoad').onclick=()=>{try{const o=JSON.parse($('dTxt').value);if(!o.boat||!(o.polar||o.cfgs))throw 0;S=migrate(Object.assign({done:{},checks:{},sessions:[],race:{},fleet:[],crewList:[]},o));save();renderAll();calc();comp();toast('Dati ripristinati')}catch(e){toast('Testo di backup non valido')}};
 let armed=0;$('dReset').onclick=e=>{if(!armed){armed=1;e.target.textContent='Conferma: sovrascrivi tutto';setTimeout(()=>{armed=0;e.target.textContent="Ripristina dati d'esempio"},4000);return}
  S=migrate(JSON.parse(JSON.stringify(SAMPLE)));save();renderAll();calc();comp();armed=0;e.target.textContent="Ripristina dati d'esempio";toast('Dati d\'esempio ripristinati')};
 
 /* ---- navigazione ---- */
 const BOAT=['bordo','target','virata','percorso','gara'];
-const VIEWS=['bordo','target','virata','percorso','gara','tracce','previsione','allenamenti','valutazioni','piano','regata','flotta','equipaggio','certificato','glossario','dati'];
-let lastV={barca:'bordo',analisi:'valutazioni'};try{const m=localStorage.getItem('emmaMode');if(m==='analisi'&&!location.hash)location.hash='valutazioni'}catch(e){}
+const VIEWS=['bordo','target','virata','percorso','gara','tracce','previsione','allenamenti','valutazioni','piano','regata','flotta','equipaggio','certificato','glossario','impostazioni'];
+let lastV={barca:'bordo',analisi:'valutazioni'};try{const st=(S.set||{}).start||'last',m=st==='last'?localStorage.getItem('emmaMode'):st;if(!location.hash&&m==='analisi')location.hash='valutazioni';else if(!location.hash&&m==='barca')location.hash='bordo'}catch(e){}
 document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{location.hash=lastV[b.dataset.mode]});
-function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bordo',m=BOAT.includes(v)?'barca':'analisi';lastV[m]=v;
+function route(){if(location.hash==='#dati'){location.replace('#impostazioni');return}const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bordo',m=v==='impostazioni'?(document.body.classList.contains('boat')?'barca':'analisi'):BOAT.includes(v)?'barca':'analisi';$('gearB').setAttribute('aria-current',v==='impostazioni'?'page':'false');if(v==='impostazioni')renderSet();if(v!=='impostazioni')lastV[m]=v;
  document.body.classList.toggle('boat',m==='barca');document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));try{localStorage.setItem('emmaMode',m)}catch(e){}
  if(m==='barca')renderBoat();
  VIEWS.forEach(x=>$('s-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
@@ -919,12 +973,12 @@ function gTwa(e){if(e.hdg==null||e.twd==null||e.hdg===''||e.twd==='')return{twa:
 function gPct(e){const{twa}=gTwa(e);if(!isFinite(twa))return NaN;const tg=target(e.tws,twa);return e.bsp>0&&tg>0?e.bsp/tg*100:NaN}
 const GIN=['gHdg','gBsp','gTws','gTwd'];
 function gVals(){const v=id=>$(id).value===''?null:+$(id).value;return{hdg:v('gHdg')==null?null:nrm(v('gHdg')),bsp:v('gBsp'),tws:v('gTws'),twd:v('gTwd')==null?null:nrm(v('gTwd'))}}
-function gCalc(){const e=gVals();S.gIn=e;save();const{twa,m}=gTwa(e),tg=target(e.tws,twa),pc=e.bsp>0&&tg>0?e.bsp/tg*100:NaN;
+function gCalc(){const e=gVals();S.gIn=e;save();const{twa,m}=gTwa(e),tg=target(e.tws,twa),pc=e.bsp>0&&tg>0?e.bsp/tg*100:NaN;$('gComp').innerHTML=compassSVG(e);$('gVerd').innerHTML=isFinite(pc)&&e.tws>=3?verdict(pc,twa,e.bsp,tg):'';
  $('gCalc').innerHTML=`<div>TWA<b>${f(twa,0)}°</b></div><div>Mure<b>${m||'–'}</b></div><div>Target<b>${f(tg)} kn</b></div><div>Polare<b class="${isFinite(pc)?cls(pc):''}">${f(pc,0)}%</b></div>`+(isFinite(twa)&&e.bsp>0?runWarn(e.tws,twa,e.bsp,pc).slice(0,1).map(t=>`<p class="warn" style="grid-column:1/-1">${t}</p>`).join(''):'')}
 GIN.forEach(id=>$(id).addEventListener('input',gCalc));
 document.addEventListener('click',e=>{const b=e.target.closest('[data-inc="gHdg"],[data-inc="gTwd"]');if(!b)return;e.stopImmediatePropagation();const i=$(b.dataset.inc);i.value=nrm((+i.value||0)+ +b.dataset.s);gCalc()},true);
-let gAud=null;function beep(ms=150,hz=880){try{gAud=gAud||new(window.AudioContext||window.webkitAudioContext)();const o=gAud.createOscillator(),g=gAud.createGain();o.frequency.value=hz;o.connect(g);g.connect(gAud.destination);g.gain.value=.25;o.start();o.stop(gAud.currentTime+ms/1000)}catch(e){}try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
-let gWake=null;async function wake(on){try{if(on&&!gWake&&navigator.wakeLock){gWake=await navigator.wakeLock.request('screen');gWake.addEventListener('release',()=>gWake=null)}else if(!on&&gWake){gWake.release();gWake=null}}catch(e){}}
+let gAud=null;function beep(ms=150,hz=880){if(SET().beep)try{gAud=gAud||new(window.AudioContext||window.webkitAudioContext)();const o=gAud.createOscillator(),g=gAud.createGain();o.frequency.value=hz;o.connect(g);g.connect(gAud.destination);g.gain.value=.25;o.start();o.stop(gAud.currentTime+ms/1000)}catch(e){}if(SET().vib)try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+let gWake=null;async function wake(on){if(on&&!SET().wake)on=false;try{if(on&&!gWake&&navigator.wakeLock){gWake=await navigator.wakeLock.request('screen');gWake.addEventListener('release',()=>gWake=null)}else if(!on&&gWake){gWake.release();gWake=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&S.live)wake(true)});
 const gL=()=>S.live;
 function gT(){const l=gL();if(!l)return null;const n=Date.now();if(l.t0)return(n-l.t0)/1000;if(l.cd)return(n-l.cd)/1000;return null}
@@ -939,11 +993,11 @@ function gTick(){const l=gL();if(l&&!l.t0&&l.cd&&Date.now()>=l.cd){l.t0=l.cd;l.l
 setInterval(gTick,250);
 function gBtns(){const l=gL(),b=(id,t,c='')=>`<button id="${id}" class="${c}">${t}</button>`;
  $('gPh').textContent=!l?'Pronto':!l.t0?'Countdown alla partenza':'Prova in corso';
- $('gBtns').innerHTML=!l?b('gCd5','Countdown 5:00')+b('gCd4','Countdown 4:00','ghost')+b('gGo','Via ora','ghost')
+ $('gBtns').innerHTML=!l?b('gCd5','Countdown '+SET().cd+':00')+b('gCd4',(SET().cd==4?5:4)+':00','ghost')+b('gGo','Via ora','ghost')
   :!l.t0?b('gSync','Sync al minuto')+b('gGo','Via ora','ghost')+b('gStop','Annulla','ghost')
   :b('gEnd','Fine prova','red')+b('gStop','Annulla prova','ghost');
  const on=(id,fn)=>{if($(id))$(id).onclick=fn};
- on('gCd5',()=>gStart(300));on('gCd4',()=>gStart(240));on('gGo',()=>{const l=gL()||gNew();l.t0=Date.now();l.cd=null;l.log.push({t:l.t0,ev:'Partenza',...gVals(),...gPos()});save();beep(900,660);gRender()});
+ on('gCd5',()=>gStart(SET().cd*60));on('gCd4',()=>gStart((SET().cd==4?5:4)*60));on('gGo',()=>{const l=gL()||gNew();l.t0=Date.now();l.cd=null;l.log.push({t:l.t0,ev:'Partenza',...gVals(),...gPos()});save();beep(900,660);gRender()});
  on('gSync',()=>{const l=gL(),r=l.cd-Date.now();l.cd=Date.now()+Math.max(1,Math.round(r/60000))*60000;gLastBeep=null;save();beep(300);toast('Countdown allineato al minuto')});
  on('gStop',()=>{if(!confirm('Annullare la prova? Le annotazioni andranno perse.'))return;S.live=null;save();gGpsOff();wake(false);gRender()});
  on('gEnd',gEnd)}
@@ -963,7 +1017,7 @@ function gGpsOff(){if(gWatch!=null)navigator.geolocation.clearWatch(gWatch);gWat
 function gGpsOn(){if(!navigator.geolocation){$('gGpsI').textContent='GPS non disponibile su questo dispositivo.';return}
  $('gGpsI').textContent='In attesa del segnale…';
  gWatch=navigator.geolocation.watchPosition(p=>{const c=p.coords,fx={t:Date.now(),lat:c.latitude,lon:c.longitude,sog:c.speed!=null?c.speed/0.5144:null,cog:c.heading!=null&&!isNaN(c.heading)?c.heading:null,acc:c.accuracy};gLastFix=fx;
-  const l=gL();if(l){const lt=l.trk[l.trk.length-1];if(!lt||fx.t-lt.t>=5000){l.trk.push({t:fx.t,lat:+fx.lat.toFixed(6),lon:+fx.lon.toFixed(6),sog:fx.sog!=null?+fx.sog.toFixed(2):null,cog:fx.cog!=null?Math.round(fx.cog):null});save();gDraw()}}
+  const l=gL();if(l){const lt=l.trk[l.trk.length-1];if(!lt||fx.t-lt.t>=SET().gpsInt*1000){l.trk.push({t:fx.t,lat:+fx.lat.toFixed(6),lon:+fx.lon.toFixed(6),sog:fx.sog!=null?+fx.sog.toFixed(2):null,cog:fx.cog!=null?Math.round(fx.cog):null});save();gDraw()}}
   $('gGpsI').innerHTML=`GPS: SOG <b>${f(fx.sog,1)}</b> kn · COG <b>${fx.cog!=null?Math.round(fx.cog)+'°':'–'}</b> · ±${Math.round(fx.acc)} m <button class="ghost" id="gCopy" style="min-height:36px;padding:4px 10px">Copia in rotta e velocità</button>`;
   $('gCopy').onclick=()=>{if(fx.cog!=null)$('gHdg').value=Math.round(fx.cog);if(fx.sog!=null)$('gBsp').value=fx.sog.toFixed(1);gCalc()}},
   err=>{if(err.code!==1){$('gGpsI').textContent='GPS: segnale assente, in attesa…';return}gGpsOff();$('gGpsI').textContent=err.code===1?'Permesso GPS negato: abilitalo nelle impostazioni del browser. Nell\'anteprima di Claude il GPS può essere bloccato: usa l\'app installata.':'GPS non disponibile: '+err.message},
@@ -1034,6 +1088,54 @@ function renderTracce(){const R2=S.races||[];if(!R2.length){$('trSel').innerHTML
   const x=`<?xml version="1.0" encoding="UTF-8"?>\n<gpx version="1.1" creator="Emma Race Lab" xmlns="http://www.topografix.com/GPX/1/1">${wp}${body}</gpx>`;
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([x],{type:'application/gpx+xml'}));a.download=r.name.replace(/[^\w-]+/g,'_')+'.gpx';a.click()}}
 function trDraw(){const r=(S.races||[]).find(x=>x.id===S.trOn);if($('trMap'))drawTrack($('trMap'),r)}
+
+/* ---- icone ---- */
+const ICO={bordo:'<path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/><path d="M4 20h16"/>',target:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/>',
+virata:'<path d="M6 19V10a5 5 0 0 1 10 0v2"/><path d="M13 9l3 3 3-3"/>',percorso:'<circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h6a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h6"/>',
+gara:'<circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 5V2M18 6l1.5-1.5"/>',previsione:'<path d="M3 8h10a3 3 0 1 0-3-3"/><path d="M3 12h15a3 3 0 1 1-3 3"/><path d="M3 16h7"/>',
+allenamenti:'<path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7M9 19h4"/>',valutazioni:'<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+tracce:'<path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/>',piano:'<path d="M10 6h10M10 12h10M10 18h10"/><path d="M3 6l2 2 3-3M3 12l2 2 3-3M3 18l2 2 3-3"/>',
+regata:'<path d="M12 3v18M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',flotta:'<path d="M2 17h9l-1.5 3h-6z"/><path d="M6 4v12M6 5l4 10H6"/><path d="M13 17h9l-1.5 3h-6z"/><path d="M17 7v9M17 8l3 7h-3"/>',
+equipaggio:'<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.5"/><path d="M15.5 14a5 5 0 0 1 5.5 6"/>',
+certificato:'<path d="M6 3h9l4 4v14H6z"/><circle cx="12" cy="12" r="3"/><path d="M10.5 14.5L10 19l2-1 2 1-.5-4.5"/>',glossario:'<path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H19v15H6.5A1.5 1.5 0 0 0 5 19.5z"/><path d="M5 19.5A1.5 1.5 0 0 0 6.5 21H19v-3"/><path d="M9 7h6M9 10h4"/>',
+impostazioni:'<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'};
+const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||''}</svg>`;
+document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',ico(a.hash.slice(1))));$('gearB').innerHTML=ico('impostazioni');
+const NAVS={bordo:'Strumento',target:'Target',virata:'Virata',percorso:'Percorso',gara:'Regata'};
+/* ---- indicatore della polare ---- */
+function gaugeSVG(p){const lo=70,hi=110,cx=150,cy=150,r=118,A=v=>Math.PI*(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)),pt=(v,rr)=>[cx+rr*Math.cos(A(v)),cy-rr*Math.sin(A(v))];
+ const arc=(a,b,c)=>{const[x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="26" fill="none"/>`};
+ const T=SET();let h=arc(lo,T.mid,'var(--red)')+arc(T.mid,T.ok,'var(--gold)')+arc(T.ok,hi,'var(--teal)');
+ [lo,T.mid,T.ok,hi].forEach(v=>{const[x,y]=pt(v,r+26);h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${v}</text>`});
+ const[x0,y0]=pt(100,r-16),[x1,y1]=pt(100,r+14);h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
+ if(isFinite(p)){const[nx,ny]=pt(p,r-6);h+=`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/>`}
+ return`<svg class="gauge" viewBox="0 0 300 170" role="img" aria-label="Indicatore percentuale polare">${h}</svg>`}
+function verdict(p,twa,bsp,tg){if(!isFinite(p))return'';const T=SET(),up=twa<90,d=tg-bsp;
+ if(p>103)return`<div class="verd ok"><div>▲ Sopra target<small>${up?'Hai velocità in più: stringi un po\' il vento':'Hai velocità in più: poggia un po\' verso la boa'}</small></div></div>`;
+ if(p>=T.ok)return`<div class="verd ok"><div>✓ In target<small>Tieni angolo e regolazioni</small></div></div>`;
+ return`<div class="verd ${p>=T.mid?'mid':'low'}"><div>▼ ${p>=T.mid?'Quasi':'Sotto target'}: mancano ${f(d,1)} kn<small>${up?'Poggia di 2–3° per prendere velocità, poi risali':'Orza di qualche grado per prendere velocità'}</small></div></div>`}
+/* ---- bussola della regata ---- */
+function compassSVG(e){const c=100,r=80,ok=e.hdg!=null,wk=e.twd!=null;let h=`<circle cx="${c}" cy="${c}" r="${r}" fill="var(--sea2)" stroke="var(--line)" stroke-width="2"/>`;
+ for(let a=0;a<360;a+=30){const R1=a%90?r-8:r-14,x1=c+Math.sin(rad(a))*R1,y1=c-Math.cos(rad(a))*R1,x2=c+Math.sin(rad(a))*r,y2=c-Math.cos(rad(a))*r;h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--mut)" stroke-width="2"/>`}
+ h+=`<text x="${c}" y="${c-r+30}" text-anchor="middle" style="font:700 16px 'Barlow Condensed'">N</text>`;
+ if(ok)h+=`<g transform="rotate(${e.hdg} ${c} ${c})"><path d="M${c} ${c-46}C${c+15} ${c-22} ${c+14} ${c+18} ${c+10} ${c+34}H${c-10}C${c-14} ${c+18} ${c-15} ${c-22} ${c} ${c-46}z" fill="var(--ink)"/></g>`;
+ if(wk){const dx=Math.sin(rad(e.twd)),dy=-Math.cos(rad(e.twd)),x1=c+dx*(r+14),y1=c+dy*(r+14),x2=c+dx*(r-26),y2=c+dy*(r-26);
+  h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--red)" stroke-width="6" stroke-linecap="round"/><path d="M${(x2-dx*10+dy*11).toFixed(1)} ${(y2-dy*10-dx*11).toFixed(1)}L${(x2+dx*6).toFixed(1)} ${(y2+dy*6).toFixed(1)}L${(x2-dx*10-dy*11).toFixed(1)} ${(y2-dy*10+dx*11).toFixed(1)}z" fill="var(--red)"/>`}
+ if(!ok&&!wk)h+=`<text x="${c}" y="${c+5}" text-anchor="middle">inserisci rotta e vento</text>`;
+ return`<svg viewBox="-20 -20 240 240" style="width:100%;display:block" role="img" aria-label="Rotta e vento">${h}</svg>`}
+/* ---- impostazioni ---- */
+function applySet(){const T=SET();document.documentElement.dataset.theme=T.theme==='auto'?'':T.theme;if(T.theme==='auto')delete document.documentElement.dataset.theme;
+ document.body.classList.toggle('bs-l',T.bsize==='l');document.body.classList.toggle('bs-xl',T.bsize==='xl');
+ const mt=document.querySelector('meta[name=theme-color]');if(mt)mt.content='#0a4d68'}
+function setSet(k,v){S.set=Object.assign({},SET(),{[k]:v});save();applySet();renderSet()}
+function renderSet(){const T=SET();document.querySelectorAll('[data-set]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(T[g.dataset.set]))));
+ document.querySelectorAll('[data-tog]').forEach(t=>t.checked=!!T[t.dataset.tog]);
+ document.querySelectorAll('[data-sb]').forEach(i=>{if(document.activeElement!==i)i.value=S.boat[i.dataset.sb]||''});
+ $('sOk').value=T.ok;$('sMid').value=T.mid;$('sThrN').innerHTML=`Verde da ${f(T.ok,1)}%, giallo da ${f(T.mid,1)}% a ${f(T.ok,1)}%, rosso sotto ${f(T.mid,1)}%. Valgono per strumento, regata, grafici e registro.`}
+document.querySelectorAll('[data-set] button').forEach(b=>b.onclick=()=>{const k=b.closest('[data-set]').dataset.set,v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;setSet(k,v);if(k==='cd')gBtns()});
+document.querySelectorAll('[data-tog]').forEach(t=>t.onchange=()=>{setSet(t.dataset.tog,t.checked);if(t.dataset.tog==='wake'&&S.live)wake(t.checked)});
+document.querySelectorAll('[data-sb]').forEach(i=>i.oninput=()=>{S.boat[i.dataset.sb]=i.value;save();renderCfgSel&&0;$('hName').textContent=S.boat.name||'Emma';document.querySelectorAll('[data-b="'+i.dataset.sb+'"]').forEach(x=>x.value=i.value)});
+['sOk','sMid'].forEach(id=>$(id).onchange=()=>{let ok=+$('sOk').value,mid=+$('sMid').value;if(!(ok>0))ok=98;if(!(mid>0))mid=94;if(mid>=ok)mid=ok-1;S.set=Object.assign({},SET(),{ok,mid});save();renderAll();calc();renderSet();toast('Soglie aggiornate')});
 function renderAll(){gRender();renderTracce();vCalc();vRender();renderBoat();renderDraft();renderEval();renderPredList();renderCfgSel();renderPredIn();renderActIn();renderPred();renderFleet();renderCrew();renderCert();renderList();renderWeak();renderPlan();renderCheck();renderBrief();drawTrend();drawPolar()}
 new ResizeObserver(gDraw).observe($('gMap'));new ResizeObserver(()=>trDraw()).observe($('trBody'));const roE=new ResizeObserver(()=>drawEvT());roE.observe($('evT'));const roX=new ResizeObserver(()=>drawX());roX.observe($('xov'));const roP=new ResizeObserver(drawPolar);roP.observe($('pol'));const roT=new ResizeObserver(drawTrend);roT.observe($('trend'));
 {const g=S.gIn||{};$('gHdg').value=g.hdg??'';$('gBsp').value=g.bsp??$('cBsp').value;$('gTws').value=g.tws??$('cTws').value;$('gTwd').value=g.twd??''}
