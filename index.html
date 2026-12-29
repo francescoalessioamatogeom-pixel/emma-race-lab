@@ -86,6 +86,7 @@ nav a{display:flex;align-items:center;gap:8px}
 .gauge{display:block;width:100%;max-width:360px;margin:0 auto}
 .gauge text{font:700 15px "Barlow Condensed",sans-serif;fill:var(--mut)}
 .verd{display:flex;align-items:center;justify-content:center;gap:10px;margin:2px auto 0;padding:10px 14px;border-radius:12px;font:700 clamp(22px,4vw,28px)/1.15 "Barlow Condensed",sans-serif;text-align:center;max-width:420px}
+.glg{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;margin:4px 0 6px;font-size:13px;color:var(--mut)}.glg span{display:flex;align-items:center;gap:5px;padding:2px 6px;border-radius:8px}.glg span.on{color:var(--ink);font-weight:700;background:var(--bg)}.glg i{width:12px;height:12px;border-radius:3px;display:inline-block}.glg small{font-size:11.5px;opacity:.8;margin-left:2px}
 .verd.ok{background:light-dark(#dff3f7,#0d3b49);color:var(--teal)}.verd.mid{background:light-dark(#fbf0d9,#3a2c0c);color:var(--gold)}.verd.low{background:light-dark(#fde4df,#3a1712);color:var(--red)}
 .verd small{display:block;font:500 15px Barlow,sans-serif;color:var(--ink);opacity:.85;margin-top:2px}
 .gcal{display:grid;grid-template-columns:minmax(140px,200px) 1fr;gap:16px;align-items:center;margin-top:12px}
@@ -147,7 +148,7 @@ body.bs-xl.boat input{font-size:40px;min-height:80px}body.bs-xl.boat .stp button
   </div>
   <div>
     <div class="fig" id="polFig"><svg id="pol"></svg></div>
-    <div class="legend" style="margin-top:8px"><span><i style="background:var(--teal)"></i>polare ORC al TWS scelto</span><span><i style="background:var(--line)"></i>altre intensità</span><span>prove registrate (±2 nodi): <i style="background:var(--teal);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>≥ 98% <i style="background:var(--gold);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>94–98% <i style="background:var(--red);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>&lt; 94%</span></div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:var(--teal)"></i>polare ORC al TWS scelto</span><span><i style="background:var(--line)"></i>altre intensità</span><span>prove registrate (±2 nodi): <i style="background:var(--teal);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>≥ 92% <i style="background:var(--gold);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>85–92% <i style="background:var(--red);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>&lt; 85%</span></div>
   </div>
 </div></section>
 
@@ -384,8 +385,8 @@ body.bs-xl.boat input{font-size:40px;min-height:80px}body.bs-xl.boat .stp button
     <div class="setr"><span>Numeri in barca<small>Grandezza di cronometro, campi e tasti + / −.</small></span><div class="sw" data-set="bsize"><button data-v="n">Normali</button><button data-v="l">Grandi</button><button data-v="xl">Enormi</button></div></div>
     <div class="setr"><span>All'apertura<small>Quale modalità mostrare quando apri l'app.</small></span><div class="sw" data-set="start"><button data-v="last">Ultima usata</button><button data-v="barca">In barca</button><button data-v="analisi">Analisi</button></div></div>
   </div>
-  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg>Soglie della polare</h3>
-    <div class="cols"><label>Verde (in target) da % <input id="sOk" type="number" step="0.5" min="80" max="105"></label><label>Giallo (quasi) da %<input id="sMid" type="number" step="0.5" min="70" max="104"></label></div>
+  <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><path d="M4 16a8 8 0 0 1 16 0"/><path d="M12 16l4-5"/></svg>Fasce della polare</h3>
+    <div class="cols"><label>Sufficiente da %<input id="sB0" type="number" step="0.5"></label><label>Buono da %<input id="sB1" type="number" step="0.5"></label><label>Molto buono da %<input id="sB2" type="number" step="0.5"></label><label>Ottimo da %<input id="sB3" type="number" step="0.5"></label></div>
     <p class="note" id="sThrN"></p></div>
   <div class="setc"><h3><svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 13V9M10 2h4M12 5V2"/></svg>Cronometro di regata</h3>
     <div class="setr"><span>Countdown predefinito<small>Il tasto principale della scheda Regata.</small></span><div class="sw" data-set="cd"><button data-v="5">5 min</button><button data-v="4">4 min</button><button data-v="3">3 min</button><button data-v="1">1 min</button></div></div>
@@ -514,7 +515,9 @@ function target(tws,twa,p){if(!(tws>0))return NaN;if(tws<TWS[0])return target(TW
 function row(k,tws,p=C().polar){if(tws<TWS[0]&&(k==='beatV'||k==='runV'))return tws>0?row(k,TWS[0],p)*tws/TWS[0]:NaN;const[i,t]=twsIdx(tws),r=p[k];return r[i]*(1-t)+r[i+1]*t}
 const sector=a=>a<70?'bol':a<=125?'tra':'pop';
 const SEC={bol:'Bolina',tra:'Traverso/lasco',pop:'Poppa'};
-const DSET={theme:'auto',bsize:'n',start:'last',ok:98,mid:94,cd:5,beep:true,vib:true,wake:true,gpsInt:5},SET=()=>Object.assign({},DSET,S.set||{});
+const DSET={theme:'auto',bsize:'n',start:'last',bands:[75,85,92,98],cd:5,beep:true,vib:true,wake:true,gpsInt:5},SET=()=>{const o=Object.assign({},DSET,S.set||{});const b=o.bands;o.ok=b[2];o.mid=b[1];return o};
+const BAND=[{n:'Scarso',c:'#d93a28',k:'low'},{n:'Sufficiente',c:'#f08a24',k:'suf'},{n:'Buono',c:'#e3b21c',k:'mid'},{n:'Molto buono',c:'#3aa76d',k:'mb'},{n:'Ottimo',c:'var(--teal)',k:'ok'}];
+const bandOfP=p=>{const b=SET().bands;let i=0;while(i<4&&p>=b[i])i++;return i};
 const cls=p=>p>=SET().ok?'p-ok':p>=SET().mid?'p-mid':'p-low';
 function sesStats(s){const by={bol:[],tra:[],pop:[]},all=[];
  (s.runs||[]).forEach(r=>{const tw=r[2]||s.tws,tg=target(tw,r[0],CERT().polar);if(!tg)return;const p=r[1]/tg*100;by[sector(Math.abs(r[0]))].push(p);all.push(p)});
@@ -927,9 +930,10 @@ const GL=[
 ['Bolina / Traverso / Poppa','Settori di andatura','Nell\'app: bolina sotto 70° di TWA, traverso e lasco da 70° a 125°, poppa oltre 125°.'],
 ['Leggero / Medio / Forte','Fasce di vento','Sotto 9 nodi, da 9 a 14 nodi, oltre 14 nodi.'],
 ['4–24 nodi','Campo del certificato','La polare di Emma va da 4 a 24 nodi di vento reale. Fuori da questo campo i target sono stimati.'],
-['Colore blu','≥ 98% della polare','A target. Nei voti: 7 o più.'],
-['Colore oro','94–98% della polare','Vicino al target. Nei voti: da 5,5 a 7.'],
-['Colore rosso','< 94% della polare','Sotto target. Nei voti: meno di 5,5. Nei tempi: tempo perso.'],
+['Fasce della polare','Indicatore','Scarso sotto 75%, Sufficiente 75–85%, Buono 85–92%, Molto buono 92–98%, Ottimo da 98% (target ORC). Si cambiano in Impostazioni.'],
+['Colore blu','Molto buono o ottimo','Da 92% della polare in su. Nei voti: 7 o più.'],
+['Colore oro','Buono','Da 85% a 92% della polare. Nei voti: da 5,5 a 7.'],
+['Colore rosso','Sufficiente o scarso','Sotto 85% della polare. Nei voti: meno di 5,5. Nei tempi: tempo perso.'],
 ['Voto /10','Valutazione uscita','Velocità 50% (60% della polare = 0, 100% = 10), manovre 30%, partenze 20%.'],
 ['Ottima / Buona / Sufficiente / Da migliorare','Giudizio','Voto da 8,5 in su / da 7 / da 5,5 / sotto 5,5.'],
 ['▲ ▼','Variazione','Miglioramento o peggioramento rispetto all\'uscita precedente.'],
@@ -1108,17 +1112,19 @@ const ico=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]||
 document.querySelectorAll('nav a').forEach(a=>a.insertAdjacentHTML('afterbegin',ico(a.hash.slice(1))));$('gearB').innerHTML=ico('impostazioni');
 const NAVS={bordo:'Strumento',target:'Target',virata:'Virata',percorso:'Percorso',gara:'Regata'};
 /* ---- indicatore della polare ---- */
-function gaugeSVG(p){const lo=70,hi=110,cx=150,cy=150,r=118,A=v=>Math.PI*(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)),pt=(v,rr)=>[cx+rr*Math.cos(A(v)),cy-rr*Math.sin(A(v))];
- const arc=(a,b,c)=>{const[x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="26" fill="none"/>`};
- const T=SET();let h=arc(lo,T.mid,'var(--red)')+arc(T.mid,T.ok,'var(--gold)')+arc(T.ok,hi,'var(--teal)');
- [lo,T.mid,T.ok,hi].forEach(v=>{const[x,y]=pt(v,r+26);h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${v}</text>`});
- const[x0,y0]=pt(100,r-16),[x1,y1]=pt(100,r+14);h+=`<line x1="${x0}" y1="${y0}" x2="${x1}" y2="${y1}" stroke="var(--ink)" stroke-width="3"/>`;
- if(isFinite(p)){const[nx,ny]=pt(p,r-6);h+=`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/>`}
- return`<svg class="gauge" viewBox="-22 0 344 170" role="img" aria-label="Indicatore percentuale polare">${h}</svg>`}
-function verdict(p,twa,bsp,tg){if(!isFinite(p))return'';const T=SET(),up=twa<90,d=tg-bsp;
- if(p>103)return`<div class="verd ok"><div>▲ Sopra target<small>${up?'Hai velocità in più: stringi un po\' il vento':'Hai velocità in più: poggia un po\' verso la boa'}</small></div></div>`;
- if(p>=T.ok)return`<div class="verd ok"><div>✓ In target<small>Tieni angolo e regolazioni</small></div></div>`;
- return`<div class="verd ${p>=T.mid?'mid':'low'}"><div>▼ ${p>=T.mid?'Quasi':'Sotto target'}: mancano ${f(d,1)} kn<small>${up?'Poggia di 2–3° per prendere velocità, poi risali':'Orza di qualche grado per prendere velocità'}</small></div></div>`}
+function gaugeSVG(p){const lo=60,hi=110,cx=150,cy=150,r=118,A=v=>Math.PI*(1-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)),pt=(v,rr)=>[cx+rr*Math.cos(A(v)),cy-rr*Math.sin(A(v))];
+ const arc=(a,b,c,on)=>{const[x1,y1]=pt(a,r),[x2,y2]=pt(b,r);return`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)}A${r} ${r} 0 0 1 ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="${c}" stroke-width="${on?34:24}" fill="none" opacity="${on||!isFinite(p)?1:.55}"/>`};
+ const b=SET().bands,ed=[lo,...b,hi],cur=isFinite(p)?bandOfP(p):-1;let h='';
+ BAND.forEach((x,i)=>h+=arc(ed[i],ed[i+1],x.c,i===cur));
+ ed.forEach(v=>{const[x,y]=pt(v,r+28);h+=`<text x="${x.toFixed(1)}" y="${(y+5).toFixed(1)}" text-anchor="middle">${v}</text>`});
+ if(isFinite(p)){const[nx,ny]=pt(p,r-8);h+=`<line x1="${cx}" y1="${cy}" x2="${nx.toFixed(1)}" y2="${ny.toFixed(1)}" stroke="var(--ink)" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${cy}" r="11" fill="var(--ink)"/>`}
+ const leg=`<div class="glg">${BAND.map((x,i)=>`<span class="${i===cur?'on':''}"><i style="background:${x.c}"></i>${x.n}<small>${i?(i<4?ed[i]+'–'+ed[i+1]:'≥'+ed[i]):'<'+ed[1]}%</small></span>`).join('')}</div>`;
+ return`<svg class="gauge" viewBox="-24 0 348 170" role="img" aria-label="Indicatore percentuale polare">${h}</svg>${leg}`}
+function verdict(p,twa,bsp,tg){if(!isFinite(p))return'';const up=twa<90,d=tg-bsp,i=bandOfP(p),B=BAND[i];
+ const tip=p>103?(up?'Velocità in più del target: stringi un po\' il vento':'Velocità in più del target: poggia un po\' verso la boa')
+  :i===4?'In target: tieni angolo e regolazioni'
+  :`Mancano ${f(d,1)} kn al target. `+(up?'Poggia di 2–3° per prendere velocità, poi risali':'Orza di qualche grado per prendere velocità');
+ return`<div class="verd" style="background:color-mix(in srgb,${B.c} 16%,transparent);color:${B.c};border:2px solid ${B.c}"><div>${i>=3?'✓':i>=2?'●':'▼'} ${p>103?'Sopra target':B.n}<small>${tip}</small></div></div>`}
 /* ---- bussola della regata ---- */
 function compassSVG(e){const c=100,r=80,ok=e.hdg!=null,wk=e.twd!=null;let h=`<circle cx="${c}" cy="${c}" r="${r}" fill="var(--sea2)" stroke="var(--line)" stroke-width="2"/>`;
  for(let a=0;a<360;a+=30){const R1=a%90?r-8:r-14,x1=c+Math.sin(rad(a))*R1,y1=c-Math.cos(rad(a))*R1,x2=c+Math.sin(rad(a))*r,y2=c-Math.cos(rad(a))*r;h+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--mut)" stroke-width="2"/>`}
@@ -1136,11 +1142,11 @@ function setSet(k,v){S.set=Object.assign({},SET(),{[k]:v});save();applySet();ren
 function renderSet(){const T=SET();document.querySelectorAll('[data-set]').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v)===String(T[g.dataset.set]))));
  document.querySelectorAll('[data-tog]').forEach(t=>t.checked=!!T[t.dataset.tog]);
  document.querySelectorAll('[data-sb]').forEach(i=>{if(document.activeElement!==i)i.value=S.boat[i.dataset.sb]||''});
- $('sOk').value=T.ok;$('sMid').value=T.mid;$('sThrN').innerHTML=`Verde da ${f(T.ok,1)}%, giallo da ${f(T.mid,1)}% a ${f(T.ok,1)}%, rosso sotto ${f(T.mid,1)}%. Valgono per strumento, regata, grafici e registro.`}
+ T.bands.forEach((v,i)=>$('sB'+i).value=v);$('sThrN').innerHTML=`Scarso sotto ${T.bands[0]}%, Sufficiente fino a ${T.bands[1]}%, Buono fino a ${T.bands[2]}%, Molto buono fino a ${T.bands[3]}%, Ottimo da ${T.bands[3]}%. Nelle tabelle e nei grafici: blu da ${T.bands[2]}% (molto buono), oro da ${T.bands[1]}% (buono), rosso sotto.`}
 document.querySelectorAll('[data-set] button').forEach(b=>b.onclick=()=>{const k=b.closest('[data-set]').dataset.set,v=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;setSet(k,v);if(k==='cd')gBtns()});
 document.querySelectorAll('[data-tog]').forEach(t=>t.onchange=()=>{setSet(t.dataset.tog,t.checked);if(t.dataset.tog==='wake'&&S.live)wake(t.checked)});
 document.querySelectorAll('[data-sb]').forEach(i=>i.oninput=()=>{S.boat[i.dataset.sb]=i.value;save();renderCfgSel&&0;$('hName').textContent=S.boat.name||'Emma';document.querySelectorAll('[data-b="'+i.dataset.sb+'"]').forEach(x=>x.value=i.value)});
-['sOk','sMid'].forEach(id=>$(id).onchange=()=>{let ok=+$('sOk').value,mid=+$('sMid').value;if(!(ok>0))ok=98;if(!(mid>0))mid=94;if(mid>=ok)mid=ok-1;S.set=Object.assign({},SET(),{ok,mid});save();renderAll();calc();renderSet();toast('Soglie aggiornate')});
+[0,1,2,3].forEach(k=>$('sB'+k).onchange=()=>{let b=[0,1,2,3].map(i=>+$('sB'+i).value||DSET.bands[i]);for(let i=1;i<4;i++)if(b[i]<=b[i-1])b[i]=b[i-1]+1;b=b.map(v=>Math.min(105,Math.max(50,v)));S.set=Object.assign({},S.set||{},{bands:b});save();renderAll();calc();renderSet();toast('Fasce aggiornate')});
 function renderAll(){gRender();renderTracce();vCalc();vRender();renderBoat();renderDraft();renderEval();renderPredList();renderCfgSel();renderPredIn();renderActIn();renderPred();renderFleet();renderCrew();renderCert();renderList();renderWeak();renderPlan();renderCheck();renderBrief();drawTrend();drawPolar()}
 new ResizeObserver(gDraw).observe($('gMap'));new ResizeObserver(()=>trDraw()).observe($('trBody'));const roE=new ResizeObserver(()=>drawEvT());roE.observe($('evT'));const roX=new ResizeObserver(()=>drawX());roX.observe($('xov'));const roP=new ResizeObserver(drawPolar);roP.observe($('pol'));const roT=new ResizeObserver(drawTrend);roT.observe($('trend'));
 {const g=S.gIn||{};$('gHdg').value=g.hdg??'';$('gBsp').value=g.bsp??$('cBsp').value;$('gTws').value=g.tws??$('cTws').value;$('gTwd').value=g.twd??''}

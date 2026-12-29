@@ -1,5 +1,5 @@
 // Emma Race Lab: funziona anche senza rete in mare.
-const CACHE = 'emma-race-lab-v5';
+const CACHE = 'emma-race-lab-v6';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png', './icons/logo-emma.png', './icons/logo-emma-ap.png'];
 
 self.addEventListener('install', e => {
