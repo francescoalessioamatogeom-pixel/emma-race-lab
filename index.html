@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Emma Race Lab</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0a4d68">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Emma Race">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tecnico, sportivo, da pozzetto: numeri grandi, poche parole.
+   IDEA: il quaderno di bordo del tattico, legato al certificato ORC.
+   PICTURE: il diagramma polare ORC vivo, con i punti degli allenamenti sopra.
+   COLOUR and TYPE: bianco vela, blu mare profondo, rosso boa; Barlow Condensed + Barlow.
+   LAYOUT: banda blu con nome barca e schede; strumento a sinistra, polare a destra. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#06171e);--ink:light-dark(#0b2230,#e6f2f5);--mut:light-dark(#4f6672,#93aab4);
+--sea:light-dark(#0a4d68,#0b3a4d);--sea2:light-dark(#e3f1f4,#0c2a35);--line:light-dark(#cfe0e6,#1c3c48);
+--red:light-dark(#e8432f,#ff6a55);--gold:light-dark(#c98a12,#f2b544);--teal:light-dark(#0a4d68,#5cc8e6);--card:light-dark(#f5fafb,#0a222c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(28px,4vw,40px);margin-bottom:6px}h3{font-size:22px;margin:18px 0 8px}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--sea);color:#fff;padding:22px max(5vw,16px) 0}
+header .top{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(34px,5vw,52px)}header .sub{opacity:.85}
+nav{display:flex;gap:4px;overflow-x:auto;max-width:1240px;margin:18px auto 0}
+nav a{flex:none;color:#fff;text-decoration:none;padding:12px 16px;border-radius:10px 10px 0 0;font-weight:600;opacity:.8}
+nav a.on{background:var(--bg);color:var(--ink);opacity:1}nav a:focus-visible{outline:2px solid #fff}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+label{display:block;font-size:14px;color:var(--mut);font-weight:500}
+input,select,textarea{display:block;width:100%;font:16px Barlow,sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;margin-top:4px}
+textarea{min-height:110px;font-family:ui-monospace,monospace;font-size:14px}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+button{font:600 16px Barlow,sans-serif;min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--sea);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}button.red{background:var(--red)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:14px}
+.res{background:var(--sea2);border-radius:16px;padding:20px;margin-top:18px}
+.big{font-size:clamp(64px,10vw,112px);color:var(--teal)}.big small{font-size:.4em;color:var(--mut)}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:10px}
+.kv div{font-size:14px;color:var(--mut)}.kv b{display:block;font:700 26px "Barlow Condensed",sans-serif;color:var(--ink);white-space:nowrap}
+.fig{position:relative;min-height:440px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig.s{min-height:300px}#polFig{min-height:620px}
+svg text{font:13px Barlow,sans-serif;fill:var(--mut)}
+.note{font-size:14px;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{font-size:14px;color:var(--mut);font-weight:600}
+td input{min-height:36px;padding:4px 6px;text-align:right;width:68px;margin:0;font-size:15px}
+.scroll{overflow-x:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.card h4{margin:0 0 4px;font:700 20px "Barlow Condensed",sans-serif}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:13px;font-weight:600;background:var(--sea2);color:var(--ink);white-space:nowrap}
+.p-ok{color:var(--teal)}.p-mid{color:var(--gold)}.p-low{color:var(--red)}
+.bar{height:12px;background:var(--sea2);border-radius:6px;overflow:hidden;margin:4px 0 10px}.bar i{display:block;height:100%}
+.chk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;min-height:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--red)}
+.done{opacity:.55;text-decoration:line-through}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:14px;color:var(--mut)}.legend i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.hsel{color:#fff;margin-left:auto;font-weight:600;opacity:.95}.hsel select{display:inline-block;width:auto;margin:0 0 0 8px;background:#fff;color:#0b2230;border:0}
+.mode{display:flex;background:rgba(255,255,255,.14);border-radius:12px;padding:4px;gap:4px;margin-left:auto}.mode button{background:transparent;color:#fff;min-height:40px;padding:8px 14px;opacity:.8}.mode button[aria-pressed=true]{background:#fff;color:#0b2230;opacity:1}
+.hsel{margin-left:0}body.boat nav a.ma,body:not(.boat) nav a.mb{display:none}
+.stp{display:none;gap:8px;margin-top:6px}.stp button{flex:1;font-size:26px;min-height:52px;padding:0;background:var(--sea2);color:var(--ink)}
+body.boat .stp{display:flex}body.boat input{font-size:26px;min-height:58px;font-weight:600}body.boat #s-bordo .note{display:none}
+.tcard{background:var(--sea2);border-radius:16px;padding:16px}.tcard h4{margin:0;font:700 22px "Barlow Condensed",sans-serif}.tcard .kv b{font-size:clamp(30px,5vw,44px)}
+.warn{margin:10px 0 0;padding:10px 12px;border-radius:10px;background:light-dark(#fff1ee,#3a1712);color:var(--ink);font-size:15px;border-left:4px solid var(--red)}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;opacity:0;transition:opacity .3s;pointer-events:none}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+.evg{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:18px}.evc{grid-template-columns:minmax(0,3fr) minmax(0,1fr);margin-top:8px}
+.gt td{white-space:normal;text-align:left;vertical-align:top}.gt td:first-child{white-space:nowrap}.gt th{text-align:left}
+@media(max-width:860px){.grid,.evg{grid-template-columns:minmax(0,1fr)}}@media(max-width:600px){.evc{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.fig{min-height:340px}#polFig{min-height:480px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><h1 id="hName">Emma</h1><span class="sub" id="hSub">Race Lab · allenamenti sul certificato ORC</span><div class="mode"><button type="button" data-mode="barca">In barca</button><button type="button" data-mode="analisi">Analisi post regata</button></div><select id="hCfg" hidden></select></div>
+  <nav id="nav">
+    <a href="#bordo" class="mb">Strumento</a><a href="#target" class="mb">Target</a><a href="#virata" class="mb">Virata</a><a href="#percorso" class="mb">Percorso</a><a href="#previsione" class="ma">Previsione</a><a href="#allenamenti" class="ma">Allenamenti</a><a href="#valutazioni" class="ma">Valutazioni</a><a href="#piano" class="ma">Piano regata</a><a href="#regata" class="ma">Tempi compensati</a><a href="#flotta" class="ma">Flotta</a><a href="#equipaggio" class="ma">Equipaggio</a><a href="#certificato" class="ma">Certificato ORC</a><a href="#glossario" class="ma">Glossario</a><a href="#dati" class="ma">Dati</a>
+  </nav>
+</header>
+
+<section id="s-bordo" class="band"><div class="wrap grid">
+  <div>
+    <h2>Siamo in polare?</h2>
+    <p class="note">Inserisci vento reale, angolo e velocità letti agli strumenti: il target arriva dal VPP del certificato.</p>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">
+      <div><label>TWS (nodi)<input id="cTws" type="number" step="0.1" value="8"></label><div class="stp"><button data-inc="cTws" data-s="-1" aria-label="TWS meno">−</button><button data-inc="cTws" data-s="1" aria-label="TWS più">+</button></div></div>
+      <div>
+      <label>TWA (°)<input id="cTwa" type="number" step="1" value="42"></label><div class="stp"><button data-inc="cTwa" data-s="-2" aria-label="TWA meno">−</button><button data-inc="cTwa" data-s="2" aria-label="TWA più">+</button></div></div>
+      <div>
+      <label>BSP (nodi)<input id="cBsp" type="number" step="0.01" value="5.2"></label><div class="stp"><button data-inc="cBsp" data-s="-0.1" aria-label="BSP meno">−</button><button data-inc="cBsp" data-s="0.1" aria-label="BSP più">+</button></div></div>
+    </div>
+    <div class="res">
+      <div class="note">Percentuale sulla polare ORC</div>
+      <div class="big" id="cPct">–</div>
+      <div class="kv" id="cKv"></div><div id="cWarn"></div>
+    </div>
+    <div class="row"><button id="cLog">Annota questa prova</button><span class="note" id="drN" style="display:inline"></span><button class="ghost" id="drClr">Svuota prove annotate</button></div>
+  </div>
+  <div>
+    <div class="fig" id="polFig"><svg id="pol"></svg></div>
+    <div class="legend" style="margin-top:8px"><span><i style="background:var(--teal)"></i>polare ORC al TWS scelto</span><span><i style="background:var(--line)"></i>altre intensità</span><span>prove registrate (±2 nodi): <i style="background:var(--teal);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>≥ 98% <i style="background:var(--gold);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>94–98% <i style="background:var(--red);height:10px;width:10px;border-radius:5px;margin:0 4px 0 6px"></i>&lt; 94%</span></div>
+  </div>
+</div></section>
+
+<section id="s-target" class="band"><div class="wrap">
+  <h2 id="tgH">Target</h2>
+  <div style="max-width:360px"><label>TWS (nodi)<input id="tTws" type="number" step="0.5" value="10"></label><div class="stp" style="display:flex"><button data-inc="tTws" data-s="-1" aria-label="TWS meno">−</button><button data-inc="tTws" data-s="1" aria-label="TWS più">+</button></div></div>
+  <div id="tgW"></div><div class="grid" id="tgCards" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px"></div>
+  <h3>Tutte le intensità</h3>
+  <div class="scroll"><table id="tgtB" style="font-size:20px"></table></div>
+</div></section>
+
+<section id="s-virata" class="band"><div class="wrap grid">
+  <div>
+    <h2>Perdita in virata</h2>
+    <label>Manovra<select id="vK"><option value="v">Virata</option><option value="s">Strambata</option></select></label>
+    <div class="cols" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));margin-top:12px">
+      <div><label>VMG prima (kn)<input id="vPre" type="number" step="0.1" value="4.5"></label><div class="stp"><button data-inc="vPre" data-s="-0.1" aria-label="meno">−</button><button data-inc="vPre" data-s="0.1" aria-label="più">+</button></div></div>
+      <div><label>VMG media in manovra (kn)<input id="vMid" type="number" step="0.1" value="3.4"></label><div class="stp"><button data-inc="vMid" data-s="-0.1" aria-label="meno">−</button><button data-inc="vMid" data-s="0.1" aria-label="più">+</button></div></div>
+      <div><label>Durata (s)<input id="vSec" type="number" step="1" value="30"></label><div class="stp"><button data-inc="vSec" data-s="-1" aria-label="meno">−</button><button data-inc="vSec" data-s="1" aria-label="più">+</button></div></div>
+    </div>
+    <button id="vClock" style="width:100%;margin-top:14px;min-height:64px;font-size:22px">Avvia cronometro</button>
+    <p class="note">Avvia quando il timone gira, ferma quando sei di nuovo a velocità e angolo target: la durata si inserisce da sola.</p>
+  </div>
+  <div>
+    <div class="res" style="margin-top:0"><div class="note" id="vLbl">Metri persi</div><div class="big" id="vM">–</div><div class="kv" id="vKv"></div></div>
+    <div class="row"><button id="vAdd">Annota manovra</button><button class="ghost" id="vClr">Svuota</button></div>
+    <div id="vList" style="margin-top:10px"></div>
+  </div>
+</div></section>
+
+<section id="s-percorso" class="band"><div class="wrap">
+  <h2>Percorso di oggi</h2>
+  <p id="prH" style="margin:0 0 10px"></p>
+  <div id="prL"></div>
+  <div class="row"><a href="#previsione" class="pill" style="padding:10px 16px">Cambia percorso o vento in Analisi</a></div>
+</div></section>
+
+<section id="s-previsione" class="band"><div class="wrap">
+  <h2>Previsione di regata</h2>
+  <p class="note">Imposta percorso e vento previsto: dal certificato escono i target di ogni lato, con virate e strambate. Dopo la prova inserisci i tempi reali per vedere dove hai perso.</p>
+  <div class="grid">
+    <div>
+      <div class="cols">
+        <label>Percorso<select id="pMode"><option value="wl">Bastone</option><option value="cu">Personalizzato</option></select></label>
+        <label>TWS previsto (nodi)<input id="pTws" type="number" step="0.5"></label>
+        <select id="pSail" class="cfgOpts" hidden></select>
+        <label>Compensato con<select id="pRk"><option value="totIn">ToT Bolina/Poppa</option><option value="totOff">ToT Compenso generico</option><option value="tod">ToD Bolina/Poppa</option><option value="gph">ToD Compenso generico (APH)</option></select></label>
+      </div>
+      <div class="cols" id="pWl" style="margin-top:12px"><label>Lunghezza lato (mn)<input id="pLeg" type="number" step="0.1"></label><label>Giri (bolina + poppa)<input id="pLaps" type="number" min="1" max="6"></label></div>
+      <label id="pCu" style="margin-top:12px">Lati: una riga per lato, <b>miglia andatura</b> (bolina, poppa oppure un angolo TWA)<textarea id="pCustom"></textarea></label>
+      <div class="cols" style="margin-top:12px">
+        <label>Virate per miglio di bolina<input id="pTpm" type="number" step="0.5"></label><label>Strambate per miglio di poppa<input id="pGpm" type="number" step="0.5"></label>
+        <label>Perdita in virata (m)<input id="lTg" type="number" step="0.5"></label><input id="lTf" type="hidden">
+        <label>Perdita in strambata (m)<input id="lGg" type="number" step="0.5"></label><input id="lGf" type="hidden">
+      </div>
+      <p class="note" id="pLossN"></p>
+    </div>
+    <div class="res" id="pRes" style="margin-top:0"></div>
+  </div>
+  <h3>Target lato per lato</h3>
+  <div class="scroll"><table id="pTab"></table></div>
+<div hidden>  <h3 id="xT">Genoa o fiocco?</h3>
+  <div class="grid">
+    <div id="xBox"></div>
+    <div><div class="fig s"><svg id="xov"></svg></div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>conviene <span class="lbG">Genoa</span></span><span><i style="background:var(--red)"></i>conviene <span class="lbF">Fiocco</span></span></div>
+      <p class="note">Vantaggio sul percorso al variare del vento, in secondi. Il rating è lo stesso, quindi il vantaggio in tempo reale è anche quello in compensato.</p></div>
+  </div>
+</div>
+  <h3>Dopo la prova: confronto con i dati reali</h3>
+  <p class="note">Inserisci il tempo di ogni lato (mm:ss), le virate o strambate fatte e, se l'hai misurata, la perdita media. I target sono ricalcolati sul vento reale.</p>
+  <div class="cols"><label>TWS reale medio (nodi)<input id="aTws" type="number" step="0.5" placeholder="come previsto"></label></div>
+  <div class="scroll"><table id="aIn"></table></div>
+  <div id="aRes"></div>
+  <div class="row"><button id="aSave">Salva confronto</button><button class="ghost" id="aSes">Crea allenamento da questa prova</button><button class="ghost" id="aClr">Svuota tempi</button></div>
+  <h3>Confronti salvati</h3><div id="aList"></div>
+</div></section>
+
+<section id="s-valutazioni" class="band"><div class="wrap">
+  <h2>Valutazione di ogni uscita</h2>
+  <p class="note">Voto da 1 a 10, calcolato dai dati: velocità rispetto alla polare del certificato (50%: 60% della polare vale 0, 100% vale 10), manovre (30%) e partenze (20%). Se un dato manca, il voto si basa sugli altri. Accanto puoi scrivere il tuo giudizio da skipper.</p>
+  <div class="grid">
+    <div class="res" id="evSum" style="margin-top:0"></div>
+    <div><div class="fig s"><svg id="evT"></svg></div><p class="note">Voto di ogni uscita nel tempo. Cerchi vuoti: affidabilità bassa.</p></div>
+  </div>
+  <div id="evList"></div>
+</div></section>
+
+<section id="s-allenamenti" class="band"><div class="wrap">
+  <div class="grid">
+    <div>
+      <h2 id="fTitle">Nuovo allenamento</h2>
+      <form id="fSes">
+        <div class="cols">
+          <label>Data<input name="date" type="date" required></label>
+          <label>Tipo<select name="type"><option>Velocità bolina</option><option>Velocità poppa</option><option>Andature portanti/traverso</option><option>Manovre</option><option>Partenze</option><option>Regata simulata</option><option>Regata</option><option>Test vela</option><option>Test prestazioni</option><option>Charter</option><option>Misto</option></select></label>
+          <select name="sail" class="cfgOpts" hidden></select>
+          <label>Durata (ore)<input name="dur" type="number" step="0.5" value="3"></label>
+          <label>TWS medio (nodi)<input name="tws" type="number" step="0.5" value="10"></label>
+          <label>Fonte del vento<select name="wsrc"><option>Strumenti di bordo</option><option>Riferito</option><option>Ricostruito da vento apparente</option><option>Open-Meteo</option><option>Windfinder</option><option>Windy</option><option>Stima</option></select></label>
+          <label>Affidabilità dati<select name="rel"><option value="alta">Alta</option><option value="media">Media</option><option value="bassa">Bassa</option></select></label>
+          <label>Mare<select name="sea"><option>Piatto</option><option>Poco mosso</option><option>Mosso</option><option>Onda formata</option></select></label>
+          <label>Equipaggio (n.)<input name="crew" type="number" value="7"></label>
+        </div>
+        <label style="margin-top:12px">Prove di velocità: una per riga, <b>TWA BSP</b> oppure <b>TWA BSP TWS</b>
+          <textarea name="runs" id="runs" placeholder="42 6.3&#10;90 7.6&#10;150 6.4 12"></textarea></label>
+        <div class="cols" style="margin-top:12px">
+          <label>Virate (n.)<input name="tacks" type="number" value="0"></label>
+          <label>Perdita media virata (m)<input name="tackLoss" type="number" step="0.5"></label>
+          <label>Strambate (n.)<input name="gybes" type="number" value="0"></label>
+          <label>Perdita media strambata (m)<input name="gybeLoss" type="number" step="0.5"></label>
+          <label>Partenze: voto 1–5<input name="start" type="number" min="1" max="5"></label>
+        </div>
+        <label style="margin-top:12px">Note di bordo (regolazioni, vele usate, cosa migliorare)<textarea name="notes" style="font-family:Barlow,sans-serif;font-size:16px;min-height:80px"></textarea></label>
+        <div class="row"><button type="submit">Salva allenamento</button><button type="button" class="ghost" id="fCancel">Annulla modifica</button></div>
+      </form>
+    </div>
+    <div>
+      <h2>Andamento</h2>
+      <p class="note">Media della percentuale polare per andatura, allenamento dopo allenamento.</p>
+      <div class="fig s"><svg id="trend"></svg></div>
+      <div class="legend"><span><i style="background:var(--teal)"></i>bolina</span><span><i style="background:var(--red)"></i>traverso/lasco</span><span><i style="background:var(--gold)"></i>poppa</span></div>
+      <h3>Punti deboli (ultimi 5 allenamenti)</h3><div id="weak"></div>
+    </div>
+  </div>
+  <h3>Registro</h3><div id="list"></div>
+</div></section>
+
+<section id="s-piano" class="band"><div class="wrap">
+  <h2>Programma verso la regata</h2>
+  <p class="note">Il piano mette in testa le andature e le manovre dove i dati dicono che perdi di più rispetto al certificato.</p>
+  <div class="cols">
+    <label>Regata<input id="rName" placeholder="es. Campionato invernale"></label>
+    <label>Data regata<input id="rDate" type="date"></label>
+    <label>Uscite a settimana<select id="rFreq"><option>1</option><option selected>2</option><option>3</option></select></label>
+    <label>Formato<select id="rFmt"><option>Bastone (Windward/Leeward)</option><option>Costiera</option><option>Altura</option></select></label>
+  </div>
+  <div class="res" id="count"></div>
+  <div id="plan"></div>
+  <h3>Checklist pre-regata</h3><div id="check"></div>
+</div></section>
+
+<section id="s-regata" class="band"><div class="wrap grid">
+  <div>
+    <h2>Tempo compensato</h2>
+    <p class="note">Calcola il tuo compensato e quanto margine hai su un avversario, con i coefficienti del certificato.</p>
+    <div class="cols">
+      <label>Metodo<select id="tMet"></select></label>
+      <label>Distanza (mn)<input id="tDist" type="number" step="0.1" value="8"></label>
+      <label>Tempo reale Emma (h:mm:ss)<input id="tEl" value="1:12:30"></label>
+    </div>
+    <h3>Avversario</h3>
+    <label>Scegli dalla flotta<select id="aPick"><option value="">Inserimento manuale</option></select></label>
+    <div class="cols">
+      <label>Nome<input id="aName" value="Avversario"></label>
+      <label>Coefficiente (ToT) o GPH/ToD (s/mn)<input id="aCoef" type="number" step="0.0001" value="0.7800"></label>
+      <label>Tempo reale (h:mm:ss)<input id="aEl" value="1:11:40"></label>
+    </div>
+  </div>
+  <div class="res" id="tRes"></div>
+</div></section>
+
+<section id="s-certificato" class="band"><div class="wrap">
+  <h2>Certificato ORC</h2>
+  <div class="res" id="certNote" style="margin-top:8px"><b>ORC Club Certificate 2026 · Non Spin/HSF</b> · ORC Ref 03190004UU0 · Cert. n. 26/1 · rilasciato il 07/07/2026, valido fino al 31/12/2026 · VPP 2026 1.00<br>
+  Dufour 37 (Felci, Dufour Yachts), LOA 10,77 m, baglio 3,80 m, pescaggio 1,90 m, dislocamento 6.749 kg. Randa 37,32 m², <b>una sola vela di prua</b> 26,05 m² (LP 3,73 m), <b>nessuno spinnaker</b>. Peso equipaggio massimo 300 kg (dichiarato), minimo 170 kg. Elica fissa 2 pale.
+  <p class="note">Vela di prua: <b>J1 MFS</b> 26,05 m² (LP 3,73 m su J 3,54 m). In regata a bordo solo questa vela di prua e nessuno spinnaker.</p></div>
+  <div class="cols">
+    <label>Nome barca<input data-b="name"></label><label>Numero velico<input data-b="sail"></label><label>Modello<input data-b="model"></label>
+    </div>
+  <h3 id="cfgH">Configurazione</h3>
+  <p class="note">Emma ha una sola vela di prua, il J1 MFS: rating e polare del certificato sono i suoi.</p>
+  <div class="cols">
+    <label>Vela del certificato<input data-c="label"></label>
+    <label>APH ToD, compenso generico (s/mn)<input data-c="gph" type="number" step="0.1"></label><label>CDL<input data-c="cdl" type="number" step="0.001"></label>
+    <label>ToT Bolina/Poppa<input data-c="totIn" type="number" step="0.0001"></label><label>APH ToT, compenso generico<input data-c="totOff" type="number" step="0.0001"></label>
+    <label>ToD Bolina/Poppa (s/mn)<input data-c="tod" type="number" step="0.1"></label>
+  </div>
+  <h3>Velocità previste (nodi) e angoli</h3>
+  <div class="scroll"><table id="ptab"></table></div>
+  <h3>Incolla dal certificato</h3>
+  <p class="note">Copia la tabella "Velocità stimata" dal PDF e incollala: ogni riga deve terminare con 9 valori (4–24 nodi). Righe riconosciute: Miglior angolo, VMG bolina, 52°…150°, VMG poppa, Strambata (anche in inglese).</p>
+  <textarea id="paste" placeholder="Miglior angolo 48,0° 45,7° 43,8° 42,6° 41,8° 41,0° 40,8° 41,1° 42,5°&#10;VMG bolina 1,97 2,90 3,62 4,16 4,59 4,85 4,97 5,00 4,88&#10;52° 3,14 4,54 ..."></textarea>
+  <div class="row"><button id="pBtn">Importa tabella</button><span class="note" id="pMsg"></span></div>
+</div></section>
+
+<section id="s-glossario" class="band"><div class="wrap">
+  <h2>Glossario: sigle e legende</h2>
+  <p class="note">Tutte le sigle, le unità e i colori usati nell'app e nel registro delle uscite.</p>
+  <label style="max-width:420px">Cerca una sigla o una parola<input id="gq" type="search" placeholder="es. VMG, ToT, affidabilità"></label>
+  <div class="scroll" style="margin:14px 0 4px;display:flex;gap:8px" id="gNav"></div>
+  <div id="gList"></div>
+</div></section>
+
+<section id="s-dati" class="band"><div class="wrap">
+  <h2>Backup dei dati</h2>
+  <p class="note">I dati restano in questo browser. Copia il backup per conservarlo o spostarlo su un altro dispositivo, poi incollalo qui per ripristinarlo.</p>
+  <div class="row"><button id="dCopy">Copia backup</button><button class="ghost" id="dLoad">Ripristina da testo</button><button class="red" id="dReset">Ripristina dati d'esempio</button></div>
+  <textarea id="dTxt" style="margin-top:12px;min-height:200px"></textarea>
+</div></section>
+<section id="s-flotta" class="band"><div class="wrap">
+  <h2>Emma contro la flotta</h2>
+  <p class="note">Quanto tempo Emma riceve (+) o dà (−) a ogni barca del raggruppamento, secondo i certificati ORC Club (APH, Bolina/Poppa). Le barche precaricate sono esempi: sostituiscile con i certificati reali dei tuoi avversari, pubblicati sul sito ORC.</p>
+  <div class="grid">
+    <div>
+      <form id="flF">
+        <div class="cols">
+          <label>Barca<input name="name" required></label><label>Numero velico<input name="sail"></label>
+          <label>APH ToD generico (s/mn)<input name="gph" type="number" step="0.1" required></label><label>ToD Bolina/Poppa (s/mn)<input name="tod" type="number" step="0.1"></label>
+          <label>ToT Bolina/Poppa<input name="totIn" type="number" step="0.0001"></label><label>ToT Compenso generico<input name="totOff" type="number" step="0.0001"></label>
+        </div>
+        <div class="row"><button type="submit" id="flBtn">Aggiungi barca</button><button type="button" class="ghost" id="flCancel">Annulla modifica</button></div>
+      </form>
+      <label style="margin-top:18px">Confronta con<select id="flMet"><option value="gph">APH (compenso generico): secondi per miglio</option><option value="tod">ToD Bolina/Poppa: secondi per miglio</option><option value="totIn">ToT Bolina/Poppa: secondi per ora</option><option value="totOff">ToT Compenso generico: secondi per ora</option></select></label>
+      <label>Durata o lunghezza della prova<input id="flLen" type="number" step="0.5" value="10"></label>
+      <p class="note" id="flLenN"></p>
+    </div>
+    <div><div id="flBars"></div></div>
+  </div>
+  <h3>Certificati a confronto</h3>
+  <div class="scroll"><table id="flTab"></table></div>
+</div></section>
+
+<section id="s-equipaggio" class="band"><div class="wrap">
+  <h2>Briefing per l'equipaggio</h2>
+  <p class="note">Il link dell'app non condivide i tuoi dati: copia il briefing e mandalo nel gruppo dell'equipaggio (WhatsApp, email).</p>
+  <div class="grid">
+    <div>
+      <h3>Ruoli a bordo</h3>
+      <div id="crewL"></div>
+      <form id="crewF" class="row"><input name="n" placeholder="Nome" style="flex:1 1 140px;margin:0" required><select name="r" style="flex:1 1 140px;margin:0"><option>Timoniere</option><option>Tattico</option><option>Randista</option><option>Trimmer J1</option><option>Pitman</option><option>Albero</option><option>Prodiere</option><option>Navigatore</option></select><button>Aggiungi</button></form>
+      <h3>Testo del briefing</h3>
+      <pre id="brief" class="card" style="white-space:pre-wrap;font:15px/1.5 Barlow,sans-serif;margin-top:0"></pre>
+      <div class="row"><button id="brCopy">Copia briefing</button></div>
+    </div>
+    <div>
+      <h3>Tabella target da pozzetto</h3>
+      <p class="note">Da stampare e tenere vicino agli strumenti. Valori presi dal certificato.</p>
+      <div class="scroll"><table id="tgt" style="font-size:18px"></table></div>
+    </div>
+  </div>
+</div></section>
+<div id="toast"></div>
+
+<script>
+{
+const TWS=[4,6,8,10,12,14,16,20,24],ANG=[52,60,75,90,110,120,135,150];
+const RL={beatA:'Angolo bolina',beatV:'VMG bolina',52:'52°',60:'60°',75:'75°',90:'90°',110:'110°',120:'120°',135:'135°',150:'150°',runV:'VMG poppa',gybeA:'Angolo poppa'};
+const ROWS=['beatA','beatV',...ANG.map(String),'runV','gybeA'];
+const IMPORT=[{"id": 2026001, "date": "2026-05-31", "type": "Test vela", "sail": "g", "wsrc": "Riferito", "rel": "bassa", "dur": null, "tws": 8.6, "sea": "Poco mosso", "crew": null, "runs": [], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Prova con solo J1 MFS, configurazione incompleta. SOG puntuale 2,5 kn senza angolo: nessuna percentuale calcolabile. Open-Meteo (modello) 13–17: 8,0 kn da N, raffiche fino a 18 kn.", "src": "Registro 2026"}, {"id": 2026002, "date": "2026-06-21", "type": "Regata", "sail": "g", "wsrc": "Riferito", "rel": "media", "dur": 3.3, "tws": 7.5, "sea": "Poco mosso", "crew": 5, "runs": [], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Regata LNI Castellammare, bastone 3 giri (~10 NM), circa 20 partenti, ultime posizioni. SOG media 3,0 kn, vento dichiarato 6–9 kn. Vela non registrata. Open-Meteo (modello) 13–17: 8,0 kn da N, raffiche fino a 19 kn.", "src": "Registro 2026"}, {"id": 2026003, "date": "2026-07-04", "type": "Velocità bolina", "sail": "g", "wsrc": "Strumenti di bordo", "rel": "media", "dur": null, "tws": 9.4, "sea": "Poco mosso", "crew": null, "runs": [[40, 4.3, 9.4]], "tacks": 3, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Trim bolina: randa, scotta, amantiglio. Onda ~0,6 m, sbandamento 4°, 3 virate. Velocità = SOG massima, non media. Open-Meteo (modello) 13–17: 10,1 kn da N, raffiche fino a 22 kn.", "src": "Registro 2026"}, {"id": 2026004, "date": "2026-07-05", "type": "Andature portanti/traverso", "sail": "g", "wsrc": "Riferito", "rel": "bassa", "dur": null, "tws": 11.4, "sea": "Poco mosso", "crew": null, "runs": [], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Triangolo 3 giri (34/24/12 min riportati, incoerenti con ~10,5 NM stimate). SOG 3,4–4,4 kn, vento 6,8–16 kn. Non è la regata ufficiale del 05/07. Vela non registrata. Open-Meteo (modello) 13–17: 11,9 kn da N, raffiche fino a 26 kn.", "src": "Registro 2026"}, {"id": 2026005, "date": "2026-07-07", "type": "Test prestazioni", "sail": "g", "wsrc": "Strumenti di bordo", "rel": "bassa", "dur": null, "tws": 10.9, "sea": "Poco mosso", "crew": null, "runs": [[52, 7.1, 10.9], [70, 6.4, 16.9]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Due istantanee B&G: 7,1 kn a TWA 52° (TWS 10,9) e 6,4 kn a TWA 70° (TWS 16,9, lettura discordante). Picchi istantanei, possibile corrente. Il modello dava vento molto più debole: dato da verificare. Vela non registrata. Open-Meteo (modello) 13–17: 4,8 kn da NNO, raffiche fino a 12 kn.", "src": "Registro 2026"}, {"id": 2026006, "date": "2026-08-02", "type": "Charter", "sail": "g", "wsrc": "Strumenti di bordo", "rel": "media", "dur": null, "tws": 10.8, "sea": "Poco mosso", "crew": 11, "runs": [[128, 4.1, 11.4], [140, 4.1, 10.9], [133, 4.2, 10.2]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Charter con 11 persone a bordo, prove al lasco/gran lasco (14:10, 14:30, 15:07). STW 3,0–3,3 kn contro SOG 4,1–4,2: log da tarare o corrente a favore. Vela non registrata. Open-Meteo (modello) 13–17: 6,8 kn da N, raffiche fino a 16 kn.", "src": "Registro 2026"}, {"id": 2026007, "date": "2026-08-06", "type": "Test prestazioni", "sail": "g", "wsrc": "Open-Meteo", "rel": "bassa", "dur": null, "tws": 8.5, "sea": "Poco mosso", "crew": null, "runs": [], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Schermata B&G con TWS 27,6 kn, TWA 103°, velocità 8,74 kn di tipo non determinato (SOG o STW): NON validata, non usata. Il modello indica vento molto più debole. Open-Meteo (modello) 13–17: 8,5 kn da N, raffiche fino a 20 kn.", "src": "Registro 2026"}, {"id": 2026008, "date": "2026-09-04", "type": "Test prestazioni", "sail": "g", "wsrc": "Open-Meteo", "rel": "bassa", "dur": null, "tws": 8.6, "sea": "Poco mosso", "crew": null, "runs": [], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Test estemporaneo, AWA 52°, SOG 4,2 kn. Escluso dalle prestazioni su tua indicazione: conservato solo come storico. Open-Meteo (modello) 13–17: 8,6 kn da N, raffiche fino a 21 kn.", "src": "Registro 2026"}, {"id": 2026009, "date": "2026-09-17", "type": "Velocità bolina", "sail": "g", "wsrc": "Ricostruito da vento apparente", "rel": "media", "dur": null, "tws": 6.6, "sea": "Poco mosso", "crew": null, "runs": [[49, 4.3, 6.6]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "Bolina con vento leggero, J1 MFS. AWS ~10 kn, AWA 30°, SOG 4,3: vento reale ricostruito 6,6 kn a TWA 49° (SOG≈STW, senza corrente). Open-Meteo (modello) 13–17: 6,5 kn da SSO, raffiche fino a 18 kn.", "src": "Registro 2026"}, {"id": 2026010, "date": "2026-09-24", "type": "Velocità bolina", "sail": "f", "wsrc": "Ricostruito da vento apparente", "rel": "media", "dur": null, "tws": 12.3, "sea": "Poco mosso", "crew": null, "runs": [[53, 6.5, 12.3]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "J1 MFS in bolina: AWS ~17, AWA 35°, SOG ~6,5 kn puntuale. Vento reale ricostruito 12,3 kn a TWA 53°. Open-Meteo (modello) 13–17: 6,1 kn da N, raffiche fino a 14 kn.", "src": "Registro 2026"}, {"id": 2026011, "date": "2026-09-27", "type": "Misto", "sail": "f", "wsrc": "Ricostruito da vento apparente", "rel": "bassa", "dur": null, "tws": 11.5, "sea": "Onda formata", "crew": 11, "runs": [[53, 6.2, 11.5], [101, 6.3, 17.1], [151, 6.0, 21.0]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "J1 MFS, mare molto mosso, sbandamento 11°, 11 persone. Etichette vento ambigue (TWA/AWA scambiate): ricostruzioni AWA 35° → TWA 53° / 11,5 kn; AWA 80° → TWA 101° / 17,1 kn; AWA 140° → TWA 151° / 21,0 kn. Valori non coerenti tra loro: indicativi. Open-Meteo (modello) 13–17: 9,5 kn da N, raffiche fino a 22 kn.", "src": "Registro 2026"}, {"id": 2026012, "date": "2026-09-29", "type": "Velocità bolina", "sail": "g", "wsrc": "Ricostruito da vento apparente", "rel": "media", "dur": null, "tws": 9.1, "sea": "Poco mosso", "crew": null, "runs": [[55, 5.4, 9.1], [42, 4.8, 9.0]], "tacks": null, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "J1 MFS: confronto angoli. AWS 13 kn: AWA 35° → 5,4 kn (TWA 55°), AWA 28° → 4,8 kn (TWA 42°, vento assunto uguale). Data da confermare. Stringere di 7° apparenti costa 0,6 kn. Open-Meteo (modello) 13–17: 7,0 kn da N, raffiche fino a 17 kn.", "src": "Registro 2026"}, {"id": 2026013, "date": "2026-10-04", "type": "Velocità bolina", "sail": "f", "wsrc": "Ricostruito da vento apparente", "rel": "bassa", "dur": null, "tws": 5.7, "sea": "Poco mosso", "crew": null, "runs": [[58, 2.3, 6.1], [48, 2, 5.2], [38, 1.2, 4.3], [59, 1.8, 5.8], [60, 2, 6.1], [57, 2, 6.3], [68, 1.7, 5.8], [68, 2.7, 5.4], [75, 2.8, 5.5], [80, 2.9, 5.0], [89, 3.3, 6.7], [65, 3.2, 6.3], [66, 3, 5.5], [50, 1.5, 5.3], [55, 3.3, 5.9], [70, 2.7, 5.2], [71, 3.3, 6.4]], "tacks": 2, "tackLoss": null, "gybes": null, "gybeLoss": null, "start": null, "notes": "J1 MFS con vento leggero: 17 schermate 16:40–17:07, SOG 1,2–3,3 kn, 2 cambi di mura. Vento B&G trattato come apparente; STW a 0 (log non funzionante): dati indicativi. Open-Meteo (modello) 13–17: 6,7 kn da N, raffiche fino a 16 kn.", "src": "Registro 2026"}];
+const REALP={beatA:[48.0,45.7,43.8,42.6,41.8,41.0,40.8,41.1,42.5],beatV:[1.97,2.90,3.62,4.16,4.59,4.85,4.97,5.00,4.88],52:[3.14,4.54,5.55,6.29,6.81,7.12,7.27,7.36,7.33],60:[3.44,4.87,5.87,6.59,7.07,7.35,7.52,7.64,7.65],75:[3.66,5.11,6.13,6.84,7.28,7.57,7.79,8.06,8.17],90:[3.56,5.03,6.08,6.83,7.30,7.61,7.86,8.31,8.63],110:[3.08,4.51,5.65,6.53,7.15,7.55,7.86,8.45,9.06],120:[2.86,4.24,5.38,6.29,6.97,7.42,7.74,8.35,9.00],135:[2.46,3.70,4.80,5.73,6.50,7.09,7.48,8.08,8.69],150:[2.05,3.11,4.12,5.01,5.79,6.46,6.99,7.70,8.28],runV:[1.81,2.75,3.67,4.53,5.32,6.03,6.65,7.50,8.09],gybeA:[170.5,171.2,172.1,173.9,175.7,176.6,177.7,179.1,179.1]},REALR={gph:621.1,cdl:8.62,totIn:0.7742,totOff:0.966,tod:775.0},FLEETX=[{id:1,name:'Libeccio (esempio)',sail:'ITA 1111',gph:607.7,tod:757.5,totIn:0.7921,totOff:0.9873},{id:2,name:'Maestrale (esempio)',sail:'ITA 2222',gph:634.9,tod:792.2,totIn:0.7574,totOff:0.945},{id:3,name:'Grecale (esempio)',sail:'ITA 3333',gph:617.6,tod:770.6,totIn:0.7786,totOff:0.9715}];
+const SAMPLE={boat:{name:'Emma',sail:'ITA-MM26',model:'Dufour 37',gph:621.1,cdl:8.62,totIn:0.7742,totOff:0.966,tod:775.0},
+polar:JSON.parse(JSON.stringify(REALP)),
+sessions:JSON.parse(JSON.stringify(IMPORT)),
+fleet:JSON.parse(JSON.stringify(FLEETX)),crewList:[{n:'',r:'Timoniere'},{n:'',r:'Tattico'},{n:'',r:'Randista'}],
+race:{name:'Campionato invernale',date:'2027-01-17',freq:'2',fmt:'Bastone (Windward/Leeward)'},done:{},checks:{},queue:[]};
+const KEY='emmaRaceLab.v1';
+let S;try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+const RK=['gph','cdl','totIn','totOff','tod','totL','totM','totH'];
+const FJ={u:[.945,.955,.965,.978,.99,.998,1.002,1.006,1.008],r75:[.955,.965,.975,.985,.993,.998,1,1.003,1.004],r90:[.97,.975,.983,.99,.996,.999,1,1,1],r1:[.98,.985,.99,.995,.998,1,1,1,1],d:[.993,.995,.997,.999,1,1,1,1,1],ba:[1,.8,.5,0,-.3,-.5,-.6,-.6,-.6]};
+function mkJibOld(g){const p=g.polar,q={},m=(k,fk)=>q[k]=p[k].map((v,i)=>v==null?null:+(v*FJ[fk][i]).toFixed(2));
+ m('beatV','u');m('52','u');m('60','u');m('75','r75');m('90','r90');m('110','r1');m('120','r1');m('135','d');m('150','d');m('runV','d');
+ q.beatA=p.beatA.map((v,i)=>v==null?null:+(v+FJ.ba[i]).toFixed(1));q.gybeA=[...p.gybeA];
+ const r=g.gph?{gph:+(g.gph+7.5).toFixed(1),cdl:+(g.cdl-.08).toFixed(3),totIn:+(g.totIn*.988).toFixed(4),totOff:+(g.totOff*.988).toFixed(4),tod:+(g.tod+7.5).toFixed(1),totL:+(g.totL*.986).toFixed(4),totM:+(g.totM*.988).toFixed(4),totH:+(g.totH*.99).toFixed(4)}:{};
+ return{label:'Fiocco',tackLoss:10,gybeLoss:16,...r,polar:q}}
+function mkJib(){return{label:'Fiocco',tackLoss:10,gybeLoss:16,polar:{}}}
+const CAL={beatV:.86,52:.86,60:.86,75:.86,90:.85,110:.84,120:.84,135:.84,150:.84,runV:.84};
+function migrate(o){if(!o.cfgs){const g={label:'Genoa',tackLoss:14,gybeLoss:16,polar:o.polar};RK.forEach(k=>{g[k]=o.boat[k];delete o.boat[k]});o.cfgs={g,f:mkJib(g)};delete o.polar;o.cfgOn='g'}
+ if(!o.fleet)o.fleet=JSON.parse(JSON.stringify(SAMPLE.fleet));if(o.cfgs.f)RK.forEach(k=>delete o.cfgs.f[k]);{const gp=o.cfgs.g.polar;if(!o.polCal&&gp&&gp.beatV&&gp.beatV[0]===3.9&&gp.beatV[6]===5.7){Object.entries(CAL).forEach(([k,fct])=>gp[k]=gp[k].map(v=>v==null?null:+(v*fct).toFixed(2)));o.polCal=true}}if(!o.imp2026){o.sessions=(o.sessions||[]).filter(x=>!([1,2,3].includes(x.id)&&['2026-10-18','2026-11-01','2026-11-15'].includes(x.date)));IMPORT.forEach(x=>{if(!o.sessions.some(y=>y.id===x.id))o.sessions.push(JSON.parse(JSON.stringify(x)))});o.sessions.sort((a,b)=>a.date<b.date?-1:1);if(o.boat.sail==='ITA 0000')o.boat.sail='ITA-MM26';if(o.boat.model==='Cruiser-racer 11 m')o.boat.model='Dufour 37';o.imp2026=true}o.sessions=(o.sessions||[]).filter(x=>!(x.id===4&&x.sail==='f'&&x.date==='2026-11-29'&&String(x.notes).startsWith('Prima uscita col fiocco')));if(!o.certMM26){const g=o.cfgs.g;g.polar=JSON.parse(JSON.stringify(REALP));Object.assign(g,REALR);['totL','totM','totH'].forEach(k=>delete g[k]);Object.assign(o.boat,{name:'Emma',sail:'ITA-MM26',model:'Dufour 37'});RK.forEach(k=>delete o.boat[k]);
+ if((o.fleet||[]).every(b=>/esempio/.test(b.name)))o.fleet=JSON.parse(JSON.stringify(FLEETX));if(o.pred&&['totL','totM','totH'].includes(o.pred.rk))o.pred.rk='totIn';o.polCal=true;o.certMM26=true}
+ if(!o.j1){o.cfgs.g.label='J1 MFS';const NT=[['Prova con solo genoa, configurazione incompleta.', 'Prova con solo J1 MFS, configurazione incompleta.'], [' Genoa probabile ma non confermato.', ''], ['Bolina con vento leggero, Genoa MFS.', 'Bolina con vento leggero, J1 MFS.'], ['Fiocco autovirante in bolina:', 'J1 MFS in bolina:'], ['Fiocco autovirante, mare molto mosso', 'J1 MFS, mare molto mosso'], ['Genoa MFS 108%: confronto angoli.', 'J1 MFS: confronto angoli.'], ['Fiocco autovirante con vento leggero:', 'J1 MFS con vento leggero:']];(o.sessions||[]).forEach(x=>{if(x.notes)NT.forEach(([a,b])=>x.notes=x.notes.split(a).join(b));if(x.type)x.type=x.type.replace(/fiocco/i,'J1 MFS')});o.j1=true}
+ if(!o.oneSail){o.cfgs.g.label='J1 MFS';delete o.cfgs.f;o.cfgOn='g';(o.sessions||[]).forEach(x=>x.sail='g');if(o.pred)o.pred.sail='g';o.oneSail=true}
+ o.crewList=o.crewList||[];o.preds=o.preds||[];
+ o.pred=Object.assign({mode:'wl',leg:1.5,laps:2,custom:'4 bolina\n3 110\n4 poppa',tws:10,tpm:2.5,gpm:1.5,rk:'totIn',sail:o.cfgOn||'g',act:{tws:'',legs:[]}},o.pred||{});return o}
+if(!S||!(S.polar||S.cfgs))S=JSON.parse(JSON.stringify(SAMPLE));migrate(S);
+const C=k=>S.cfgs.g,CERT=()=>S.cfgs.g;
+const SECR={beatA:'bol',beatV:'bol',52:'bol',60:'bol',75:'tra',90:'tra',110:'tra',120:'tra',135:'pop',150:'pop',runV:'pop',gybeA:'pop'};
+const bandOf=t=>t<9?0:t<=14?1:2,BIDX=[[0,1,2],[3,4,5],[6,7,8]],BN=['Leggero (sotto 9 nodi)','Medio (9–14 nodi)','Forte (oltre 14 nodi)'];
+const estJ=(sec,i)=>sec==='bol'?FJ.u[i]:sec==='tra'?FJ.r90[i]:FJ.d[i];
+function deriveJib(){const cp=CERT().polar,M={g:{},f:{}};['g','f'].forEach(k=>['bol','tra','pop'].forEach(sc=>M[k][sc]=[[],[],[]]));
+ S.sessions.filter(s=>s.rel!=='bassa').forEach(s=>(s.runs||[]).forEach(r=>{const tw=r[2]||s.tws,tg=target(tw,r[0],cp);if(!tg)return;M[(s.sail||'g')==='f'?'f':'g'][sector(Math.abs(r[0]))][bandOf(tw)].push(r[1]/tg*100)}));
+ const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,info={};
+ ['bol','tra','pop'].forEach(sc=>{info[sc]=[0,1,2].map(b=>{const fl=M.f[sc][b];if(fl.length<3)return{est:true,r:mean(BIDX[b].map(i=>estJ(sc,i)))};
+  let gl=M.g[sc][b];if(gl.length<3)gl=M.g[sc].flat();return{r:mean(fl)/(gl.length>=3?mean(gl):100),n:fl.length}})});
+ const q={};ROWS.forEach(k=>{q[k]=TWS.map((t,i)=>{const v=cp[k][i];if(v==null)return null;if(k==='beatA')return+(v+FJ.ba[i]).toFixed(1);if(k==='gybeA')return v;
+  const x=info[SECR[k]][bandOf(t)];return+(v*(x.est?estJ(SECR[k],i):x.r)).toFixed(2)})});
+ S.cfgs.f.polar=q;S.jibInfo=info}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rad=d=>d*Math.PI/180,f=(x,n=2)=>isFinite(x)?(+x).toFixed(n).replace('.',','):'–';
+const toast=m=>{const t=$('toast');t.textContent=m;t.style.opacity=1;clearTimeout(t._h);t._h=setTimeout(()=>t.style.opacity=0,1800)};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const pdate=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,b-1,c)};
+const fdate=s=>pdate(s).toLocaleDateString('it-IT',{day:'numeric',month:'short',year:'numeric'});
+
+/* ---- polare ---- */
+function pts(i,p=C().polar){const a=[];
+ if(p.beatA[i]&&p.beatV[i])a.push([p.beatA[i],p.beatV[i]/Math.cos(rad(p.beatA[i]))]);
+ ANG.forEach(g=>{if(p[g][i])a.push([g,+p[g][i]])});
+ if(p.gybeA[i]&&p.runV[i])a.push([p.gybeA[i],p.runV[i]/Math.cos(rad(180-p.gybeA[i]))]);
+ return a.sort((x,y)=>x[0]-y[0])}
+function spdI(i,twa,p){const a=pts(i,p);if(!a.length)return NaN;
+ if(twa<=a[0][0])return a[0][1]*Math.max(.3,1-(a[0][0]-twa)*.035);
+ for(let k=1;k<a.length;k++)if(twa<=a[k][0]){const[x0,y0]=a[k-1],[x1,y1]=a[k];return y0+(y1-y0)*(twa-x0)/(x1-x0)}
+ return a[a.length-1][1]}
+function twsIdx(tws){const N=TWS.length;tws=Math.min(Math.max(tws,TWS[0]),TWS[N-1]);let i=0;while(i<N-2&&tws>TWS[i+1])i++;return[i,(tws-TWS[i])/(TWS[i+1]-TWS[i])]}
+function target(tws,twa,p){if(!(tws>0))return NaN;if(tws<TWS[0])return target(TWS[0],twa,p)*tws/TWS[0];twa=Math.min(180,Math.abs(twa));const[i,t]=twsIdx(tws);return spdI(i,twa,p)*(1-t)+spdI(i+1,twa,p)*t}
+function row(k,tws,p=C().polar){if(tws<TWS[0]&&(k==='beatV'||k==='runV'))return tws>0?row(k,TWS[0],p)*tws/TWS[0]:NaN;const[i,t]=twsIdx(tws),r=p[k];return r[i]*(1-t)+r[i+1]*t}
+const sector=a=>a<70?'bol':a<=125?'tra':'pop';
+const SEC={bol:'Bolina',tra:'Traverso/lasco',pop:'Poppa'};
+const cls=p=>p>=98?'p-ok':p>=94?'p-mid':'p-low';
+function sesStats(s){const by={bol:[],tra:[],pop:[]},all=[];
+ (s.runs||[]).forEach(r=>{const tw=r[2]||s.tws,tg=target(tw,r[0],CERT().polar);if(!tg)return;const p=r[1]/tg*100;by[sector(Math.abs(r[0]))].push(p);all.push(p)});
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+ return{all:av(all),bol:av(by.bol),tra:av(by.tra),pop:av(by.pop),n:all.length}}
+
+/* ---- a bordo ---- */
+function windWarn(tws){return!(tws>0)?'Inserisci il vento reale.':tws<3?'Sotto 3 nodi i target non sono attendibili: la barca risente più di onda, corrente e carico che del vento.':tws<4?'Sotto 4 nodi il certificato non dà valori: target stimato riducendo quelli a 4 nodi in proporzione al vento.':tws>24?'Oltre 24 nodi il certificato non dà valori: uso quelli a 24 nodi.':''}
+function runWarn(tws,twa,bsp,pct){const w=[];if(twa>0&&twa<28)w.push('Angolo troppo stretto per il vento reale: probabilmente stai leggendo il vento apparente (AWA).');
+ if(pct>110)w.push('Oltre il 110% della polare: valore sospetto. Controlla se il vento è apparente, se c\'è corrente (SOG diversa da STW) o se il log è tarato.');
+ if(twa<90&&tws<8&&bsp>tws)w.push('Di bolina con poco vento la barca non va più veloce del vento reale: ricontrolla vento e velocità.');
+ if(pct<50&&bsp>0)w.push('Sotto il 50% della polare: possibile log fermo, vento sovrastimato o barca appena uscita da una manovra.');return w}
+function calc(){const tws=+$('cTws').value,twa=Math.abs(+$('cTwa').value),bsp=+$('cBsp').value;
+ const tg=target(tws,twa),pct=bsp/tg*100,vmg=bsp*Math.cos(rad(twa)),up=twa<90;
+ const oa=row(up?'beatA':'gybeA',tws),ov=row(up?'beatV':'runV',tws);
+ $('cPct').innerHTML=isFinite(pct)&&bsp>0?`<span class="${cls(pct)}">${f(pct,1)}</span><small>%</small>`:'–';
+ const ww=[windWarn(tws),...runWarn(tws,twa,bsp,pct)].filter(Boolean);$('cWarn').innerHTML=ww.map(t=>`<p class="warn">${t}</p>`).join('');
+ $('cKv').innerHTML=[['Target BSP',f(tg)+' kn'],['Scarto',(bsp-tg>=0?'+':'')+f(bsp-tg)+' kn'],['VMG attuale',f(Math.abs(vmg))+' kn'],
+  [up?'Target VMG bolina':'Target VMG poppa',f(ov)+' kn'],[up?'Angolo ottimo bolina':'Angolo ottimo poppa',f(oa,1)+'°'],['Andatura',SEC[sector(twa)]]]
+  .map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('');drawPolar()}
+function drawPolar(){const s=$('pol'),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const tws=+$('cTws').value||10,small=W<420,pad=small?28:40,cx=pad,cy=H/2,R=Math.min(W-pad*2,H/2-pad);
+ let mx=0;TWS.forEach((_,i)=>pts(i).forEach(p=>mx=Math.max(mx,p[1])));mx=Math.ceil(mx+.5);const sc=R/mx;
+ const P=(a,v)=>[cx+v*sc*Math.sin(rad(a)),cy-v*sc*Math.cos(rad(a))];let h='';
+ for(let v=2;v<=mx;v+=2){h+=`<path d="M${cx} ${cy-v*sc}A${v*sc} ${v*sc} 0 0 1 ${cx} ${cy+v*sc}" fill="none" stroke="var(--line)"/>`;if(!small||v%4==0)h+=`<text x="${cx+4}" y="${cy-v*sc-4}">${v} kn</text>`}
+ [0,30,45,60,90,120,135,150,180].forEach(a=>{const[x,y]=P(a,mx);h+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 4"/>`;const[tx,ty]=P(a,mx+.6);if(a&&a<180)h+=`<text x="${tx}" y="${ty+4}" text-anchor="middle">${a}°</text>`});
+ const curve=fn=>{let d='';for(let a=30;a<=180;a+=2){const v=fn(a);if(!isFinite(v))continue;const[x,y]=P(a,v);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d};
+ TWS.forEach((t,i)=>{h+=`<path d="${curve(a=>spdI(i,a))}" fill="none" stroke="var(--line)" stroke-width="1.5"/>`});
+ h+=`<path d="${curve(a=>target(tws,a))}" fill="none" stroke="var(--teal)" stroke-width="3.5" stroke-linejoin="round"/>`;
+ S.sessions.forEach(se=>(se.runs||[]).forEach(r=>{const tw=r[2]||se.tws;if(Math.abs(tw-tws)>2)return;const[x,y]=P(Math.abs(r[0]),r[1]);const p=r[1]/target(tw,r[0],CERT().polar)*100;
+  h+=`<circle cx="${x}" cy="${y}" r="5" fill="${p>=98?'var(--teal)':p>=94?'var(--gold)':'var(--red)'}" stroke="var(--bg)" stroke-width="1.5"><title>${esc(fdate(se.date))}: ${r[0]}° ${r[1]} kn (${f(p,1)}%)</title></circle>`}));
+ const twa=Math.abs(+$('cTwa').value),bsp=+$('cBsp').value;
+ if(twa&&bsp){const[x,y]=P(twa,bsp);h+=`<circle cx="${x}" cy="${y}" r="10" fill="none" stroke="var(--red)" stroke-width="3"/><circle cx="${x}" cy="${y}" r="3" fill="var(--red)"/>`}
+ h+=`<text x="${cx}" y="${pad-14}" style="font-weight:600;fill:var(--ink)">TWS ${f(tws,1)} nodi</text>`;s.innerHTML=h}
+['cTws','cTwa','cBsp'].forEach(id=>$(id).addEventListener('input',calc));
+$('cLog').onclick=()=>{const l=`${$('cTwa').value} ${$('cBsp').value} ${$('cTws').value}`;S.draft=((S.draft||'').trim()?(S.draft||'').trim()+'\n':'')+l;$('runs').value=S.draft;save();renderDraft();toast('Prova annotata: '+l.replace(/ /g,' · '))};
+function renderDraft(){const n=(S.draft||'').trim()?(S.draft||'').trim().split('\n').length:0;$('drN').textContent=n?`${n} ${n===1?'prova annotata, pronta':'prove annotate, pronte'} nel modulo Allenamenti`:'';$('drClr').style.display=n?'':'none'}
+$('drClr').onclick=()=>{S.draft='';$('runs').value='';save();renderDraft();toast('Prove annotate svuotate')};
+$('runs').addEventListener('input',()=>{S.draft=$('runs').value;save();renderDraft()});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-inc]');if(!b)return;const i=$(b.dataset.inc),st=+b.dataset.s,d=(String(st).split('.')[1]||'').length;i.value=(Math.max(0,(+i.value||0)+st)).toFixed(d);i.dispatchEvent(new Event('input',{bubbles:true}))});
+
+/* ---- allenamenti ---- */
+let editId=null;const F=$('fSes');
+function resetForm(){F.reset();F.date.value=today();F.runs.value=S.draft||'';if(typeof vToForm==='function')vToForm();F.sail.value=S.cfgOn;editId=null;$('fTitle').textContent='Nuovo allenamento'}
+F.onsubmit=e=>{e.preventDefault();const g=n=>F[n].value,num=n=>F[n].value===''?null:+F[n].value;
+ const runs=g('runs').split('\n').map(l=>l.trim().replace(/,/g,'.').split(/[\s;]+/).map(Number)).filter(r=>r.length>=2&&r[0]&&r[1]).map(r=>r.slice(0,3));
+ const o={id:editId||Date.now(),date:g('date'),type:g('type'),sail:g('sail'),wsrc:g('wsrc'),rel:g('rel'),dur:num('dur'),tws:num('tws')||10,sea:g('sea'),crew:num('crew'),runs,tacks:num('tacks'),tackLoss:num('tackLoss'),gybes:num('gybes'),gybeLoss:num('gybeLoss'),start:num('start'),notes:g('notes')};
+ if(editId)S.sessions=S.sessions.map(s=>s.id===editId?o:s);else S.sessions.push(o);
+ S.sessions.sort((a,b)=>a.date<b.date?-1:1);if(!editId){S.draft='';S.manDraft=[]}save();resetForm();renderAll();renderDraft();vRender();toast('Allenamento salvato')};
+$('fCancel').onclick=resetForm;
+function edit(id){const s=S.sessions.find(x=>x.id===id);if(!s)return;editId=id;
+ ['date','type','sail','wsrc','rel','dur','tws','sea','crew','tacks','tackLoss','gybes','gybeLoss','start','notes'].forEach(k=>F[k].value=s[k]??'');
+ F.runs.value=(s.runs||[]).map(r=>r.join(' ')).join('\n');$('fTitle').textContent='Modifica allenamento';F.scrollIntoView({behavior:'smooth'})}
+let lastDel=null;
+function del(id){lastDel=S.sessions.find(x=>x.id===id);S.sessions=S.sessions.filter(x=>x.id!==id);save();renderAll();
+ $('list').insertAdjacentHTML('afterbegin',`<div class="card row" style="margin-top:0">Allenamento eliminato. <button class="ghost" data-undo>Annulla</button></div>`)}
+$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.undo!==undefined&&lastDel){S.sessions.push(lastDel);S.sessions.sort((a,b)=>a.date<b.date?-1:1);lastDel=null;save();renderAll();return}
+ const id=+b.dataset.id;b.dataset.a==='e'?edit(id):del(id)};
+function renderList(){const L=[...S.sessions].reverse();
+ $('list').innerHTML=L.length?L.map(s=>{const st=sesStats(s);
+  const sus=(s.runs||[]).filter(r=>{const tw=r[2]||s.tws,pc=r[1]/target(tw,r[0],CERT().polar)*100;return runWarn(tw,Math.abs(r[0]),r[1],pc).length||tw<3}).length;
+  const secs=['bol','tra','pop'].filter(k=>isFinite(st[k])).map(k=>`<span class="pill">${SEC[k]} <span class="${cls(st[k])}">${f(st[k],1)}%</span></span>`).join(' ');
+  const man=[s.tacks?`${s.tacks} virate${s.tackLoss!=null?' · −'+f(s.tackLoss,1)+' m':''}`:'',s.gybes?`${s.gybes} strambate${s.gybeLoss!=null?' · −'+f(s.gybeLoss,1)+' m':''}`:'',s.start?`partenze ${s.start}/5`:''].filter(Boolean).join(' · ');
+  return`<div class="card"><h4>${esc(fdate(s.date))} · ${esc(s.type)}</h4><div class="note">${esc(C(s.sail||'g').label)} · ${f(s.tws,1)} nodi${s.wsrc?' ('+esc(s.wsrc)+')':''} · affidabilità ${esc(s.rel||'alta')} · ${esc(s.sea)} · ${esc(s.crew??'–')} a bordo · ${f(s.dur,1)} h${isFinite(st.all)?` · media <b class="${cls(st.all)}">${f(st.all,1)}%</b> su ${st.n} prove`:''}</div>
+  <div class="row" style="margin-top:8px">${secs}${sus?` <span class="pill" style="color:var(--red)">${sus} ${sus===1?'prova da verificare':'prove da verificare'}</span>`:''}</div>${man?`<div class="note" style="margin-top:6px">${esc(man)}</div>`:''}${s.notes?`<p style="margin:8px 0 0">${esc(s.notes)}</p>`:''}
+  <div class="row"><button class="ghost" data-a="e" data-id="${s.id}">Modifica</button><button class="ghost" data-a="d" data-id="${s.id}">Elimina</button></div></div>`}).join('')
+  :'<p class="note">Nessun allenamento ancora: registra la prima uscita qui sopra.</p>'}
+function weakness(){const last=S.sessions.slice(-5),acc={bol:[],tra:[],pop:[]};let tl=[],gl=[],st=[];
+ last.forEach(s=>{const x=sesStats(s);['bol','tra','pop'].forEach(k=>isFinite(x[k])&&acc[k].push(x[k]));if(s.tackLoss!=null)tl.push(s.tackLoss);if(s.gybeLoss!=null)gl.push(s.gybeLoss);if(s.start)st.push(s.start)});
+ const av=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN;
+ /* punteggio 0-100: polare = %, manovre: 100 - perdita metri, partenze: voto*20 */
+ const it=[{k:'bol',l:'Velocità di bolina',v:av(acc.bol),u:'%'},{k:'tra',l:'Traverso/lasco',v:av(acc.tra),u:'%'},{k:'pop',l:'Velocità di poppa',v:av(acc.pop),u:'%'},
+  {k:'vir',l:'Virate',v:av(tl),u:'m',sc:100-av(tl)*.5},{k:'str',l:'Strambate',v:av(gl),u:'m',sc:100-av(gl)*.5},{k:'par',l:'Partenze',v:av(st),u:'/5',sc:80+av(st)*4}];
+ it.forEach(x=>{if(x.sc===undefined)x.sc=x.v;if(!isFinite(x.sc))x.sc=95});return it.sort((a,b)=>a.sc-b.sc)}
+function renderWeak(){$('weak').innerHTML=weakness().map(x=>{const w=Math.max(4,Math.min(100,(x.sc-80)*5));
+ return`<div style="display:flex;justify-content:space-between"><span>${x.l}</span><b>${isFinite(x.v)?(x.u==='m'?'−'+f(x.v,1)+' m':x.u==='/5'?f(x.v,1)+'/5':f(x.v,1)+'%'):'nessun dato'}</b></div><div class="bar"><i style="width:${w}%;background:${x.sc>=98?'var(--teal)':x.sc>=94?'var(--gold)':'var(--red)'}"></i></div>`}).join('')}
+function drawTrend(){const s=$('trend'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const ss=S.sessions.map(x=>({d:x.date,...sesStats(x)}));
+ const L=40,R=W<520?14:70,T=12,B=30,lo=80,hi=106,x=i=>L+(ss.length<2?(W-L-R)/2:i*(W-L-R)/(ss.length-1)),y=v=>T+(hi-Math.max(lo,Math.min(hi,v)))*(H-T-B)/(hi-lo);let h='';
+ [85,90,95,100,105].forEach(v=>h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===100?'stroke-width="2"':''}/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`);
+ if(!ss.length){s.innerHTML=h+`<text x="${W/2}" y="${H/2}" text-anchor="middle">Registra un allenamento per vedere la curva</text>`;return}
+ if(W>=520)ss.forEach((p,i)=>{if(ss.length<8||i%2==0)h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(pdate(p.d).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</text>`});
+ [['bol','var(--teal)','bolina'],['tra','var(--red)','traverso'],['pop','var(--gold)','poppa']].forEach(([k,c,n])=>{let d='',last=null;
+  ss.forEach((p,i)=>{if(!isFinite(p[k]))return;d+=(d?'L':'M')+x(i)+' '+y(p[k]);h+=`<circle cx="${x(i)}" cy="${y(p[k])}" r="4" fill="${c}"/>`;last=[x(i),y(p[k]),p[k]]});
+  h+=`<path d="${d}" fill="none" stroke="${c}" stroke-width="2.5"/>`;if(last&&W>=520){let ty=last[1]+4;while(window._ly&&window._ly.some(v=>Math.abs(v-ty)<14))ty+=14;(window._ly=window._ly||[]).push(ty);h+=`<text x="${last[0]+8}" y="${ty}" style="fill:${c};font-weight:600">${f(last[2],1)}%</text>`}});window._ly=[];s.innerHTML=h}
+
+/* ---- piano ---- */
+const DR={
+bol:[['Bolina a target','Due bordi lunghi da 10 min: timoniere su angolo, randista su sbandamento e twist. Obiettivo: ≥ 98% della polare e angolo entro ±1° dal "Beat Angle" ORC.'],['Marce in bolina','Alterna 3 min "puntare" e 3 min "velocità" ogni volta che cambia l\'onda; annota BSP e TWA di ciascuna marcia.'],['Taratura vele','Fotografa le vele a 3 intensità e confronta tensioni (paterazzo, drizze, carrello) con la velocità ottenuta.']],
+tra:[['Lasco a target','Prove a 90°, 110° e 120°: tieni il target ORC per 5 min a ogni angolo regolando carrello, barber e twist del J1.'],['Randa al lasco','Vang, scotta e carrello randa a 3 regolazioni diverse a 110°: annota quale dà più velocità.']],
+pop:[['Angoli VMG di poppa','Senza spi il certificato vuole quasi poppa piena (171–179°): prova 175°, 160° e 150° e confronta la VMG con la "VMG poppa".'],['Surf e onda','Con mare formato: lasciare andare la barca in planata e rientrare sull\'angolo ottimo.']],
+vir:[['Virate in serie','10 virate consecutive con conteggio a voce. Misura i metri persi verso la boa con il GPS: obiettivo ≤ 10 m.'],['Virata a boa','Arrivo in layline, virata e ripartenza a target in meno di 20 s.']],
+str:[['Strambate in serie','8 strambate: randa accompagnata al centro, J1 passato pulito, timone dolce. Obiettivo ≤ 15 m di perdita.'],['J1 a farfalla','In poppa piena, aprire il J1 sul lato opposto alla randa e tenerlo pieno con la scotta: confronta la velocità con il J1 sottovento.']],
+par:[['Time on distance','Linea con due boe: arrivo da 1 minuto a velocità piena sul colpo. Misura i secondi di ritardo.'],['Accelerazione da fermo','Da ferma sulla linea a target in meno di 25 s: sequenza fiocco-randa-timone.']]};
+function renderPlan(){const r=S.race;$('rName').value=r.name||'';$('rDate').value=r.date||'';$('rFreq').value=r.freq||'2';$('rFmt').value=r.fmt||'Bastone (Windward/Leeward)';
+ if(!r.date){$('count').innerHTML='<p class="note">Scegli la data della regata per generare il piano.</p>';$('plan').innerHTML='';return}
+ const days=Math.round((pdate(r.date)-pdate(today()))/864e5);
+ $('count').innerHTML=`<div class="note">${esc(r.name||'Regata')} · ${esc(fdate(r.date))} · ${esc(r.fmt)}</div><div class="big" style="font-size:clamp(48px,8vw,88px)">${days>=0?days:0}<small> giorni</small></div>`;
+ if(days<0){$('plan').innerHTML='<p class="note">La data è passata: imposta la prossima regata.</p>';return}
+ const weeks=Math.max(1,Math.min(12,Math.ceil(days/7))),pr=weakness().map(x=>x.k),fq=+r.freq||2;
+ let order=[pr[0],pr[1],pr[0],pr[2],pr[1],pr[3]];if(r.fmt.startsWith('Bastone'))order.splice(1,0,'par');
+ let n=0,h='';const used={};
+ for(let w=1;w<=weeks;w++){const st=new Date(pdate(today()).getTime()+(w-1)*7*864e5);
+  h+=`<h3>Settimana ${w} · dal ${st.toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</h3>`;
+  for(let k=0;k<fq;k++){let foc,dr;
+   if(w===weeks&&k===fq-1){foc='Rifinitura';dr=['Regata simulata','Un bastone completo con partenza a tempo: prova la scelta vele della regata, controlla la lista pre-regata e chiudi con un debriefing di 15 min.']}
+   else{foc=order[n++%order.length];const L=DR[foc];used[foc]=(used[foc]||0)+1;dr=L[(used[foc]-1)%L.length];foc={bol:'Bolina',tra:'Traverso/lasco',pop:'Poppa',vir:'Virate',str:'Strambate',par:'Partenze'}[foc]}
+   const key=`${r.date}|${w}|${k}`,dn=!!S.done[key];
+   h+=`<label class="chk"><input type="checkbox" data-k="${esc(key)}" ${dn?'checked':''}><span class="${dn?'done':''}"><b>${esc(dr[0])}</b> <span class="pill">${esc(foc)}</span><br><span class="note">${esc(dr[1])}</span></span></label>`}}
+ $('plan').innerHTML=h}
+$('plan').onchange=e=>{const k=e.target.dataset.k;if(k){S.done[k]=e.target.checked;save();renderPlan();renderBrief()}};
+['rName','rDate','rFreq','rFmt'].forEach(id=>$(id).addEventListener('change',()=>{S.race={name:$('rName').value,date:$('rDate').value,freq:$('rFreq').value,fmt:$('rFmt').value};save();renderPlan()}));
+const CHK=['Certificato ORC valido e a bordo, iscrizione e tassa pagate','Bando e istruzioni di regata letti: percorsi, segnali, zona','Dotazioni di sicurezza per la categoria (salvagenti, zattera, VHF)','Carena pulita ed elica in posizione di minima resistenza','Vele dichiarate nel certificato controllate e piegate','Strumenti calibrati: log, banderuola, bussola; polari ORC caricate','Ruoli dell\'equipaggio e chiamate di manovra ripassati','Meteo e corrente del campo di regata analizzati','Acqua, cibo e cerata per tutto l\'equipaggio','Pesi a bordo coerenti con il certificato (niente extra)','Peso dell\'equipaggio tra 170 e 300 kg (limite del certificato)','A bordo una sola vela di prua (quella stazzata) e nessuno spinnaker o tangone'];
+function renderCheck(){$('check').innerHTML=CHK.map((c,i)=>`<label class="chk"><input type="checkbox" data-c="${i}" ${S.checks[i]?'checked':''}><span class="${S.checks[i]?'done':''}">${esc(c)}</span></label>`).join('')+`<div class="row"><button class="ghost" id="cClr">Azzera checklist</button></div>`}
+$('check').onchange=e=>{const i=e.target.dataset.c;if(i!=null){S.checks[i]=e.target.checked;save();renderCheck()}};
+$('check').onclick=e=>{if(e.target.id==='cClr'){S.checks={};save();renderCheck()}};
+
+/* ---- tempi compensati ---- */
+const MET=[['totIn','ToT Bolina/Poppa'],['totOff','ToT Compenso generico'],['tod','ToD Bolina/Poppa (s/mn)'],['gph','ToD Compenso generico / APH (s/mn)']];
+$('tMet').innerHTML=MET.map(([k,l])=>`<option value="${k}">${l}</option>`).join('');
+const ps=t=>{const p=String(t).trim().split(':').map(Number);if(p.some(isNaN))return NaN;return p.reduce((a,b)=>a*60+b,0)};
+const ft=s=>{if(!isFinite(s))return'–';const n=s<0;s=Math.round(Math.abs(s));return(n?'−':'')+Math.floor(s/3600)+':'+String(Math.floor(s%3600/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+function comp(){const m=$('tMet').value,d=+$('tDist').value,e=ps($('tEl').value),ae=ps($('aEl').value),ac=+$('aCoef').value,c=+CERT()[m],tod=m==='tod'||m==='gph';
+ const cE=tod?e-c*d:e*c,cA=tod?ae-ac*d:ae*ac,be=tod?cA+c*d:cA/c,diff=cA-cE,nm=esc($('aName').value||'Avversario');
+ $('tRes').innerHTML=`<div class="note">Distacco in tempo compensato</div><div class="big"><span class="${diff>=0?'p-ok':'p-low'}">${diff>=0?'+':'−'}${ft(Math.abs(diff)).replace(/^0:/,'')}</span></div>
+ <p style="margin:4px 0 0"><b>${diff>=0?esc(S.boat.name)+' vince':nm+' vince'}</b> in compensato.</p>
+ <div class="kv"><div>Compensato ${esc(S.boat.name)}<b>${ft(cE)}</b></div><div>Compensato ${nm}<b>${ft(cA)}</b></div><div>Coefficiente<b>${f(c,tod?1:4)}</b></div>
+ <div>Tempo reale massimo per battere ${nm}<b>${ft(be)}</b></div><div>Margine al miglio<b>${f(diff/d,1)} s</b></div></div>
+ <p class="note">${tod?'Time on Distance: compensato = reale − coefficiente × miglia.':'Time on Time: compensato = reale × coefficiente.'} Per l\'avversario usa lo stesso metodo.</p>`}
+['tMet','tDist','tEl','aName','aCoef','aEl'].forEach(id=>$(id).addEventListener('input',comp));
+
+/* ---- certificato ---- */
+function renderCert(){document.querySelectorAll('[data-b]').forEach(i=>i.value=S.boat[i.dataset.b]??'');document.querySelectorAll('[data-c]').forEach(i=>i.value=CERT()[i.dataset.c]??'');$('cfgH').textContent='Rating del certificato';
+ if($('jibT'))$('jibT').innerHTML=`<tr><th>Andatura</th>${BN.map(b=>`<th>${b}</th>`).join('')}</tr>`+['bol','tra','pop'].map(sc=>`<tr><td>${SEC[sc]}</td>${S.jibInfo[sc].map(x=>{const v=Math.round((x.r-1)*1000)/10;return`<td><b class="${v>=0?'p-ok':'p-low'}">${v>=0?'+':'−'}${f(Math.abs(v),1)}%</b> <span class="note">${x.est?'stima':'misurato, '+x.n+' prove'}</span></td>`}).join('')}</tr>`).join('');
+ $('ptab').innerHTML=`<tr><th>TWS</th>${TWS.map(t=>`<th>${t} kn</th>`).join('')}</tr>`+ROWS.map(k=>`<tr><td>${RL[k]}</td>${TWS.map((_,i)=>`<td><input type="number" step="0.01" data-r="${k}" data-i="${i}" value="${CERT().polar[k][i]??''}" aria-label="${RL[k]} ${TWS[i]} nodi"></td>`).join('')}</tr>`).join('');
+ $('hName').textContent=S.boat.name||'Emma';$('hSub').textContent=[S.boat.sail,S.boat.model,CERT().gph?'APH '+String(CERT().gph).replace('.',','):''].filter(Boolean).join(' · ')+' · Race Lab'}
+document.querySelectorAll('[data-b]').forEach(i=>i.addEventListener('change',()=>{const k=i.dataset.b;S.boat[k]=i.type==='number'?+i.value:i.value;save();renderCert();comp()}));
+document.querySelectorAll('[data-c]').forEach(i=>i.addEventListener('change',()=>{const k=i.dataset.c;CERT()[k]=i.type==='number'?(i.value===''?null:+i.value):i.value;save();renderAll();comp()}));
+$('ptab').addEventListener('change',e=>{const t=e.target;if(!t.dataset.r)return;CERT().polar[t.dataset.r][+t.dataset.i]=t.value===''?null:+t.value;save();calc();renderAll()});
+$('pBtn').onclick=()=>{let ok=[];$('paste').value.split('\n').forEach(l=>{const tk=l.trim().split(/\s+/),nums=[];
+ while(tk.length&&nums.length<TWS.length){const v=parseFloat(tk[tk.length-1].replace(',','.').replace('°',''));if(isNaN(v))break;nums.unshift(v);tk.pop()}
+ if(nums.length<TWS.length)return;const lb=tk.join(' ').toLowerCase();let k=null;
+ if(/miglior/.test(lb))k='beatA';else if(/beat|bolin/.test(lb))k=/ang/.test(lb)?'beatA':'beatV';else if(/run|vmg poppa/.test(lb))k='runV';else if(/gybe|jibe|stramb|poppa/.test(lb))k='gybeA';else{const m=lb.match(/(52|60|75|90|110|120|135|150)/);if(m)k=m[1]}
+ if(k){CERT().polar[k]=nums;ok.push(RL[k])}});
+ $('pMsg').textContent=ok.length?'Importate: '+ok.join(', '):'Nessuna riga riconosciuta: controlla che ogni riga finisca con 9 numeri.';if(ok.length){save();renderAll()}};
+
+/* ---- dati ---- */
+$('dCopy').onclick=async()=>{const t=JSON.stringify(S);$('dTxt').value=t;try{await navigator.clipboard.writeText(t);toast('Backup copiato')}catch(e){$('dTxt').select();toast('Seleziona e copia il testo qui sotto')}};
+$('dLoad').onclick=()=>{try{const o=JSON.parse($('dTxt').value);if(!o.polar||!o.boat)throw 0;S=migrate(Object.assign({done:{},checks:{},sessions:[],race:{},fleet:[],crewList:[]},o));save();renderAll();calc();comp();toast('Dati ripristinati')}catch(e){toast('Testo di backup non valido')}};
+let armed=0;$('dReset').onclick=e=>{if(!armed){armed=1;e.target.textContent='Conferma: sovrascrivi tutto';setTimeout(()=>{armed=0;e.target.textContent="Ripristina dati d'esempio"},4000);return}
+ S=migrate(JSON.parse(JSON.stringify(SAMPLE)));save();renderAll();calc();comp();armed=0;e.target.textContent="Ripristina dati d'esempio";toast('Dati d\'esempio ripristinati')};
+
+/* ---- navigazione ---- */
+const BOAT=['bordo','target','virata','percorso'];
+const VIEWS=['bordo','target','virata','percorso','previsione','allenamenti','valutazioni','piano','regata','flotta','equipaggio','certificato','glossario','dati'];
+let lastV={barca:'bordo',analisi:'valutazioni'};try{const m=localStorage.getItem('emmaMode');if(m==='analisi'&&!location.hash)location.hash='valutazioni'}catch(e){}
+document.querySelectorAll('.mode button').forEach(b=>b.onclick=()=>{location.hash=lastV[b.dataset.mode]});
+function route(){const v=VIEWS.includes(location.hash.slice(1))?location.hash.slice(1):'bordo',m=BOAT.includes(v)?'barca':'analisi';lastV[m]=v;
+ document.body.classList.toggle('boat',m==='barca');document.querySelectorAll('.mode button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===m));try{localStorage.setItem('emmaMode',m)}catch(e){}
+ if(m==='barca')renderBoat();
+ VIEWS.forEach(x=>$('s-'+x).classList.toggle('on',x===v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+v));
+ requestAnimationFrame(()=>{drawPolar();drawTrend();drawX();drawEvT()})}
+window.addEventListener('hashchange',route);
+/* ---- flotta ---- */
+let flEdit=null;const FF=$('flF');
+const isT=m=>m!=='gph';
+function recv(b,m){const e=+CERT()[m],r=+b[m];if(!e||!r)return NaN;return m==='gph'||m==='tod'?e-r:3600*(r/e-1)}
+function renderFleet(){const m=$('flMet').value,L=+$('flLen').value||0,per=m==='gph'||m==='tod'?'mn':'h';
+ $('flLenN').textContent=m==='gph'||m==='tod'?`Prova di ${f(L,1)} miglia`:`Prova di ${f(L,1)} ore di regata`;
+ const rows=S.fleet.map(b=>({b,v:recv(b,m)})).filter(x=>isFinite(x.v)).sort((a,b)=>a.v-b.v),mx=Math.max(1,...rows.map(x=>Math.abs(x.v)));
+ $('flBars').innerHTML=rows.length?rows.map(({b,v})=>{const w=Math.abs(v)/mx*50,tot=v*L;
+  return`<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 10px;margin-top:10px"><span><b>${esc(b.name)}</b> <span class="note">${esc(b.sail||'')}</span></span><span class="${v>=0?'p-ok':'p-low'}" style="white-space:nowrap;font-weight:600">${v>=0?'riceve':'dà'} ${f(Math.abs(v),1)} s/${per} · ${ft(Math.abs(tot)).replace(/^0:/,'')} in prova</span></div>
+  <div class="bar" style="position:relative;height:16px"><i style="position:absolute;top:0;height:100%;${v>=0?'left:50%':'right:50%'};width:${w}%;background:${v>=0?'var(--teal)':'var(--red)'}"></i><i style="position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--ink)"></i></div>`}).join('')+
+  `<p class="note">A destra: Emma riceve tempo (l'avversario è più veloce sulla carta). A sinistra: Emma deve dare tempo e arrivare davanti di quel margine.</p>`
+  :'<p class="note">Aggiungi le barche della flotta con i dati del loro certificato.</p>';
+ $('flTab').innerHTML=`<tr><th>Barca</th><th>APH ToD</th><th>ToD B/P</th><th>ToT B/P</th><th>ToT gen.</th><th>Emma s/mn</th><th></th></tr>`+
+  [{...S.boat,...CERT(),id:0,name:S.boat.name+' (noi)'},...S.fleet].map(b=>{const g=recv(b,'gph');return`<tr><td>${esc(b.name)}</td><td>${f(b.gph,1)}</td><td>${f(b.tod,1)}</td><td>${f(b.totIn,4)}</td><td>${f(b.totOff,4)}</td><td class="${b.id?g>=0?'p-ok':'p-low':''}">${b.id?(g>=0?'+':'−')+f(Math.abs(g),1):'–'}</td>
+  <td>${b.id?`<button class="ghost" data-fe="${b.id}">Modifica</button> <button class="ghost" data-fd="${b.id}">Elimina</button>`:''}</td></tr>`}).join('');
+ $('aPick').innerHTML='<option value="">Inserimento manuale</option>'+S.fleet.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}
+FF.onsubmit=e=>{e.preventDefault();const o={id:flEdit||Date.now()};['name','sail'].forEach(k=>o[k]=FF[k].value);['gph','tod','totIn','totOff'].forEach(k=>o[k]=FF[k].value===''?null:+FF[k].value);
+ S.fleet=flEdit?S.fleet.map(b=>b.id===flEdit?o:b):[...S.fleet,o];flEdit=null;FF.reset();$('flBtn').textContent='Aggiungi barca';save();renderFleet();renderBrief();toast('Barca salvata')};
+$('flCancel').onclick=()=>{flEdit=null;FF.reset();$('flBtn').textContent='Aggiungi barca'};
+$('flTab').onclick=e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.fd){const id=+b.dataset.fd,old=S.fleet.find(x=>x.id===id);S.fleet=S.fleet.filter(x=>x.id!==id);save();renderFleet();renderBrief();toast(`${old.name} eliminata`);return}
+ const x=S.fleet.find(z=>z.id===+b.dataset.fe);flEdit=x.id;Object.keys(x).forEach(k=>{if(FF[k])FF[k].value=x[k]??''});$('flBtn').textContent='Salva modifiche';FF.scrollIntoView({behavior:'smooth'})};
+['flMet','flLen'].forEach(id=>$(id).addEventListener('input',renderFleet));
+$('aPick').onchange=()=>{const b=S.fleet.find(x=>x.id===+$('aPick').value);if(!b)return;const m=$('tMet').value,k=m;$('aName').value=b.name;$('aCoef').value=b[k]??'';comp()};
+/* ---- equipaggio ---- */
+function renderCrew(){$('crewL').innerHTML=S.crewList.length?S.crewList.map((c,i)=>`<div class="chk" style="cursor:default;align-items:center"><span class="pill">${esc(c.r)}</span><input value="${esc(c.n)}" data-cn="${i}" placeholder="Nome" aria-label="Nome ${esc(c.r)}" style="margin:0;flex:1;width:auto;height:auto;min-height:40px"><button class="ghost" data-cd="${i}" aria-label="Rimuovi">✕</button></div>`).join(''):'<p class="note">Nessun ruolo ancora.</p>';
+ $('tgt').innerHTML=tgtHTML();renderBrief()}
+function tgtHTML(){const tw=TWS;return`<tr><th>TWS</th><th>Bolina TWA</th><th>BSP</th><th>VMG</th><th>Poppa TWA</th><th>BSP</th><th>VMG</th></tr>`+
+  tw.map((t,i)=>{const p=C().polar,ub=p.beatV[i]/Math.cos(rad(p.beatA[i])),db=p.runV[i]/Math.cos(rad(180-p.gybeA[i]));
+  return`<tr><td><b>${t} kn</b></td><td>${f(p.beatA[i],1)}°</td><td><b>${f(ub)}</b></td><td>${f(p.beatV[i])}</td><td>${f(p.gybeA[i],0)}°</td><td><b>${f(db)}</b></td><td>${f(p.runV[i])}</td></tr>`}).join('')}
+$('crewL').oninput=e=>{const i=e.target.dataset.cn;if(i!=null){S.crewList[i].n=e.target.value;save();renderBrief()}};
+$('crewL').onclick=e=>{const i=e.target.dataset.cd;if(i!=null){S.crewList.splice(+i,1);save();renderCrew()}};
+$('crewF').onsubmit=e=>{e.preventDefault();const t=e.target;S.crewList.push({n:t.n.value,r:t.r.value});t.reset();save();renderCrew()};
+function renderBrief(){const r=S.race,b=S.boat,L=[];
+ L.push(`${b.name} ${b.sail||''}: briefing equipaggio`);
+ if(r.date){const d=Math.round((pdate(r.date)-pdate(today()))/864e5);L.push(`${r.name||'Regata'}: ${fdate(r.date)} (${d>=0?'tra '+d+' giorni':'passata'}), ${r.fmt}`)}
+ const cr=S.crewList.filter(c=>c.n);if(cr.length)L.push('','Ruoli:',...cr.map(c=>`• ${c.r}: ${c.n}`));
+ const wk=weakness().slice(0,3);L.push('','Dove lavoriamo (dati degli ultimi allenamenti):',...wk.map(x=>`• ${x.l}: ${isFinite(x.v)?(x.u==='m'?'−'+f(x.v,1)+' m':x.u==='/5'?f(x.v,1)+'/5':f(x.v,1)+'% della polare'):'da misurare'}`));
+ const nx=[...document.querySelectorAll('#plan .chk')].filter(l=>!l.querySelector('input').checked).slice(0,2).map(l=>'• '+l.querySelector('b').textContent+': '+l.querySelector('.note').textContent);
+ if(nx.length)L.push('','Prossime uscite:',...nx);
+ const ls=S.sessions[S.sessions.length-1];if(ls&&ls.notes)L.push('',`Dall'ultima uscita (${fdate(ls.date)}): ${ls.notes}`);
+ const p=C().polar,i=TWS.indexOf(10);{const pr=predict(+S.pred.tws,S.pred.sail);L.push('',`Previsione (${C(S.pred.sail).label}, ${S.pred.tws} nodi, ${course().length} lati): ${ft(pr.t)} reale, ${ft(pr.corr)} compensato.`)}L.push('',`Target ${C().label} a 10 nodi: bolina ${f(p.beatA[i],1)}° a ${f(p.beatV[i]/Math.cos(rad(p.beatA[i])))} kn, poppa ${f(p.gybeA[i],0)}° a ${f(p.runV[i]/Math.cos(rad(180-p.gybeA[i])))} kn.`);
+ const fl=S.fleet.map(x=>({x,v:recv(x,'gph')})).filter(z=>isFinite(z.v));if(fl.length)L.push('','Flotta (GPH):',...fl.map(({x,v})=>`• ${x.name}: ${v>=0?'riceviamo':'diamo'} ${f(Math.abs(v),1)} s/miglio`));
+ $('brief').textContent=L.join('\n')}
+$('brCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('brief').textContent);toast('Briefing copiato')}catch(e){const r=document.createRange();r.selectNodeContents($('brief'));getSelection().removeAllRanges();getSelection().addRange(r);toast('Testo selezionato: copialo')}};
+/* ---- configurazioni ---- */
+function renderCfgSel(){const o=Object.entries(S.cfgs).map(([k,c])=>`<option value="${k}">${esc(c.label)}</option>`).join('');
+ $('hCfg').innerHTML=o;$('hCfg').value=S.cfgOn;document.querySelectorAll('.cfgOpts').forEach(x=>{const v=x.value;x.innerHTML=o;x.value=v||S.cfgOn});$('pSail').value=S.pred.sail;
+ document.querySelectorAll('.lbG').forEach(x=>x.textContent=C('g').label);document.querySelectorAll('.lbF').forEach(x=>x.textContent=C('f').label);
+ $('xT').textContent=`${C('g').label} o ${C('f').label}?`}
+$('hCfg').onchange=()=>{S.cfgOn=$('hCfg').value;save();renderAll();calc();comp();toast('Configurazione: '+C().label)};
+/* ---- previsione ---- */
+function course(){const P=S.pred;if(P.mode==='wl'){const L=[];for(let i=0;i<(+P.laps||1);i++)L.push({d:+P.leg||1,k:'bol'},{d:+P.leg||1,k:'pop'});return L}
+ return String(P.custom).split('\n').map(l=>l.trim().replace(/,/g,'.').split(/\s+/)).filter(a=>+a[0]>0&&a[1]).map(a=>{const t=a[1].toLowerCase();return/^bol/.test(t)?{d:+a[0],k:'bol'}:/^pop/.test(t)?{d:+a[0],k:'pop'}:{d:+a[0],k:'twa',twa:Math.min(180,Math.abs(+t))}}).filter(x=>x.k!=='twa'||x.twa>0)}
+function legPlan(leg,tws,ck){const c=C(ck),p=c.polar,P=S.pred;let ang,bsp,vmg,man=0,ml=0,kind;
+ if(leg.k==='bol'){ang=row('beatA',tws,p);vmg=row('beatV',tws,p);bsp=vmg/Math.cos(rad(ang));man=Math.max(1,Math.round(leg.d*P.tpm));ml=+c.tackLoss||0;kind='Bolina'}
+ else if(leg.k==='pop'){ang=row('gybeA',tws,p);vmg=row('runV',tws,p);bsp=vmg/Math.cos(rad(180-ang));man=Math.max(1,Math.round(leg.d*P.gpm));ml=+c.gybeLoss||0;kind='Poppa'}
+ else{ang=leg.twa;bsp=target(tws,ang,p);vmg=bsp;kind='TWA '+ang+'°'}
+ const sail=leg.d/vmg*3600,manS=man*ml/(vmg*.5144);return{...leg,kind,ang,bsp,vmg,man,ml,sail,manS,t:sail+manS}}
+function predict(tws,ck){const legs=course().map(l=>legPlan(l,tws,ck)),sum=k=>legs.reduce((a,l)=>a+l[k],0),t=sum('t'),d=sum('d'),c=C(ck),rk=S.pred.rk,coef=+CERT()[rk],tod=rk==='gph'||rk==='tod';
+ return{legs,t,d,man:sum('manS'),coef,corr:tod?t-coef*d:t*coef}}
+const mmss=s=>ft(s).replace(/^0:/,'');
+function renderPredIn(){const P=S.pred;$('pMode').value=P.mode;$('pTws').value=P.tws;$('pRk').value=P.rk;$('pLeg').value=P.leg;$('pLaps').value=P.laps;$('pCustom').value=P.custom;$('pTpm').value=P.tpm;$('pGpm').value=P.gpm;
+ $('lTg').value=C('g').tackLoss??'';$('lTf').value=C('f').tackLoss??'';$('lGg').value=C('g').gybeLoss??'';$('lGf').value=C('f').gybeLoss??'';$('aTws').value=P.act.tws;
+ $('pWl').style.display=P.mode==='wl'?'':'none';$('pCu').style.display=P.mode==='wl'?'none':''}
+const PIN={pMode:'mode',pTws:'tws',pSail:'sail',pRk:'rk',pLeg:'leg',pLaps:'laps',pCustom:'custom',pTpm:'tpm',pGpm:'gpm'};
+Object.entries(PIN).forEach(([id,k])=>$(id).addEventListener('input',()=>{const el=$(id);S.pred[k]=el.type==='number'?+el.value:el.value;save();
+ if(['mode','leg','laps','custom'].includes(k)){$('pWl').style.display=S.pred.mode==='wl'?'':'none';$('pCu').style.display=S.pred.mode==='wl'?'none':'';renderActIn()}renderPred()}));
+[['lTg','g','tackLoss'],['lTf','f','tackLoss'],['lGg','g','gybeLoss'],['lGf','f','gybeLoss']].forEach(([id,c,k])=>$(id).addEventListener('input',()=>{C(c)[k]=+$(id).value;save();renderPred()}));
+function avgLoss(ck,k){const a=S.sessions.filter(s=>(s.sail||'g')===ck&&s[k]!=null).map(s=>s[k]);return a.length?a.reduce((x,y)=>x+y,0)/a.length:NaN}
+function renderPred(){const P=S.pred,tws=+P.tws||10,k=P.sail;if(tws<3){$('pRes').innerHTML=`<p class="warn">${windWarn(tws)}</p>`;$('pTab').innerHTML='';return}const r=predict(tws,k);
+ $('pLossN').textContent='Media dai tuoi allenamenti: '+['g'].map(c=>`virata ${isFinite(avgLoss(c,'tackLoss'))?f(avgLoss(c,'tackLoss'),1)+' m':'non misurata'}, strambata ${isFinite(avgLoss(c,'gybeLoss'))?f(avgLoss(c,'gybeLoss'),1)+' m':'non misurata'}`).join(' · ');
+ if(!r.legs.length){$('pRes').innerHTML='<p class="note">Aggiungi almeno un lato al percorso.</p>';$('pTab').innerHTML='';return}
+ $('pRes').innerHTML=`<div class="note">Tempo reale target con ${esc(C(k).label)}, ${f(tws,1)} nodi</div><div class="big">${ft(r.t)}</div>${windWarn(tws)?`<p class="warn">${windWarn(tws)}</p>`:''}
+ <div class="kv"><div>Compensato<b>${ft(r.corr)}</b></div><div>Distanza<b>${f(r.d,1)} mn</b></div><div>Di cui in manovre<b>${mmss(r.man)}</b></div><div>VMG media<b>${f(r.d/r.t*3600)} kn</b></div></div>`;
+ let cum=0;$('pTab').innerHTML=`<tr><th>Lato</th><th>Andatura</th><th>Miglia</th><th>TWA target</th><th>BSP target</th><th>VMG target</th><th>Manovre</th><th>Max perdita</th><th>Tempo lato</th><th>Alla boa</th></tr>`+
+  r.legs.map((l,i)=>{cum+=l.t;return`<tr><td>${i+1}</td><td>${l.kind}</td><td>${f(l.d,2)}</td><td>${f(l.ang,1)}°</td><td><b>${f(l.bsp)}</b></td><td>${f(l.vmg)}</td><td>${l.man?l.man+(l.k==='bol'?' virate':' strambate'):'–'}</td><td>${l.man?f(l.ml,1)+' m · '+f(l.ml/(l.vmg*.5144),1)+' s':'–'}</td><td><b>${mmss(l.t)}</b></td><td>${ft(cum)}</td></tr>`}).join('');
+ renderX(tws);renderAnalysis()}
+function renderX(tws){return;const g=predict(tws,'g'),fi=predict(tws,'f'),Lg=esc(C('g').label),Lf=esc(C('f').label),d=fi.corr-g.corr,best=d>=0?Lg:Lf;
+ const pc=(a,b)=>{const v=(a/b-1)*100;return`<b class="${v>=0?'p-ok':'p-low'}">${v>=0?'+':'−'}${f(Math.abs(v),1)}%</b>`};
+ const pg=C('g').polar,pf=C('f').polar;
+ $('xBox').innerHTML=`<div class="res" style="margin-top:0"><div class="note">A ${f(tws,1)} nodi su questo percorso conviene</div><div class="big" style="font-size:clamp(44px,7vw,72px)">${best}</div>
+ <p style="margin:0">di <b>${mmss(Math.abs(d))}</b> in tempo reale e compensato (stesso rating).</p></div>
+ <table style="margin-top:14px"><tr><th></th><th>${Lg}</th><th>${Lf}</th></tr>
+ <tr><td>Tempo reale</td><td>${ft(g.t)}</td><td>${ft(fi.t)}</td></tr><tr><td>Di cui manovre</td><td>${mmss(g.man)}</td><td>${mmss(fi.man)}</td></tr>
+ <tr><td>Compensato</td><td><b>${ft(g.corr)}</b></td><td><b>${ft(fi.corr)}</b></td></tr></table>
+ <h3>${Lf} rispetto a ${Lg} a ${f(tws,1)} nodi</h3>
+ <div class="kv"><div>VMG bolina${pc(row('beatV',tws,pf),row('beatV',tws,pg))}</div><div>Angolo bolina<b>${f(row('beatA',tws,pf)-row('beatA',tws,pg),1)}°</b></div><div>Velocità a 90°${pc(target(tws,90,pf),target(tws,90,pg))}</div>
+ <div>VMG poppa${pc(row('runV',tws,pf),row('runV',tws,pg))}</div><div>Rating<b>invariato</b></div><div>Perdita virata<b>${(C('f').tackLoss-C('g').tackLoss>=0?'+':'')+f(C('f').tackLoss-C('g').tackLoss,1)} m</b></div></div>
+ <p class="note">Con un solo certificato il ${Lf} non fa risparmiare rating: conviene solo quando in tempo reale va più forte, di solito con aria forte e tante virate. Le differenze di velocità vengono dai tuoi allenamenti col ${Lf} (dove mancano, da una stima: vedi Certificato ORC).</p>`;drawX()}
+function drawX(){return;const s=$('xov'),W=s.clientWidth,H=s.clientHeight;if(!W||!S.cfgs)return;const pts=[];for(let t=TWS[0];t<=TWS[TWS.length-1];t+=.5){const a=predict(t,'f').corr-predict(t,'g').corr;if(isFinite(a))pts.push([t,a])}if(!pts.length){s.innerHTML='';return}
+ const L=48,R=12,T=12,B=28,mx=Math.max(10,...pts.map(p=>Math.abs(p[1])))*1.1,x=t=>L+(t-TWS[0])/(TWS[TWS.length-1]-TWS[0])*(W-L-R),y=v=>T+(mx-v)/(2*mx)*(H-T-B);let h='';
+ const st=mx>120?60:mx>40?20:10;for(let v=-Math.floor(mx/st)*st;v<=mx;v+=st)h+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)" ${v===0?'stroke-width="2" stroke="var(--mut)"':''}/><text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v>0?'+':''}${v}s</text>`;
+ TWS.filter((t,i)=>W>=520||i%2==0).forEach(t=>h+=`<text x="${x(t)}" y="${H-8}" text-anchor="middle">${t} kn</text>`);
+ const d=pts.map((p,i)=>(i?'L':'M')+x(p[0]).toFixed(1)+' '+y(p[1]).toFixed(1)).join('');
+ h+=`<defs><clipPath id="cpU"><rect x="0" y="0" width="${W}" height="${y(0)}"/></clipPath><clipPath id="cpD"><rect x="0" y="${y(0)}" width="${W}" height="${H}"/></clipPath></defs>`;
+ h+=`<path d="${d}" fill="none" stroke="var(--teal)" stroke-width="3" clip-path="url(#cpU)"/><path d="${d}" fill="none" stroke="var(--red)" stroke-width="3" clip-path="url(#cpD)"/>`;
+ const tw=+S.pred.tws||10,cv=predict(tw,'f').corr-predict(tw,'g').corr;h+=`<line x1="${x(tw)}" x2="${x(tw)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><circle cx="${x(tw)}" cy="${y(cv)}" r="6" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>`;
+ for(let i=1;i<pts.length;i++)if(Math.sign(pts[i][1])!==Math.sign(pts[i-1][1])){const[a0,b0]=pts[i-1],[a1,b1]=pts[i],t=a0+(a1-a0)*(-b0)/(b1-b0);h+=`<text x="${x(t)+6}" y="${y(0)-8}" style="fill:var(--ink);font-weight:600">${f(t,1)} kn</text>`}
+ s.innerHTML=h}
+/* ---- confronto con il reale ---- */
+function renderActIn(){const cs=course(),A=S.pred.act;A.legs=cs.map((_,i)=>A.legs[i]||{t:'',n:'',l:''});
+ $('aIn').innerHTML=`<tr><th>Lato</th><th>Andatura</th><th>Tempo reale (mm:ss)</th><th>Virate/strambate</th><th>Perdita media (m)</th></tr>`+cs.map((l,i)=>`<tr><td>${i+1}</td><td>${l.k==='bol'?'Bolina':l.k==='pop'?'Poppa':'TWA '+l.twa+'°'}</td>
+ <td><input data-a="t" data-i="${i}" value="${esc(A.legs[i].t)}" inputmode="numeric" placeholder="12:30" style="width:90px"></td><td>${l.k==='twa'?'–':`<input data-a="n" data-i="${i}" type="number" value="${esc(A.legs[i].n)}">`}</td><td>${l.k==='twa'?'–':`<input data-a="l" data-i="${i}" type="number" step="0.5" value="${esc(A.legs[i].l)}">`}</td></tr>`).join('')}
+$('aIn').addEventListener('input',e=>{const t=e.target;if(!t.dataset.a)return;S.pred.act.legs[+t.dataset.i][t.dataset.a]=t.value;save();renderAnalysis()});
+$('aTws').addEventListener('input',()=>{S.pred.act.tws=$('aTws').value;save();renderAnalysis()});
+let AN=null;
+function analysis(){const P=S.pred,A=P.act,twsA=+A.tws||+P.tws||10,ref=predict(twsA,P.sail),rows=[];
+ ref.legs.forEach((l,i)=>{const a=A.legs[i]||{},ta=ps(a.t);if(!isFinite(ta)||ta<=0)return;const n=a.n===''||a.n==null?l.man:+a.n,ml=a.l===''||a.l==null?l.ml:+a.l,ms=l.vmg*.5144,manA=n*ml/ms,sailA=Math.max(1,ta-manA);
+  rows.push({i,l,ta,n,ml,d:ta-l.t,dMan:manA-l.manS,dSpd:(ta-manA)-l.sail,vp:l.sail/sailA*100})});
+ const sum=k=>rows.reduce((x,r)=>x+r[k],0);return{twsA,ref,rows,d:sum('d'),dMan:sum('dMan'),dSpd:sum('dSpd'),tgt:rows.reduce((x,r)=>x+r.l.t,0),real:sum('ta')}}
+const sg=v=>(v>=0?'+':'−')+mmss(Math.abs(v));
+function renderAnalysis(){const a=AN=analysis();if(!a.rows.length){$('aRes').innerHTML='<p class="note">Inserisci almeno il tempo di un lato per vedere il confronto.</p>';return}
+ const worst=[...a.rows].sort((x,y)=>y.d-x.d)[0],tips=[];
+ if(a.dMan>15)tips.push(`Le manovre costano ${mmss(a.dMan)} oltre il target: allena ${a.rows.some(r=>r.l.k==='bol'&&r.dMan>5)?'le virate':'le strambate'} e riduci il numero di bordi inutili.`);
+ a.rows.filter(r=>r.vp<97).forEach(r=>tips.push(`Lato ${r.i+1} (${r.l.kind}): VMG al ${f(r.vp,1)}% del target. ${r.l.k==='bol'?'Controlla angolo e regolazione del '+esc(C(S.pred.sail).label).toLowerCase()+'.':r.l.k==='pop'?'Lavora sugli angoli di poppa (quasi in poppa piena) e sul J1 a farfalla.':'Verifica la vela e la regolazione al lasco.'}`));
+ if(a.d<=0)tips.push('Sei sotto il tempo target: alza l\'asticella aumentando il vento previsto o riducendo la perdita in virata.');
+ const w=v=>Math.min(100,Math.abs(v)/Math.max(1,Math.abs(a.dMan)+Math.abs(a.dSpd))*100);
+ $('aRes').innerHTML=`<div class="grid" style="margin-top:14px"><div class="res" style="margin-top:0"><div class="note">Rispetto al target (vento ${f(a.twsA,1)} nodi, ${esc(C(S.pred.sail).label)})</div><div class="big"><span class="${a.d<=0?'p-ok':'p-low'}">${sg(a.d)}</span></div>
+ <div class="kv"><div>Target<b>${ft(a.tgt)}</b></div><div>Reale<b>${ft(a.real)}</b></div><div>Peggior lato<b>${worst.i+1} · ${sg(worst.d)}</b></div></div></div>
+ <div><div style="display:flex;justify-content:space-between"><span>Manovre</span><b>${sg(a.dMan)}</b></div><div class="bar"><i style="width:${w(a.dMan)}%;background:${a.dMan>0?'var(--red)':'var(--teal)'}"></i></div>
+ <div style="display:flex;justify-content:space-between"><span>Velocità e tattica</span><b>${sg(a.dSpd)}</b></div><div class="bar"><i style="width:${w(a.dSpd)}%;background:${a.dSpd>0?'var(--red)':'var(--teal)'}"></i></div>
+ ${tips.map(t=>`<p style="margin:6px 0">${t}</p>`).join('')}</div></div>
+ <div class="scroll"><table style="margin-top:12px"><tr><th>Lato</th><th>Andatura</th><th>Target</th><th>Reale</th><th>Scarto</th><th>Manovre</th><th>Velocità/tattica</th><th>VMG vs target</th></tr>
+ ${a.rows.map(r=>`<tr><td>${r.i+1}</td><td>${r.l.kind}</td><td>${mmss(r.l.t)}</td><td>${mmss(r.ta)}</td><td class="${r.d<=0?'p-ok':'p-low'}"><b>${sg(r.d)}</b></td><td>${sg(r.dMan)}${r.l.man?` <span class="note">(${r.n}×${f(r.ml,1)} m)</span>`:''}</td><td>${sg(r.dSpd)}</td><td class="${cls(r.vp)}">${f(r.vp,1)}%</td></tr>`).join('')}</table></div>`}
+$('aClr').onclick=()=>{S.pred.act={tws:'',legs:[]};save();renderPredIn();renderActIn();renderAnalysis()};
+$('aSave').onclick=()=>{const a=AN;if(!a||!a.rows.length){toast('Inserisci prima i tempi reali');return}
+ S.preds.unshift({id:Date.now(),date:today(),sail:S.pred.sail,tws:+S.pred.tws,twsA:a.twsA,legs:a.rows.length,tgt:a.tgt,real:a.real,dMan:a.dMan,dSpd:a.dSpd});save();renderPredList();toast('Confronto salvato')};
+$('aSes').onclick=()=>{const a=AN;if(!a||!a.rows.length){toast('Inserisci prima i tempi reali');return}
+ const runs=a.rows.map(r=>{const v=r.l.vmg*r.vp/100;return[Math.round(r.l.ang),+(r.l.k==='bol'?v/Math.cos(rad(r.l.ang)):r.l.k==='pop'?v/Math.cos(rad(180-r.l.ang)):v).toFixed(2),a.twsA]});
+ const B=a.rows.filter(r=>r.l.k==='bol'),G=a.rows.filter(r=>r.l.k==='pop'),avg=(L,k)=>L.length?L.reduce((x,r)=>x+r[k],0)/L.length:null;
+ S.sessions.push({id:Date.now(),date:today(),type:'Regata simulata',sail:S.pred.sail,dur:+(a.real/3600).toFixed(1),tws:a.twsA,sea:'Poco mosso',crew:null,runs,tacks:B.reduce((x,r)=>x+r.n,0),tackLoss:B.length?+avg(B,'ml').toFixed(1):null,gybes:G.reduce((x,r)=>x+r.n,0),gybeLoss:G.length?+avg(G,'ml').toFixed(1):null,start:null,
+  notes:`Da previsione: scarto ${sg(a.d)} (manovre ${sg(a.dMan)}, velocità ${sg(a.dSpd)}). Velocità stimate dai tempi dei lati.`});
+ S.sessions.sort((x,y)=>x.date<y.date?-1:1);save();renderAll();toast('Allenamento creato nel registro')};
+function renderPredList(){$('aList').innerHTML=S.preds.length?S.preds.map(p=>`<div class="card"><h4>${esc(fdate(p.date))} · ${esc(C(p.sail).label)} · ${f(p.twsA,1)} nodi</h4>
+ <div class="note">${p.legs} lati · target ${ft(p.tgt)} · reale ${ft(p.real)} · <b class="${p.real-p.tgt<=0?'p-ok':'p-low'}">${sg(p.real-p.tgt)}</b> (manovre ${sg(p.dMan)}, velocità ${sg(p.dSpd)})</div>
+ <div class="row" style="margin-top:8px"><button class="ghost" data-pd="${p.id}">Elimina</button></div></div>`).join(''):'<p class="note">Nessun confronto salvato.</p>'}
+$('aList').onclick=e=>{const id=+e.target.dataset.pd;if(id){S.preds=S.preds.filter(p=>p.id!==id);save();renderPredList()}};
+/* ---- valutazioni ---- */
+const clamp=v=>Math.max(0,Math.min(10,v));
+const GR=v=>v>=8.5?'Ottima':v>=7?'Buona':v>=5.5?'Sufficiente':'Da migliorare';
+function evalS(s){const st=sesStats(s),sp=[],mn=[],c=[];
+ ['bol','tra','pop'].forEach(k=>{if(isFinite(st[k])){const o={k,l:'Velocità '+SEC[k].toLowerCase(),v:clamp((st[k]-60)/4),raw:f(st[k],1)+'% polare'};sp.push(o);c.push(o)}});
+ if(s.tackLoss!=null&&s.tacks){const o={k:'vir',l:'Virate',v:clamp(10-(s.tackLoss-6)*.5),raw:`${s.tacks} × −${f(s.tackLoss,1)} m`};mn.push(o);c.push(o)}
+ if(s.gybeLoss!=null&&s.gybes){const o={k:'str',l:'Strambate',v:clamp(10-(s.gybeLoss-8)*.5),raw:`${s.gybes} × −${f(s.gybeLoss,1)} m`};mn.push(o);c.push(o)}
+ let pa=null;if(s.start){pa={k:'par',l:'Partenze',v:clamp(s.start*2),raw:s.start+'/5'};c.push(pa)}
+ const av=a=>a.reduce((x,y)=>x+y.v,0)/a.length,G=[];if(sp.length)G.push([.5,av(sp)]);if(mn.length)G.push([.3,av(mn)]);if(pa)G.push([.2,pa.v]);
+ const tot=G.length?G.reduce((x,g)=>x+g[0]*g[1],0)/G.reduce((x,g)=>x+g[0],0):NaN;return{c,tot,st}}
+const TIP={bol:'Velocità di bolina sotto target: lavora su angolo e regolazione della vela di prua',tra:'Al traverso/lasco la barca non rende: prova le regolazioni a 90°, 110° e 120°',pop:'In poppa la VMG è bassa: cerca gli angoli di strambata del certificato',vir:'Le virate costano troppi metri: ripeti le virate in serie con il conteggio a voce',str:'Strambate lente: coordinare trimmer e tailer è la priorità',par:'Partenze da migliorare: allena il time on distance sulla linea'};
+function judge(s,e,prev){const out=[],c=[...e.c].sort((a,b)=>b.v-a.v);if(!c.length)return['Non valutabile: mancano velocità con angolo e manovre misurate. Resta nel registro come storico.'];
+ if(s.rel==='bassa')out.push('<b>Affidabilità bassa:</b> voto solo indicativo, escluso dalla media.');if(s.src==='Registro 2026'&&s.runs&&s.runs.length)out.push('Velocità da SOG istantanea o massima (non media nell\'acqua): le percentuali tendono a essere ottimistiche nei picchi e pessimistiche con log fermo.');
+ const best=c[0],worst=c[c.length-1];if(best.v>=5)out.push(`<b>Punto forte:</b> ${best.l.toLowerCase()} (${esc(best.raw)}, ${f(best.v,1)}/10).`);
+ if(worst!==best&&worst.v<8)out.push(`<b>Da migliorare:</b> ${worst.l.toLowerCase()} (${esc(worst.raw)}, ${f(worst.v,1)}/10). ${TIP[worst.k]}: esercizio consigliato "${DR[worst.k][0][0]}".`);
+ if(prev&&isFinite(prev.tot)&&isFinite(e.tot)){const d=e.tot-prev.tot;out.push(Math.abs(d)<.3?'Livello stabile rispetto all\'uscita precedente.':d>0?`In crescita di ${f(d,1)} punti rispetto all'uscita precedente.`:`In calo di ${f(-d,1)} punti rispetto all'uscita precedente.`)}
+ const ctx=[];if(s.tws>=16)ctx.push('vento forte');if(s.tws<8)ctx.push('vento leggero');if(/Mosso|Onda/.test(s.sea||''))ctx.push('mare formato');
+ if(ctx.length)out.push(`Condizioni impegnative (${ctx.join(', ')}): il voto va letto tenendone conto.`);
+ if(s.wsrc&&s.wsrc!=='Strumenti di bordo')out.push(`${{'Riferito':'Vento riferito a memoria','Ricostruito da vento apparente':'Vento reale ricostruito dal vento apparente','Open-Meteo':'Vento dal modello Open-Meteo','Windfinder':'Vento da Windfinder','Windy':'Vento da Windy','Stima':'Vento stimato'}[s.wsrc]||'Vento da '+esc(s.wsrc)}, non misurato a bordo: le percentuali sulla polare sono indicative.`);return out}
+function renderEval(){const L=S.sessions.map(s=>({s,e:evalS(s)}));
+ const ok=L.filter(x=>isFinite(x.e.tot)&&x.s.rel!=='bassa'),av=a=>a.length?a.reduce((x,y)=>x+y.e.tot,0)/a.length:NaN,l5=av(ok.slice(-5)),p5=av(ok.slice(-10,-5));
+ const cnt={};ok.forEach(x=>x.e.c.forEach(c=>{(cnt[c.k]=cnt[c.k]||[]).push(c.v)}));const wk=Object.entries(cnt).map(([k,a])=>[k,a.reduce((x,y)=>x+y,0)/a.length]).sort((a,b)=>a[1]-b[1])[0];
+ $('evSum').innerHTML=ok.length?`<div class="note">Media delle ultime ${Math.min(5,ok.length)} uscite</div><div class="big">${f(l5,1)}<small>/10</small></div><p style="margin:0"><b>${GR(l5)}</b>${isFinite(p5)?` · ${l5-p5>=0?'+':'−'}${f(Math.abs(l5-p5),1)} rispetto alle 5 precedenti`:''}</p>
+  ${CERT().gph===612.4?'<p style="margin:8px 0 0"><b class="p-low">Attenzione:</b> la polare è ancora provvisoria (valori d\'esempio ridotti sui target del tuo archivio). Inserisci il certificato di Emma: i voti di velocità diventeranno precisi.</p>':''}<div class="kv"><div>Uscite affidabili valutate<b>${ok.length} di ${L.length}</b></div><div>Migliore<b>${f(Math.max(...ok.map(x=>x.e.tot)),1)}</b></div>${wk?`<div>Area più debole<b>${{bol:'Bolina',tra:'Traverso',pop:'Poppa',vir:'Virate',str:'Strambate',par:'Partenze'}[wk[0]]}</b></div>`:''}</div>`
+  :'<p class="note">Nessuna uscita da valutare: registra un allenamento.</p>';
+ $('evList').innerHTML=L.map((x,i)=>({...x,prev:i?L[i-1].e:null})).reverse().map(({s,e,prev})=>{const pc=prev?Object.fromEntries(prev.c.map(c=>[c.k,c.v])):{};
+  return`<div class="card"><div class="grid evg">
+  <div><h4>${esc(fdate(s.date))} · ${esc(s.type)}</h4><div class="note">${esc(C(s.sail||'g').label)} · ${f(s.tws,1)} nodi${s.wsrc?' ('+esc(s.wsrc)+')':''} · ${esc(s.sea||'')}</div>
+   <div class="big" style="font-size:clamp(52px,7vw,76px)"><span class="${e.tot>=7?'p-ok':e.tot>=5.5?'p-mid':'p-low'}">${f(e.tot,1)}</span><small>/10</small></div><b>${isFinite(e.tot)?GR(e.tot):'Non valutabile'}</b>
+   <p style="margin:6px 0 0"><span class="pill">Affidabilità ${esc(s.rel||'alta')}</span></p>${s.notes?`<p class="note" style="margin:8px 0 0">${esc(s.notes)}</p>`:''}
+   ${s.skVote?`<p class="note" style="margin:6px 0 0">Voto skipper: <b>${esc(s.skVote)}/10</b></p>`:''}</div>
+  <div>${e.c.map(c=>{const d=pc[c.k]!=null?c.v-pc[c.k]:null;return`<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span>${c.l} <span class="note">${esc(c.raw)}</span></span><b>${f(c.v,1)}${d!=null&&Math.abs(d)>=.1?` <span class="${d>0?'p-ok':'p-low'}" style="font-weight:600">${d>0?'▲':'▼'}${f(Math.abs(d),1)}</span>`:''}</b></div><div class="bar"><i style="width:${c.v*10}%;background:${c.v>=7?'var(--teal)':c.v>=5.5?'var(--gold)':'var(--red)'}"></i></div>`}).join('')}
+   ${judge(s,e,prev).map(t=>`<p style="margin:6px 0">${t}</p>`).join('')}
+   <div class="cols evc"><label>Giudizio dello skipper<textarea data-ev="${s.id}" style="font-family:Barlow,sans-serif;font-size:16px;min-height:60px">${esc(s.skEval||'')}</textarea></label><label>Voto skipper<input data-evv="${s.id}" type="number" min="1" max="10" step="0.5" value="${esc(s.skVote??'')}"></label></div>
+  </div></div></div>`}).join('');drawEvT()}
+$('evList').addEventListener('change',e=>{const t=e.target,id=+(t.dataset.ev||t.dataset.evv);if(!id)return;const s=S.sessions.find(x=>x.id===id);if(!s)return;
+ if(t.dataset.ev)s.skEval=t.value;else s.skVote=t.value===''?null:+t.value;save();renderEval();toast('Valutazione salvata')});
+function drawEvT(){const s=$('evT'),W=s.clientWidth,H=s.clientHeight;if(!W)return;const L=S.sessions.map(x=>({d:x.date,v:evalS(x).tot,lo:x.rel==='bassa'})).filter(x=>isFinite(x.v));
+ const l=34,r=14,t=12,b=30,x=i=>l+(L.length<2?(W-l-r)/2:i*(W-l-r)/(L.length-1)),y=v=>t+(10-v)*(H-t-b)/10;let h='';
+ [0,2,4,6,8,10].forEach(v=>h+=`<line x1="${l}" x2="${W-r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${l-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`);
+ if(!L.length){s.innerHTML=h;return}
+ if(W>=520)L.forEach((p,i)=>{if(L.length<8||i%Math.ceil(L.length/7)==0)h+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle">${esc(pdate(p.d).toLocaleDateString('it-IT',{day:'numeric',month:'short'}))}</text>`});
+ h+=`<path d="${L.map((p,i)=>(i?'L':'M')+x(i)+' '+y(p.v)).join('')}" fill="none" stroke="var(--teal)" stroke-width="3"/>`+L.map((p,i)=>`<circle cx="${x(i)}" cy="${y(p.v)}" r="5" fill="${p.lo?'var(--bg)':p.v>=7?'var(--teal)':p.v>=5.5?'var(--gold)':'var(--red)'}" style="stroke:${p.lo?'var(--mut)':'var(--bg)'}" stroke="var(--bg)" stroke-width="2"><title>${f(p.v,1)}/10</title></circle>`).join('');s.innerHTML=h}
+
+/* ---- glossario ---- */
+const GL=[
+['Vento',[
+['TWS','True Wind Speed','Velocità del vento reale, quello che soffia sul campo di regata (in nodi). È il vento usato dal certificato ORC per i target.'],
+['TWA','True Wind Angle','Angolo tra la prua e il vento reale (0° = prua al vento, 180° = vento in poppa).'],
+['TWD','True Wind Direction','Direzione geografica da cui arriva il vento reale (es. 0° = da Nord, tramontana).'],
+['AWS','Apparent Wind Speed','Velocità del vento apparente, quello che senti a bordo: somma del vento reale e del vento generato dal moto della barca.'],
+['AWA','Apparent Wind Angle','Angolo del vento apparente rispetto alla prua. È sempre più stretto del TWA quando la barca si muove.'],
+['Vento ricostruito','Vento reale calcolato','TWS e TWA calcolati da AWS, AWA e velocità della barca. Senza correzione per la corrente: valori indicativi.'],
+['Raffiche','Gust','Picchi di vento di pochi secondi, più forti del vento medio.'],
+['Open-Meteo','Modello meteo','Archivio di vento orario calcolato da modelli numerici, non misurato. Usato quando a bordo il dato mancava. Di solito sottostima la brezza in costa.'],
+['Windfinder / Windy','Servizi meteo','Siti di previsioni e osservazioni del vento. Lo storico per Castellammare non è disponibile gratuitamente.']]],
+['Barca e strumenti',[
+['BSP','Boat Speed','Velocità della barca nell\'acqua: la velocità che l\'app confronta con la polare.'],
+['STW','Speed Through Water','Velocità nell\'acqua letta dal log. Equivale a BSP. Se il log segna 0 o è starato, il dato non è affidabile.'],
+['SOG','Speed Over Ground','Velocità sul fondo, dal GPS. Include la corrente: può essere più alta o più bassa della STW.'],
+['COG','Course Over Ground','Rotta effettiva sul fondo, dal GPS.'],
+['HDG','Heading','Prua bussola: dove punta la barca.'],
+['VMG','Velocity Made Good','Velocità utile verso il vento (in bolina) o via dal vento (in poppa): BSP × coseno del TWA. È ciò che conta per arrivare prima alla boa.'],
+['Sbandamento','Heel','Inclinazione laterale della barca, in gradi.'],
+['B&G','Strumentazione','Marca degli strumenti di bordo di Emma (vento, log, GPS).'],
+['Log','Solcometro','Strumento che misura la velocità nell\'acqua (STW).'],
+['Mure','Lato del vento','Mure a dritta o a sinistra: il lato da cui il vento entra in barca. Cambio di mure = virata o strambata.']]],
+['Vele',[
+['J1 MFS','Vela di prua','L\'unica vela di prua di Emma: 26,05 m², LP 3,73 m. È quella del certificato.'],
+['Spi / Gennaker','Vele portanti','Vele grandi per le andature larghe: lo spi è simmetrico con tangone, il gennaker asimmetrico.']]],
+['Certificato ORC e regata',[
+['ORC','Offshore Racing Congress','Ente che calcola il rating delle barche da regata con un modello di velocità (VPP).'],
+['VPP','Velocity Prediction Program','Programma ORC che calcola quanto dovrebbe andare la barca a ogni vento e angolo: da qui vengono le polari e i target.'],
+['Polare','Tabella delle velocità','Velocità prevista della barca per ogni TWS e TWA. % polare = velocità reale ÷ velocità target × 100.'],
+['Target','Obiettivo','Velocità, angolo o VMG che la polare del certificato prevede in quelle condizioni.'],
+['Beat angle / Beat VMG','Bolina ottimale','Angolo di bolina e VMG migliori secondo il certificato.'],
+['Gybe angle / Run VMG','Poppa ottimale','Angolo di poppa e VMG migliori secondo il certificato.'],
+['APH','All Purpose Handicap','Nel certificato Club è il compenso generico in secondi per miglio (Emma: 621,1). Più è basso, più la barca è veloce. Nell\'app è il campo GPH/APH.'],
+['GPH','General Purpose Handicap','Equivalente dell\'APH nei certificati ORC International.'],
+['ORC Club','Certificato Club','Certificato ORC per regate di club, con dati in parte dichiarati dall\'armatore. È quello di Emma.'],
+['Non Spin / HSF','Senza spinnaker','Certificato calcolato senza vele da poppa: Emma regata solo con randa e una vela di prua.'],
+['Fiocchi 1','Limite vele','Sul certificato di Emma: una sola vela di prua a bordo in regata, inferita sullo strallo.'],
+['Peso equipaggio','Limite del certificato','Emma: massimo 300 kg dichiarati, minimo 170 kg.'],
+['CDL','Class Division Length','Lunghezza teorica usata dall\'ORC per dividere le barche in classi.'],
+['ToT','Time on Time','Coefficiente per il compensato: tempo compensato = tempo reale × ToT.'],
+['ToD','Time on Distance','Secondi per miglio per il compensato: tempo compensato = tempo reale − ToD × miglia.'],
+['Bolina/Poppa','Percorso a bastone','Coefficienti del certificato per regate a bastone: Emma ToD 775,0 s/mn, ToT 0,7742.'],
+['Compenso generico','Percorso misto','Coefficienti per percorsi costieri o misti: Emma ToD 621,1 s/mn, ToT 0,9660.'],
+['Triple Number','Tre coefficienti','ToT per vento leggero, medio e forte. Non presente nel certificato Club di Emma.'],
+['Tempo compensato','Corrected time','Tempo reale corretto con il rating: decide la classifica.'],
+['Bastone','Windward/Leeward (W/L)','Percorso con boa di bolina e boa di poppa, ripetuto per più giri.'],
+['Layline','Linea di virata','Rotta limite da cui si arriva alla boa senza altre virate.'],
+['LNI','Lega Navale Italiana','Associazione che organizza le regate di club, come quella del 21/06 a Castellammare.'],
+['ITA-MM26','Numero velico','Numero velico di Emma.'],
+['Time on distance (esercizio)','Partenza','Esercizio di partenza: arrivare sulla linea a piena velocità esattamente al via.']]],
+['Unità di misura',[
+['kn','Nodi','Miglia nautiche all\'ora (1 kn = 1,852 km/h = 0,514 m/s).'],
+['NM / mn','Miglio nautico','1.852 metri.'],
+['s/mn','Secondi per miglio','Unità del GPH e del ToD.'],
+['s/h','Secondi per ora','Tempo dato o ricevuto con il ToT per ogni ora di regata.'],
+['h:mm:ss / mm:ss','Tempi','Ore, minuti e secondi.'],
+['m (perdita)','Metri persi','Distanza persa verso la boa in una virata o strambata rispetto a non manovrare.'],
+['°','Gradi','Angoli di vento e di rotta.']]],
+['Legende dell\'app',[
+['Bolina / Traverso / Poppa','Settori di andatura','Nell\'app: bolina sotto 70° di TWA, traverso e lasco da 70° a 125°, poppa oltre 125°.'],
+['Leggero / Medio / Forte','Fasce di vento','Sotto 9 nodi, da 9 a 14 nodi, oltre 14 nodi.'],
+['4–24 nodi','Campo del certificato','La polare di Emma va da 4 a 24 nodi di vento reale. Fuori da questo campo i target sono stimati.'],
+['Colore blu','≥ 98% della polare','A target. Nei voti: 7 o più.'],
+['Colore oro','94–98% della polare','Vicino al target. Nei voti: da 5,5 a 7.'],
+['Colore rosso','< 94% della polare','Sotto target. Nei voti: meno di 5,5. Nei tempi: tempo perso.'],
+['Voto /10','Valutazione uscita','Velocità 50% (60% della polare = 0, 100% = 10), manovre 30%, partenze 20%.'],
+['Ottima / Buona / Sufficiente / Da migliorare','Giudizio','Voto da 8,5 in su / da 7 / da 5,5 / sotto 5,5.'],
+['▲ ▼','Variazione','Miglioramento o peggioramento rispetto all\'uscita precedente.'],
+['Affidabilità alta / media / bassa','Qualità dei dati','Bassa: dati incerti (vento ambiguo, log fermo, picchi istantanei). Le uscite a bassa affidabilità non entrano nella media.'],
+['Cerchio vuoto','Grafici','Uscita o punto a bassa affidabilità.'],
+['Riceve / dà','Flotta','Emma riceve tempo da una barca più veloce sulla carta, ne dà a una più lenta.']]]];
+function renderGloss(){const q=($('gq').value||'').trim().toLowerCase();let h='';
+ GL.forEach(([cat,items],ci)=>{const it=items.filter(x=>!q||x.join(' ').toLowerCase().includes(q));if(!it.length)return;
+  h+=`<h3 id="g${ci}">${esc(cat)}</h3><table class="stack gt"><thead><tr><th>Sigla</th><th>Nome</th><th>Significato</th></tr></thead><tbody>${it.map(x=>`<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td></tr>`).join('')}</tbody></table>`});
+ $('gList').innerHTML=h||'<p class="note">Nessuna sigla trovata.</p>'}
+$('gNav').innerHTML=GL.map(([c],i)=>`<button class="ghost" data-g="${i}" style="flex:none">${esc(c)}</button>`).join('');
+$('gNav').onclick=e=>{const i=e.target.dataset.g;if(i!=null){$('gq').value='';renderGloss();$('g'+i)?.scrollIntoView({behavior:'smooth'})}};
+$('gq').addEventListener('input',renderGloss);renderGloss();
+/* ---- in barca ---- */
+function renderBoat(){const tws=+$('tTws').value,p=C().polar,L=C().label;
+ $('tgH').textContent='Target '+L;$('tgW').innerHTML=windWarn(tws)?`<p class="warn">${windWarn(tws)}</p>`:'';if(!(tws>=3)){$('tgCards').innerHTML='';$('tgtB').innerHTML=tgtHTML();renderPercorso();return}
+ const ua=row('beatA',tws,p),uv=row('beatV',tws,p),da=row('gybeA',tws,p),dv=row('runV',tws,p);
+ const card=(h,items)=>`<div class="tcard"><h4>${h}</h4><div class="kv">${items.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div></div>`;
+ $('tgCards').innerHTML=card('Bolina',[['TWA',f(ua,1)+'°'],['BSP',f(uv/Math.cos(rad(ua)))],['VMG',f(uv)]])+card('Traverso 90°',[['BSP',f(target(tws,90,p))],['A 110°',f(target(tws,110,p))]])+card('Poppa',[['TWA',f(da,0)+'°'],['BSP',f(dv/Math.cos(rad(180-da)))],['VMG',f(dv)]]);
+ $('tgtB').innerHTML=tgtHTML();renderPercorso()}
+function renderPercorso(){const card=(h,items)=>`<div class="tcard"><h4>${h}</h4><div class="kv">${items.map(([k,v])=>`<div>${k}<b>${v}</b></div>`).join('')}</div></div>`;
+ const P=S.pred;if(!(+P.tws>=3)){$('prH').innerHTML=`<p class="warn">${windWarn(+P.tws)}</p>`;$('prL').innerHTML='';return}const r=predict(+P.tws,P.sail);
+ $('prH').innerHTML=`<b>${P.mode==='wl'?`Bastone ${P.laps} giri da ${f(+P.leg,1)} mn`:'Percorso personalizzato'}</b> · vento previsto ${f(+P.tws,1)} nodi · ${esc(C(P.sail).label)} · arrivo target <b>${ft(r.t)}</b>`;
+ let cum=0;$('prL').innerHTML=r.legs.map((l,i)=>{cum+=l.t;return card(`Lato ${i+1} · ${l.kind} · ${f(l.d,2)} mn`,[['TWA',f(l.ang,1)+'°'],['BSP',f(l.bsp)],['Tempo lato',mmss(l.t)],['Alla boa',ft(cum)],...(l.man?[[l.k==='bol'?'Virate':'Strambate',l.man+' × max '+f(l.ml,0)+' m']]:[])])}).join('<div style="height:12px"></div>')||'<p class="note">Imposta il percorso in Analisi → Previsione.</p>'}
+$('tTws').addEventListener('input',renderBoat);
+/* ---- perdita in virata ---- */
+function vCalc(){const a=+$('vPre').value,b=+$('vMid').value,t=+$('vSec').value,m=Math.max(0,(a-b)*.5144*t),sec=a>0?m/(a*.5144):NaN,sv=$('vK').value==='s';
+ const g=m<=(sv?20:15)?['Ottima','p-ok']:m<=(sv?30:25)?['Buona','p-ok']:m<=40?['Da migliorare','p-mid']:['Troppo lenta','p-low'];
+ $('vLbl').textContent=sv?'Metri persi nella strambata':'Metri persi nella virata';
+ $('vM').innerHTML=isFinite(m)&&t>0?`<span class="${g[1]}">${f(m,0)}</span><small> m</small>`:'–';
+ $('vKv').innerHTML=`<div>Tempo perso<b>${f(sec,1)} s</b></div><div>Giudizio<b class="${g[1]}">${g[0]}</b></div>`;return m}
+['vPre','vMid','vSec','vK'].forEach(id=>$(id).addEventListener('input',vCalc));
+let vT0=null,vInt=null;$('vClock').onclick=()=>{if(vT0==null){vT0=Date.now();$('vClock').textContent='Ferma cronometro · 0 s';$('vClock').classList.add('red');vInt=setInterval(()=>{$('vClock').textContent='Ferma cronometro · '+Math.round((Date.now()-vT0)/1000)+' s'},250)}
+ else{clearInterval(vInt);$('vSec').value=Math.round((Date.now()-vT0)/1000);vT0=null;$('vClock').textContent='Avvia cronometro';$('vClock').classList.remove('red');vCalc()}};
+function vRender(){const L=S.manDraft||[];if(!L.length){$('vList').innerHTML='';return}
+ const g=k=>L.filter(x=>x.k===k),av=a=>a.reduce((x,y)=>x+y.m,0)/a.length,V=g('v'),St=g('s');
+ $('vList').innerHTML=`<p style="margin:0">${V.length?`<b>${V.length} ${V.length===1?'virata':'virate'}</b>, media ${f(av(V),0)} m`:''}${V.length&&St.length?' · ':''}${St.length?`<b>${St.length} ${St.length===1?'strambata':'strambate'}</b>, media ${f(av(St),0)} m`:''}</p><p class="note">${L.map(x=>(x.k==='v'?'V ':'S ')+f(x.m,0)+' m').join(' · ')}</p><p class="note">Al rientro le trovi già nel modulo Allenamenti (numero e perdita media).</p>`}
+function vToForm(){const L=S.manDraft||[],V=L.filter(x=>x.k==='v'),St=L.filter(x=>x.k==='s'),av=a=>+(a.reduce((x,y)=>x+y.m,0)/a.length).toFixed(1);
+ if(V.length){F.tacks.value=V.length;F.tackLoss.value=av(V)}if(St.length){F.gybes.value=St.length;F.gybeLoss.value=av(St)}}
+$('vAdd').onclick=()=>{const m=vCalc();if(!isFinite(m)||!(+$('vSec').value>0)){toast('Inserisci VMG e durata');return}(S.manDraft=S.manDraft||[]).push({k:$('vK').value,m:+m.toFixed(1)});save();vRender();vToForm();toast(($('vK').value==='s'?'Strambata':'Virata')+' annotata: '+f(m,0)+' m')};
+$('vClr').onclick=()=>{S.manDraft=[];save();vRender();toast('Manovre annotate svuotate')};
+function renderAll(){vCalc();vRender();renderBoat();renderDraft();renderEval();renderPredList();renderCfgSel();renderPredIn();renderActIn();renderPred();renderFleet();renderCrew();renderCert();renderList();renderWeak();renderPlan();renderCheck();renderBrief();drawTrend();drawPolar()}
+const roE=new ResizeObserver(()=>drawEvT());roE.observe($('evT'));const roX=new ResizeObserver(()=>drawX());roX.observe($('xov'));const roP=new ResizeObserver(drawPolar);roP.observe($('pol'));const roT=new ResizeObserver(drawTrend);roT.observe($('trend'));
+resetForm();renderAll();calc();comp();route();save();
+}
+if('serviceWorker'in navigator&&location.protocol==='https:'&&window.top===window.self)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
